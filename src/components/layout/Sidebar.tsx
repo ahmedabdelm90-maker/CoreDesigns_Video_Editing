@@ -47,7 +47,7 @@ export function Logo({ collapsed }: { collapsed?: boolean }) {
   const { t } = useT();
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <img src="/logos/strategy-os.svg" alt="" width={32} height={32} className="rounded-lg" />
+      <img src={`${import.meta.env.BASE_URL}logos/strategy-os.svg`} alt="" width={32} height={32} className="rounded-lg" />
       {!collapsed && <div className="leading-tight"><div className="text-[15px] font-bold tracking-wide text-primary dark:text-brand">STRATEGY OS</div><div className="text-[10.5px] text-muted">{t('app.tagline')}</div></div>}
     </Link>
   );

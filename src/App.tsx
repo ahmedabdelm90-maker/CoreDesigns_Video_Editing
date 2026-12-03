@@ -1,5 +1,5 @@
 import { Suspense, lazy, Component, type ReactNode } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { AppLayout } from '@/components/layout/AppLayout';
 import ClientGuard from '@/pages/ClientGuard';
@@ -43,10 +43,13 @@ class Boundary extends Component<{ children: ReactNode }, { err?: Error }> {
 }
 const Loading = () => <div className="space-y-3" aria-busy="true"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-28 w-full" /><Skeleton className="h-64 w-full" /></div>;
 
+// Preview builds (sandboxed iframe, no real URL paths) use an in-memory router.
+const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter;
+
 export default function App() {
   useDocumentDir();
   return (
-    <BrowserRouter>
+    <Router>
       <Boundary>
         <Suspense fallback={<Loading />}>
           <Routes>
@@ -69,6 +72,6 @@ export default function App() {
         </Suspense>
       </Boundary>
       <Toaster position="bottom-center" richColors closeButton />
-    </BrowserRouter>
+    </Router>
   );
 }
