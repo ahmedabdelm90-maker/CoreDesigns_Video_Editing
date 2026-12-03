@@ -8,6 +8,7 @@ import { optLabel } from '@/lib/options';
 import { getEntity } from '@/lib/entities';
 import type { Bi, CollectionName, Rec } from '@/types';
 import { can, type Module, type Action } from '@/services/permissions';
+import { LINK_COLLECTIONS, matchesScope } from '@/services/offers';
 
 export function useT() {
   const lang = useUI((s) => s.lang);
@@ -27,10 +28,19 @@ export function useClient(): Rec | undefined {
   return useMemo(() => clients.find((c) => c.id === id), [clients, id]);
 }
 
-/** Records of a collection. For scoped collections, pass clientId to enforce isolation. */
+/**
+ * Records of a collection. For scoped collections, pass clientId to enforce isolation.
+ * When the user picked a product / service scope in the header, linkable collections are filtered by it.
+ */
 export function useCollection(col: CollectionName, clientId?: string): Rec[] {
   const rows = useData((s) => s.db[col]);
-  return useMemo(() => (clientId ? rows.filter((r) => r.clientId === clientId) : rows), [rows, clientId]);
+  const offers = useData((s) => s.db.offers);
+  const scope = useUI((s) => (clientId ? s.offerScope[clientId] : undefined));
+  return useMemo(() => {
+    const r = clientId ? rows.filter((x) => x.clientId === clientId) : rows;
+    if (clientId && scope && scope !== 'all' && (LINK_COLLECTIONS as readonly string[]).includes(col)) return r.filter((x) => matchesScope(x, scope, offers));
+    return r;
+  }, [rows, clientId, scope, offers, col]);
 }
 
 export function useRecordTitle() {
@@ -61,8 +71,9 @@ export function useCurrentUser() {
 export function useClientData() {
   const cid = useClientId();
   const db = useData((s) => s.db);
+  const scope = useUI((s) => (cid ? s.offerScope[cid] : undefined));
   return useMemo(() => {
-    const by = (c: CollectionName) => db[c].filter((r) => r.clientId === cid);
+    const by = (c: CollectionName) => db[c].filter((r) => r.clientId === cid && (!scope || scope === 'all' || !(LINK_COLLECTIONS as readonly string[]).includes(c) || matchesScope(r, scope, db.offers)));
     return { content: by('content'), concepts: by('concepts'), angles: by('angles'), topics: by('topics'), pillars: by('pillars'), tests: by('tests'), campaigns: by('campaigns'), learnings: by('learnings'), audiences: by('audiences'), insights: by('insights'), plans: by('plans'), events: by('events') };
-  }, [db, cid]);
+  }, [db, cid, scope]);
 }

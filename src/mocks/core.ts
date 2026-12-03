@@ -1,5 +1,5 @@
 import { b } from '@/lib/utils';
-import { contentFrom, type Spec, type CT } from './seed';
+import { contentFrom, type Spec, type CT } from './helpers';
 
 // CORE Designs — fictional demo workspace (interior design & finishing). Demo numbers only.
 const cn = (k: string, id: string, en: string, ar: string, topicId: string, angleId: string, format: string, platform: string, funnel: string, status: string, hookEn: string, hookAr: string, msgEn: string, msgAr: string, ctaEn: string, ctaAr: string, cost: number, s: number[], assignee = 'u_karim') => ({

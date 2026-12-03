@@ -1,10 +1,11 @@
 import type { Bi, CollectionName } from '@/types';
 import { b } from './utils';
+import { OFFER_ENTITIES, OFFER_LINKABLE, offerScopeFields } from './offerEntities';
 
 export type FieldType = 'text' | 'textarea' | 'number' | 'money' | 'percent' | 'date' | 'select' | 'multi' | 'ref' | 'refMulti' | 'list' | 'url' | 'rating';
 export interface FieldDef {
   key: string; label: Bi; type: FieldType; options?: string; ref?: CollectionName; required?: boolean;
-  section?: Bi; wide?: boolean; min?: number; max?: number; showIf?: (v: Record<string, any>) => boolean; placeholder?: Bi;
+  section?: Bi; tab?: string; core?: boolean; help?: Bi; wide?: boolean; min?: number; max?: number; showIf?: (v: Record<string, any>) => boolean; placeholder?: Bi;
 }
 export interface EntityConfig {
   name: CollectionName; singular: Bi; plural: Bi; titleKey: string; scoped: boolean; fields: FieldDef[];
@@ -246,7 +247,7 @@ export const ENTITIES: Partial<Record<CollectionName, EntityConfig>> = {
     name: 'businessProfiles', singular: S('Business profile', 'بروفايل البيزنس'), plural: S('Business profiles', 'بروفايلات البيزنس'), titleKey: 'overview', scoped: true,
     fields: [
       f('overview', 'Business overview', 'نظرة عامة على البيزنس', 'textarea', { section: S('Overview', 'نظرة عامة'), wide: true }), f('model', 'Business model', 'نموذج العمل', 'textarea', { section: S('Overview', 'نظرة عامة') }), f('targetMarkets', 'Target markets', 'الأسواق المستهدفة', 'textarea', { section: S('Overview', 'نظرة عامة') }),
-      f('products', 'Products & services', 'المنتجات والخدمات', 'list', { section: S('Offer', 'العرض') }), f('pricing', 'Pricing', 'التسعير', 'textarea', { section: S('Offer', 'العرض') }), f('revenueStreams', 'Revenue streams', 'مصادر الإيراد', 'list', { section: S('Offer', 'العرض') }),
+      f('offerModel', 'Business offer type', 'نوع عرض البيزنس', 'select', { options: 'offerModel', section: S('Offer', 'العرض') }), f('products', 'Products & services (legacy text)', 'المنتجات والخدمات (نص قديم)', 'list', { section: S('Legacy', 'نص قديم') }), f('pricing', 'Pricing (legacy text)', 'التسعير (نص قديم)', 'textarea', { section: S('Legacy', 'نص قديم') }), f('revenueStreams', 'Revenue streams', 'مصادر الإيراد', 'list', { section: S('Offer', 'العرض') }),
       f('objectives', 'Business objectives', 'أهداف البيزنس', 'list', { section: S('Objectives & economics', 'الأهداف والاقتصاديات') }), f('unitEconomics', 'Unit economics', 'اقتصاديات الوحدة', 'textarea', { section: S('Objectives & economics', 'الأهداف والاقتصاديات') }), f('margins', 'Profit margins', 'هوامش الربح', 'textarea', { section: S('Objectives & economics', 'الأهداف والاقتصاديات') }),
       f('usp', 'USP', 'USP', 'textarea', { section: S('Brand', 'البراند') }), f('uvp', 'UVP', 'UVP', 'textarea', { section: S('Brand', 'البراند') }), f('positioning', 'Brand positioning', 'تموضع البراند', 'textarea', { section: S('Brand', 'البراند') }),
       f('personality', 'Brand personality', 'شخصية البراند', 'list', { section: S('Brand', 'البراند') }), f('tone', 'Tone of voice', 'نبرة الصوت', 'textarea', { section: S('Brand', 'البراند') }), f('guidelines', 'Brand guidelines', 'إرشادات البراند', 'textarea', { section: S('Brand', 'البراند'), wide: true }),
@@ -269,5 +270,11 @@ export const ENTITIES: Partial<Record<CollectionName, EntityConfig>> = {
     columns: ['platform', 'frequency', 'objective'], filters: [], searchKeys: ['role'],
   },
 };
+
+Object.assign(ENTITIES, OFFER_ENTITIES);
+for (const c of OFFER_LINKABLE) {
+  const e = ENTITIES[c]!; e.fields.push(...offerScopeFields());
+  if (['content', 'campaigns', 'tests', 'learnings', 'concepts'].includes(c)) e.columns = [...e.columns, 'offerIds'];
+}
 
 export const getEntity = (n: CollectionName) => ENTITIES[n]!;

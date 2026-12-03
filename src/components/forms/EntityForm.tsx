@@ -95,7 +95,7 @@ export function EntityForm({ col, open, onOpenChange, record, defaults, clientId
     }
     return merged;
   }, [cfg, defaults, record, lang]);
-  const { register, control, handleSubmit, watch, formState: { errors, isDirty } } = useForm({ resolver: zodResolver(schema), defaultValues: initial });
+  const { register, control, handleSubmit, watch, formState: { errors, isDirty, dirtyFields } } = useForm({ resolver: zodResolver(schema), defaultValues: initial });
   const [confirmClose, setConfirmClose] = useState(false);
   const values = watch();
   const fields = cfg.fields.filter((f) => !hideKeys.includes(f.key) && (!f.showIf || f.showIf(values)));
@@ -107,9 +107,11 @@ export function EntityForm({ col, open, onOpenChange, record, defaults, clientId
   }, [fields, L]);
 
   const submit = handleSubmit((vals) => {
-    const data = { ...(transform ? transform(vals, record) : vals), ...(clientId && cfg.scoped ? { clientId } : {}) } as Partial<Rec>;
+    let data = { ...(transform ? transform(vals, record) : vals), ...(clientId && cfg.scoped ? { clientId } : {}) } as Record<string, any>;
+    // Editing: save only fields the user actually changed. Untouched fields (e.g. bilingual text) keep their stored value.
+    if (record) { const dirty = new Set(Object.keys(dirtyFields)); data = Object.fromEntries(Object.entries(data).filter(([k]) => dirty.has(k) || !cfg.fields.some((f) => f.key === k))); }
     let saved: Rec;
-    if (record) { update(col, record.id, data); saved = { ...record, ...data } as Rec; } else saved = create(col, data);
+    if (record) { update(col, record.id, data as Partial<Rec>); saved = { ...record, ...data } as Rec; } else saved = create(col, data as Partial<Rec>);
     onSaved?.(saved); onOpenChange(false);
   });
   const requestClose = (o: boolean) => { if (!o && isDirty) setConfirmClose(true); else onOpenChange(o); };
@@ -128,7 +130,7 @@ export function EntityForm({ col, open, onOpenChange, record, defaults, clientId
                   const err = (errors as any)[f.key]?.message as string | undefined;
                   const wide = f.wide || ['textarea', 'list', 'refMulti', 'multi'].includes(f.type);
                   return (
-                    <Field key={f.key} htmlFor={`f-${f.key}`} label={L(f.label)} required={f.required} error={err} className={wide ? 'sm:col-span-2' : ''}>
+                    <Field key={f.key} htmlFor={`f-${f.key}`} label={L(f.label)} required={f.required} error={err} hint={f.help ? L(f.help) : undefined} className={wide ? 'sm:col-span-2' : ''}>
                       <FieldInput f={f} id={`f-${f.key}`} control={control} register={register} error={err} clientId={clientId ?? record?.clientId} />
                     </Field>
                   );

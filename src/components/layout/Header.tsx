@@ -22,7 +22,7 @@ function ClientSwitcher() {
   };
   return (
     <Menu align="start" trigger={
-      <Button variant="outline" className="max-w-[210px] gap-2" aria-label={t('c.selectClient')}>
+      <Button variant="outline" className="max-w-[120px] gap-2 px-2.5 sm:max-w-[210px] sm:px-4" aria-label={t("c.selectClient")}>
         {client ? <><span className="h-2.5 w-2.5 rounded-full" style={{ background: client.color }} /><span className="truncate">{client.name}</span></> : <span className="truncate">{t('c.selectClient')}</span>}
         <ChevronDown size={14} className="shrink-0 text-muted" />
       </Button>}
@@ -107,7 +107,7 @@ export function Header({ onPalette, onShortcuts }: { onPalette: () => void; onSh
       <Button variant="ghost" size="icon" className="md:hidden" aria-label="Menu" onClick={() => setMobileNav(true)}><MenuIcon size={20} /></Button>
       <ClientSwitcher />
       <Crumbs />
-      <div className="ms-auto flex items-center gap-1">
+      <div className="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 sm:gap-1">
         <button onClick={onPalette} className="hidden h-9 items-center gap-2 rounded-btn border border-line bg-surface2 px-3 text-[13px] text-muted hover:text-ink sm:flex" aria-label={t('c.commandPalette')}>
           <Search size={14} />{t('c.search')}<kbd className="ms-6 flex items-center gap-0.5 rounded border border-line bg-surface px-1 text-[11px]"><Command size={10} />K</kbd>
         </button>

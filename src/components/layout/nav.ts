@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, CalendarRange, CalendarDays, UsersRound, CheckSquare, ShieldCheck, TrendingUp, FileText, Settings, Sparkles, Briefcase, Target, Swords, Map, Share2, Lightbulb, Layers, Megaphone, FlaskConical, BarChart3, BookOpenCheck, FolderOpen, Gauge, Calendar, CalendarClock } from 'lucide-react';
+import { Package, LayoutDashboard, Users, CalendarRange, CalendarDays, UsersRound, CheckSquare, ShieldCheck, TrendingUp, FileText, Settings, Sparkles, Briefcase, Target, Swords, Map, Share2, Lightbulb, Layers, Megaphone, FlaskConical, BarChart3, BookOpenCheck, FolderOpen, Gauge, Calendar, CalendarClock } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export interface NavItem { key: string; to: string; icon: LucideIcon; group?: string; end?: boolean }
@@ -18,6 +18,7 @@ export const agencyNav: NavItem[] = [
 export const clientNav = (id: string): NavItem[] => [
   { key: 'nav.overview', to: `/c/${id}/overview`, icon: Gauge },
   { key: 'nav.business', to: `/c/${id}/business`, icon: Briefcase, group: 'nav.group.plan' },
+  { key: 'nav.offers', to: `/c/${id}/offers`, icon: Package, group: 'nav.group.plan' },
   { key: 'nav.audience', to: `/c/${id}/audience`, icon: Target, group: 'nav.group.plan' },
   { key: 'nav.competitors', to: `/c/${id}/competitors`, icon: Swords, group: 'nav.group.plan' },
   { key: 'nav.annual', to: `/c/${id}/plans/annual`, icon: Map, group: 'nav.group.plan' },

@@ -9,9 +9,12 @@ import { Badge } from '@/components/ui/badge';
 import { EntityForm } from '@/components/forms/EntityForm';
 import { Rich } from '@/components/shared/Rich';
 import { getEntity } from '@/lib/entities';
+import { OPTIONS } from '@/lib/options';
 import { useT, useClientId, useCollection, useCan } from '@/hooks';
 import { cn, tx } from '@/lib/utils';
 import { useData } from '@/stores/dataStore';
+import { legacyItems } from '@/services';
+import { Package } from 'lucide-react';
 import { Briefcase } from 'lucide-react';
 
 const SECTIONS: { id: string; en: string; ar: string }[] = [
@@ -24,6 +27,7 @@ export default function BusinessPage() {
   const cfg = getEntity('businessProfiles');
   const profile = useCollection('businessProfiles', cid)[0];
   const competitors = useCollection('competitors', cid);
+  const offers = useData((st) => st.db.offers).filter((o) => o.clientId === cid);
   const create = useData((s) => s.create);
   const [edit, setEdit] = useState<string | null>(null);
   const [active, setActive] = useState('Overview');
@@ -50,7 +54,16 @@ export default function BusinessPage() {
             <li key={s.id}><a href={`#bi-${s.id}`} onClick={() => setActive(s.id)} className={cn('block whitespace-nowrap rounded-btn px-3 py-1.5 text-[13px]', active === s.id ? 'bg-primary-soft/60 font-semibold text-primary dark:text-brand' : 'text-muted hover:bg-surface2')}>{lang === 'ar' ? s.ar : s.en}</a></li>))}</ul>
         </nav>
         <div className="space-y-4">
-          {bySection.map((s) => (
+          {bySection.map((s) => s.id === 'Offer' ? (
+            <Card key={s.id} id={`bi-${s.id}`}>
+              <CardHeader title={t('of.bi.card')} action={<Link to={`/c/${cid}/offers`} className="text-xs text-brand hover:underline">{t('of.bi.go')} →</Link>} />
+              <CardBody className="space-y-2 text-sm">
+                <p className="flex flex-wrap items-center gap-2"><Package size={15} className="text-brand" /><b className="num">{offers.filter((o) => o.archived !== 'yes').length}</b> {t('of.bi.count')}{profile.offerModel && <Badge tone="brand">{L(OPTIONS.offerModel.find((x) => x.value === profile.offerModel)?.label)}</Badge>}</p>
+                <ul className="list-disc ps-5 text-muted">{offers.filter((o) => o.archived !== 'yes').slice(0, 6).map((o) => <li key={o.id}><Link className="hover:text-brand" to={`/c/${cid}/offers/${o.id}`}>{L(o.name)}</Link></li>)}</ul>
+                {legacyItems(profile, offers).length > 0 && <p className="text-xs text-warning">⚠ {legacyItems(profile, offers).length} {t('of.bi.legacy')}</p>}
+              </CardBody>
+            </Card>
+          ) : (
             <Card key={s.id} id={`bi-${s.id}`}>
               <CardHeader title={lang === 'ar' ? s.ar : s.en} action={can('business', 'edit') && <Button variant="ghost" size="sm" onClick={() => setEdit(s.id)}><Pencil size={13} />{t('c.edit')}</Button>} />
               <CardBody>
@@ -59,7 +72,7 @@ export default function BusinessPage() {
                 </dl>
               </CardBody>
             </Card>
-          ))}
+          ) )}
           <Card id="bi-Competitors">
             <CardHeader title={lang === 'ar' ? 'تحليل المنافسين' : 'Competitor analysis'} action={<Link to={`/c/${cid}/competitors`} className="text-xs text-brand hover:underline">{t('c.openWorkspace')}</Link>} />
             <CardBody><ul className="divide-y divide-line">{competitors.map((c) => <li key={c.id} className="flex flex-wrap items-center gap-2 py-2 text-sm"><b>{c.name}</b><span className="flex-1 text-muted">{tx(c.positioning, lang)}</span><Badge tone={c.threat === 'high' ? 'danger' : c.threat === 'medium' ? 'warning' : 'neutral'}>{c.threat}</Badge></li>)}</ul></CardBody>

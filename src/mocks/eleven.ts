@@ -1,5 +1,5 @@
 import { b } from '@/lib/utils';
-import { contentFrom, type Spec, type CT } from './seed';
+import { contentFrom, type Spec, type CT } from './helpers';
 
 // ELEVEN — fictional demo workspace. All numbers are demonstration data, NOT real client results.
 const concepts = [

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { tx } from '@/lib/utils';
 import { useParams } from 'react-router-dom';
 import { Bar, BarChart, Legend } from 'recharts';
 import { FileText, Printer } from 'lucide-react';
@@ -21,13 +22,16 @@ export default function ReportsPage({ mode = 'client' }: { mode?: 'client' | 'gl
   const { t, L, lang } = useT(); const params = useParams(); const db = useData((s) => s.db); const axis = useAxis();
   const clients = db.clients.filter((c) => c.status !== 'archived');
   const [clientId, setClientId] = useState(mode === 'client' ? params.clientId! : clients[0]?.id);
-  const [template, setTemplate] = useState('monthly'); const [generated, setGenerated] = useState(false);
-  const base = useMemo(() => (generated && clientId ? buildReport(db, clientId, template, lang) : null), [generated, db, clientId, template, lang]);
+  const [scope, setScope] = useState('all'); const [template, setTemplate] = useState('monthly'); const [generated, setGenerated] = useState(false);
+  const scopeOffers = db.offers.filter((o) => o.clientId === clientId && o.archived !== 'yes');
+  const scopeName = scope === '__brand' ? t('of.scopeBrand') : tx(db.offers.find((o) => o.id === scope)?.name, lang);
+  const base0 = useMemo(() => (generated && clientId ? buildReport(db, clientId, template, lang, scope) : null), [generated, db, clientId, template, lang, scope]);
+  const base = base0 && scope !== 'all' ? { ...base0, title: `${base0.title} — ${scopeName}` } : base0;
   const [edits, setEdits] = useState<Record<string, string>>({});
   const text = (k: string, def: string) => edits[`${clientId}:${template}:${lang}:${k}`] ?? def;
   const setText = (k: string, v: string) => setEdits({ ...edits, [`${clientId}:${template}:${lang}:${k}`]: v });
   const create = useData((s) => s.create);
-  const save = () => { if (!base) return; create('reports', { clientId, template, title: base.title, savedAt: new Date().toISOString(), edits }); toast.success(t('c.saved')); };
+  const save = () => { if (!base) return; create('reports', { clientId, template, offerScope: scope, title: base.title, savedAt: new Date().toISOString(), edits }); toast.success(t('c.saved')); };
 
   return (
     <div className="space-y-4">
@@ -35,6 +39,7 @@ export default function ReportsPage({ mode = 'client' }: { mode?: 'client' | 'gl
       <Card className="no-print"><CardHeader title={t('rp.templates')} /><CardBody>
         <div className="mb-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{OPTIONS.reportTemplate.map((o) => <button key={o.value} onClick={() => { setTemplate(o.value); setGenerated(false); }} aria-pressed={template === o.value} className={cn('rounded-btn border px-3 py-2 text-start text-sm', template === o.value ? 'border-brand bg-primary-soft/60 font-semibold' : 'border-line hover:bg-surface2')}>{L(o.label)}</button>)}</div>
         <div className="flex flex-wrap items-center gap-2">{mode === 'global' && <Select aria-label={t('c.client')} className="w-auto" value={clientId} onChange={(e) => { setClientId(e.target.value); setGenerated(false); }}>{clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select>}
+          <Select aria-label={t('of.report.scope')} className="w-auto min-w-[200px]" value={scope} onChange={(e) => { setScope(e.target.value); setGenerated(false); }}><option value="all">{t('of.report.scope')}: {t('of.scopeAll')}</option><option value="__brand">{t('of.scopeBrand')}</option>{scopeOffers.map((o) => <option key={o.id} value={o.id}>{tx(o.name, lang)}</option>)}</Select>
           <Button onClick={() => setGenerated(true)}>{t('rp.generate')}</Button>{base && <><Button variant="outline" onClick={() => window.print()}><Printer size={15} />{t('c.print')}</Button><Button variant="outline" onClick={save}>{t('c.save')}</Button></>}</div></CardBody></Card>
 
       {base && (

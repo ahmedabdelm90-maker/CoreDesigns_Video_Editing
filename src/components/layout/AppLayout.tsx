@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { OfferScopeBar } from './OfferScopeBar';
 import { Sidebar, MobileNav } from './Sidebar';
 import { Header } from './Header';
 import { CommandPalette } from './CommandPalette';
@@ -44,7 +45,7 @@ export function AppLayout() {
       <div className={cn('transition-[padding]', collapsed ? 'md:ps-sidebar-collapsed' : 'md:ps-sidebar')}>
         <Header onPalette={() => setPalette(true)} onShortcuts={() => setHelp(true)} />
         <div className="bg-primary-soft/50 px-4 py-1.5 text-center text-xs text-primary dark:text-brand no-print">{t('demo.banner')}</div>
-        <main className="mx-auto max-w-[1440px] p-4 sm:p-6"><Outlet /></main>
+        <main className="mx-auto max-w-[1440px] p-4 sm:p-6"><OfferScopeBar /><Outlet /></main>
       </div>
       <CommandPalette open={palette} setOpen={setPalette} />
       <Modal open={help} onOpenChange={setHelp} title={t('c.shortcuts')}>

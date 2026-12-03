@@ -10,6 +10,8 @@ interface UIState {
   currentUserId: string; // demo "viewing as"
   filters: Record<string, Record<string, string>>;
   views: Record<string, string>;
+  /** Product & service scope per client: 'all' | '__brand' | offer id */
+  offerScope: Record<string, string>; setOfferScope: (clientId: string, v: string) => void;
   readNotifs: string[]; matrix: Record<Role, Record<Module, Action[]>> | null;
   setMatrix: (m: Record<Role, Record<Module, Action[]>> | null) => void;
   setLang: (l: Lang) => void; setTheme: (t: 'light' | 'dark') => void; toggleCollapsed: () => void; setMobileNav: (v: boolean) => void;
@@ -22,7 +24,7 @@ export const useUI = create<UIState>()(
   persist(
     (set) => ({
       lang: 'ar', theme: 'light', collapsed: false, mobileNav: false, year: 2026, month: 11, currentUserId: 'u_ahmed',
-      filters: {}, views: {}, readNotifs: [], matrix: null, setMatrix: (matrix) => set({ matrix }),
+      filters: {}, views: {}, offerScope: {}, setOfferScope: (clientId, v) => set((s) => ({ offerScope: { ...s.offerScope, [clientId]: v } })), readNotifs: [], matrix: null, setMatrix: (matrix) => set({ matrix }),
       setLang: (lang) => set({ lang }), setTheme: (theme) => set({ theme }),
       toggleCollapsed: () => set((s) => ({ collapsed: !s.collapsed })), setMobileNav: (mobileNav) => set({ mobileNav }),
       setYear: (year) => set({ year }), setMonth: (month) => set({ month }), setCurrentUser: (currentUserId) => set({ currentUserId }),

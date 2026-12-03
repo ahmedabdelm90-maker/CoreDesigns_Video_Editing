@@ -4,6 +4,7 @@ import { deriveMetrics, suggestDecision } from './metrics';
 import { optLabel } from '@/lib/options';
 import { fmtMoney, fmtNum, tx } from '@/lib/utils';
 import { involves, isOverdue } from '@/lib/workflow';
+import { LINK_COLLECTIONS, matchesScope } from './offers';
 
 export interface ReportData {
   title: string; period: string; summary: string; objectives: string[]; tva: { label: string; target: string; actual: string; pct: number | null }[];
@@ -12,10 +13,11 @@ export interface ReportData {
 }
 
 /** Builds a report from demo data. Pure function → easy to unit test and to swap for server-side generation later. */
-export function buildReport(db: DB, clientId: string, template: string, lang: Lang): ReportData {
+/** `scope`: 'all' | '__brand' | offer id — limits linkable records (content, campaigns, tests, learnings…) to a product / service. */
+export function buildReport(db: DB, clientId: string, template: string, lang: Lang, scope = 'all'): ReportData {
   const ar = lang === 'ar'; const L = (en: string, a: string) => (ar ? a : en);
   const client = db.clients.find((c) => c.id === clientId)!;
-  const by = (c: keyof DB) => db[c].filter((r: Rec) => r.clientId === clientId);
+  const by = (c: keyof DB) => db[c].filter((r: Rec) => r.clientId === clientId && ((LINK_COLLECTIONS as readonly string[]).includes(c) ? matchesScope(r, scope, db.offers) : true));
   const camps = by('campaigns'), content = by('content'), tests = by('tests'), learnings = by('learnings'), plans = by('plans');
   const sum = (k: string) => camps.reduce((a, c) => a + (Number(c[k]) || 0), 0);
   const spend = sum('a_spend'), leads = sum('a_leads'), rev = sum('a_revenue'), budget = sum('budget');
