@@ -4,7 +4,7 @@ import { tableFromRows } from './tables';
 
 /** Minimal RFC-4180 CSV parser (quotes, escaped quotes, CRLF, auto-detects , ; tab). */
 export function parseCsv(text: string): string[][] {
-  const clean = text.replace(/^﻿/, '');
+  const clean = text.replace(/^\uFEFF/, '');
   const first = clean.split(/\r?\n/, 1)[0] ?? '';
   const delim = [',', ';', '\t'].map((d) => [d, first.split(d).length] as const).sort((a, b) => b[1] - a[1])[0][0];
   const rows: string[][] = []; let row: string[] = []; let cur = ''; let q = false;

@@ -2,7 +2,7 @@ import type { AnalysisResult, Block, ExtractedDoc, EntityType, Source, SourceRef
 import { colLetter } from '../extraction/common';
 import {
   AUDIENCE_MAP, AUDIENCE_NAME_KW, BUSINESS_MAP, COMPETITOR_MAP, COMPETITOR_NAME_KW, LIST_HEADINGS, OFFER_MAP, OFFER_NAME_KW, REVENUE_NAME_KW,
-  kindFromWord, matchLabel, norm, parseMoney, parseNumber, parseRange, splitList, type FieldMap, type OfferMap,
+  kindFromWord, matchLabel, norm, parseMoney, parseRange, splitList, type FieldMap, type OfferMap,
 } from './dictionary';
 
 type Prop = AnalysisResult['proposals'][number];
@@ -120,6 +120,8 @@ class Walker {
     this.unmapped++; return false;
   }
 
+  /** True while reading inside a products / audience / competitors section. */
+  get listLevel(): number | null { return this.list ? this.list.level : null; }
   block(b: Block) {
     if (b.flagged && !this.flaggedSeen) { this.flaggedSeen = true; this.warnings.push(`injection:${this.doc.name}`); }
     if (b.kind === 'heading') {
@@ -154,7 +156,6 @@ class Walker {
   table(t: Table) {
     this.flush(); this.cur = null;
     const H = t.headers.map((h) => norm(h));
-    const hdr = (maps: { kw: string[] }[]) => H.map((h) => matchLabel(h, maps as any));
     const tn = norm(`${t.name ?? ''} ${this.doc.name}`);
     const cellRef = (ri: number, ci: number) => (this.doc.ext === 'docx' ? undefined : `${colLetter(ci + t.colOffset)}${t.rowNums[ri]}`);
     const mkBlock = (ri: number, ci: number, text: string): Block => ({ id: `${t.id}:r${ri}c${ci}`, kind: 'row', text, ref: { ...t.ref, row: t.rowNums[ri], cell: cellRef(ri, ci), paragraph: this.doc.ext === 'docx' ? t.ref.paragraph : undefined } });
@@ -198,7 +199,13 @@ class Walker {
 
 export function walkDocument(doc: ExtractedDoc): AnalysisResult & { unmapped: number } {
   const w = new Walker(doc);
-  for (const b of doc.blocks) w.block(b);
+  doc.blocks.forEach((b, i) => {
+    // Documents without heading styles (many PDFs / plain Word files): a short title-like line inside a products/audience section
+    // that is immediately followed by "label: value" lines starts a new record.
+    const next = doc.blocks[i + 1]; const lvl = w.listLevel;
+    if (lvl != null && b.kind === 'paragraph' && b.text.length <= 60 && !/[:：؟?]/.test(b.text) && next && next.kind !== 'heading' && /^[^:：؟?]{2,70}[:：؟?]/.test(next.text)) { w.block({ ...b, kind: 'heading', level: lvl + 1 }); return; }
+    w.block(b);
+  });
   w.end();
   for (const t of doc.tables) w.table(t);
   return { entities: w.entities, proposals: w.proposals, warnings: w.warnings, unmapped: w.unmapped };

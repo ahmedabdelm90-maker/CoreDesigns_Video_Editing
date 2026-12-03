@@ -106,7 +106,7 @@ export function commitImport(db0: DB, inp: CommitInput): CommitResult {
     let rec = ent.action === 'merge' && ent.matchId ? db[col].find((r) => r.id === ent.matchId) : undefined;
     const patch: Record<string, unknown> = {}; const before: Record<string, unknown> = {};
     for (const p of allowed) {
-      let fieldId = p.fieldId; let val: unknown = effectiveValue(p);
+      const fieldId = p.fieldId; let val: unknown = effectiveValue(p);
       if (fieldId === 'categoryId') { val = getCategory(String(val)); }
       if (fieldId === 'name') { if (rec) continue; val = label; }
       const cur = rec?.[fieldId];

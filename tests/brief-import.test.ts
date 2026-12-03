@@ -8,6 +8,8 @@ import { parseMoney, parseRange, sameName } from '../src/features/brief-import/a
 import { commitImport, rollbackImport, bulkAcceptable } from '../src/features/brief-import/merge';
 import { analyzeRemote } from '../src/features/brief-import/analysis/remote';
 import { questionnaireText } from '../src/features/brief-import/gaps';
+import { fixVisualArabic } from '../src/features/brief-import/extraction/pdf';
+import { mergeEntities, splitEntity, chooseAlt } from '../src/features/brief-import/edit';
 import type { ExtractedDoc, Proposal } from '../src/features/brief-import/types';
 
 const dir = new URL('./fixtures/import/', import.meta.url);
@@ -157,5 +159,22 @@ describe('remote provider (server-side)', () => {
     const d = await load('notes.txt'); let n = 0;
     const fetcher = (async () => ({ ok: true, json: async () => (n++ === 0 ? { entities: [], proposals: [{ entityType: 'business', entityId: 'business', fieldId: 'tone', proposedValue: 'Warm', source: { docId: 'd1', excerpt: 'Tone of voice: Warm' }, status: 'directly' }] } : { bogus: true }) })) as unknown as typeof fetch;
     const out = await analyzeRemote([d], { clientId: 'c1', fetcher, endpoint: 'https://example.test/analyze' }); expect(out.results.length + out.failed).toBeGreaterThan(0); expect(out.results[0].proposals[0].fieldId).toBe('tone');
+  });
+});
+
+describe('PDF Arabic + headingless documents + review edits', () => {
+  it('restores logical order of shaped visual-order Arabic and keeps number runs', () => {
+    expect(fixVisualArabic('ﺔﻛﺮﺸﻟا ﻒﻳﺮﺑ')).toBe('بريف الشركة'); expect(fixVisualArabic('plain text 123')).toBe('plain text 123');
+  });
+  it('starts a record from a plain title line (no heading styles) followed by label lines', async () => {
+    const doc: ExtractedDoc = { id: 'd1', name: 'x.pdf', ext: 'pdf', size: 1, category: 'brief', status: 'ok', warnings: [], tables: [], blocks: ['Products', 'Atlas Wardrobe', 'Price: 14,200 EGP', 'Cost: 7,400 EGP', 'Cedar Shelf', 'Price: 4,200 EGP'].map((text, i) => ({ id: `b${i}`, kind: i === 0 ? 'heading' as const : 'paragraph' as const, level: 1, text, ref: { page: 1, paragraph: i + 1 } })) };
+    const r = await run([doc]); expect(r.entities.map((e) => e.name)).toEqual(['Atlas Wardrobe', 'Cedar Shelf']); expect(val(r.proposals, r.entities[1].id, 'fixedPrice')?.proposedValue).toBe(4200); expect(val(r.proposals, r.entities[1].id, 'unitCost')).toBeUndefined();
+  });
+  it('merging two proposed records unions lists and turns differing scalars into a conflict; split copies', async () => {
+    const r = await run([await load('brief-en.docx'), await load('catalog.csv', 'd2')]); const s0 = { entities: r.entities, proposals: r.proposals };
+    const cedar = r.entities.find((e) => e.name === 'Cedar Bookshelf')!; const sofa = r.entities.find((e) => e.name === 'Milano Sofa')!;
+    const m = mergeEntities(s0, cedar.id, sofa.id); expect(m.entities.some((e) => e.id === cedar.id)).toBe(false); expect(val(m.proposals, sofa.id, 'unitCost')?.status).toBe('conflicting');
+    const sp = splitEntity(s0, sofa.id); expect(sp.entities.length).toBe(s0.entities.length + 1);
+    const pc = val(r.proposals, sofa.id, 'fixedPrice')!; const ch = chooseAlt(s0, pc.id, pc.alternatives[0]); expect(ch.proposals.find((p) => p.id === pc.id)).toMatchObject({ decision: 'accepted', edited: true });
   });
 });

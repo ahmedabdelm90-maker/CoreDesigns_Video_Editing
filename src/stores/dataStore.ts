@@ -62,6 +62,8 @@ interface DataState {
   duplicate: (col: CollectionName, id: string, overrides?: Partial<Rec>) => Rec | undefined;
   /** Deletes an offer without silently losing history: linked records keep a snapshot in `deletedOffers`. */
   removeOffer: (id: string) => void;
+  /** Replaces the whole database (used by the import commit / rollback, which compute a full new state). */
+  applyDb: (db: DB) => void;
   reset: () => void;
 }
 
@@ -69,6 +71,7 @@ const persist = (db: DB) => { (db as any).__v = SEED_VERSION; repository.save(db
 
 export const useData = create<DataState>((set, get) => ({
   db: init(),
+  applyDb: (db) => { set({ db }); persist(db); },
   create: (col, data) => {
     const rec = { ...data, id: data.id ?? uid(col.slice(0, 2)), createdAt: now(), updatedAt: now() } as Rec;
     const db = { ...get().db, [col]: [...get().db[col], rec] } as DB;

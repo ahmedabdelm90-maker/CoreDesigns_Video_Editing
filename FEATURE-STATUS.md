@@ -19,3 +19,18 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | Authentication, multi-user sync, real database | 🔜 | Supabase repository stub only |
 | Ad-platform / analytics API integrations | 🔜 | Metrics entered manually |
 | File uploads, comments/@mentions, email notifications | 🔜 | |
+
+## Multi-product portfolio & AI Brief Import (added)
+| Feature | Status | Notes |
+|---|---|---|
+| Product & Service Portfolio (offers, categories, revenue streams, variants/packages, 8-tab brief, financials, completion %, link to all modules, scope filter, legacy-text review, v3→v4 migration) | ✅ | QA'd in browser (`QA-REPORT.md`). TREE Furniture offers are labelled demo data |
+| AI Brief Import – upload (PDF/DOCX/XLSX/CSV/TXT, multi-file, drag-drop, per-file type, instructions, signature/size/count validation) | ✅ | Files are read in the browser; bytes are never stored |
+| Extraction engine (pdfjs-dist, mammoth, exceljs, own CSV/TXT) with page / paragraph / sheet / cell references | ✅ | Arabic shaped-PDF text is un-shaped (`fixVisualArabic`); tables keep product↔price↔cost per row |
+| Scanned PDF | ⚠️ detected, **not extracted** | Reported as "needs OCR"; `extraction/ocr.ts` is the integration point, no OCR engine is shipped |
+| `.doc` / `.xls` (legacy binary) | ❌ not supported | Reported with an explicit "convert to .docx/.xlsx" message |
+| Rule-based analyzer ("demonstration mode") | 🧪 | Deterministic label/heading/table mapping, **not AI**; free-form prose is not understood. Labelled as such in the UI |
+| AI analysis via server (Edge Function `supabase/functions/analyze-brief`) | 🔜 prepared | Client + schema validation + consent + error handling tested with a mocked endpoint; the function itself is **not deployed or tested against a live provider**. Keys live only server-side |
+| Review (accept/edit/reject, alternatives for conflicts, filters, bulk-accept safe subset), merge/split/rename/remove records, duplicate detection | ✅ | |
+| Gap analysis (grouped/prioritised, answer inline, save for later, copy, print-to-PDF, client-friendly, WhatsApp text) | ✅ | PDF = browser print |
+| Merge modes (fill missing / review & merge / selected sections), import history, rollback | ✅ | Rollback only reverts what was not edited since |
+| Role-based document access, org-level isolation, server-side document storage, audit log service | 🔜 | Client isolation by `clientId` is implemented; storage/audit need the backend |

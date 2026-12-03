@@ -15,7 +15,7 @@ import { cn, tx } from '@/lib/utils';
 import { useData } from '@/stores/dataStore';
 import { legacyItems } from '@/services';
 import { Package } from 'lucide-react';
-import { Briefcase } from 'lucide-react';
+import { Briefcase, Sparkles } from 'lucide-react';
 
 const SECTIONS: { id: string; en: string; ar: string }[] = [
   { id: 'Overview', en: 'Overview', ar: 'نظرة عامة' }, { id: 'Offer', en: 'Offer', ar: 'العرض' }, { id: 'Objectives & economics', en: 'Objectives & economics', ar: 'الأهداف والاقتصاديات' },
@@ -48,6 +48,13 @@ export default function BusinessPage() {
   return (
     <div>
       <PageHeader icon={<Briefcase size={20} />} title={t('nav.business')} sub={lang === 'ar' ? 'مصدر السياق الاستراتيجي المركزي للعميل' : 'The central source of strategic context for this client'} />
+      {can('business', 'edit') && (
+        <Card className="mb-5 border-brand/40" data-testid="brief-method"><CardBody className="flex flex-wrap items-center gap-3">
+          <Sparkles size={18} className="text-brand" /><div className="min-w-0 flex-1"><div className="text-sm font-semibold">{t('bi.method.title')}</div><div className="text-xs text-muted">{t('bi.sub')}</div></div>
+          <Badge tone="neutral">{t('bi.method.manual')} ✓</Badge>
+          <Link to={`/c/${cid}/business/import?mode=ai`}><Button size="sm"><Sparkles size={14} />{profile.overview || profile.model ? t('bi.method.more') : t('bi.method.ai')}</Button></Link>
+          <Link to={`/c/${cid}/business/import?view=history`} className="text-xs text-brand hover:underline">{t('bi.method.history')}</Link>
+        </CardBody></Card>)}
       <div className="grid gap-5 lg:grid-cols-[200px_1fr]">
         <nav className="no-print lg:sticky lg:top-20 lg:self-start" aria-label={t('c.sections')}>
           <ul className="flex gap-1 overflow-x-auto lg:flex-col">{[...bySection, { id: 'Competitors', en: 'Competitor analysis', ar: 'تحليل المنافسين', fields: [] }].map((s) => (
