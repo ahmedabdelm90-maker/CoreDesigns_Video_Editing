@@ -80,6 +80,11 @@ export function resolveCategoryKey(p: ProductDraft, plan: DetectedCat[]): string
   return c?.key;
 }
 
+/** Category id of a product: the user's override (existing id `ex:…` or a detected key) wins, otherwise the category detected from the file. */
+export function categoryIdFor(p: ProductDraft, plan: DetectedCat[], ids: Map<string, string>): string | undefined {
+  if (p.categoryOverride) { if (p.categoryOverride.startsWith('ex:')) return p.categoryOverride.slice(3); const byKey = new Map(plan.map((c) => [c.key, c])); let c = byKey.get(p.categoryOverride); let g = 0; while (c && c.action === 'merge' && c.mergeInto && g++ < 10) c = byKey.get(c.mergeInto); return c ? ids.get(c.key) : undefined; }
+  return ids.get(resolveCategoryKey(p, plan) ?? '');
+}
 /** Creates the category records that are needed (parents first) and returns detected-key → category id. */
 export function materializeCategories(db: DB, clientId: string, plan: DetectedCat[]): { cats: Rec[]; ids: Map<string, string> } {
   const ids = new Map<string, string>(); const created: Rec[] = []; const byKey = new Map(plan.map((c) => [c.key, c]));
