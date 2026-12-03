@@ -2,7 +2,7 @@ import { AlignmentType, BorderStyle, Document, Footer, Header, HeadingLevel, Ima
 import type { Block, DocModel, Inline, QBlock } from './model';
 
 const FONT = 'Arial'; const BRAND = '451851'; const MUTED = '6B6B73';
-const ARABIC = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]+/;
+const ARABIC = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/;
 const split = (s: string): { t: string; ar: boolean }[] => { const out: { t: string; ar: boolean }[] = []; let cur = ''; let curAr: boolean | null = null; for (const ch of s) { const a = ARABIC.test(ch); if (curAr === null || a === curAr || /\s|[.,،:;()\-0-9٠-٩]/.test(ch)) { cur += ch; if (curAr === null) curAr = a; } else { out.push({ t: cur, ar: curAr }); cur = ch; curAr = a; } } if (cur) out.push({ t: cur, ar: curAr ?? false }); return out; };
 
 export interface DocxOptions { sizeBody?: number }
