@@ -13,7 +13,7 @@ import { useData } from '@/stores/dataStore';
 import { ADAPTERS, ADAPTER_BY_ID } from '../fields';
 import { CATALOG_ACCEPT, CATALOG_LIMITS, CatalogParseError, parseCatalogFile, type ParsedFile } from '../parse';
 import { buildAll, detectFilePlatform, planSheets, type BuildAll } from '../pipeline';
-import { detectCategories, errorsOf, type DetectedCat, type Source } from '../plan';
+import { buildIndex, detectCategories, errorsOf, matchProduct, type DetectedCat, type Source } from '../plan';
 import { downloadTemplateCsv, downloadTemplateXlsx } from '../template';
 import { downloadCsv, errorReport } from '../reports';
 import { estimateSize, rollbackImportRecord, runImport, storageLeft, type Progress, type RunResult } from '../run';
@@ -75,11 +75,12 @@ export default function CatalogImport() {
   const toPreview = () => { if (!built) return; setProducts(built.products); setCatPlan(detectCategories(built.products, db.offerCategories.filter((c) => c.clientId === cid))); setStep(3); };
   const totals = useMemo(() => ({ rows: built?.rows ?? 0, products: products.length, variants: products.reduce((n, p) => n + p.variants.length, 0) }), [built, products]);
 
-  const sizeInfo = useMemo(() => { if (step !== 3 && step !== 4) return null; const inc = products.filter((p) => p.include); const est = estimateSize(inc.map((d) => ({ draft: d, match: null }))); return { est, left: storageLeft(), n: inc.length }; }, [step, products]);
+  // only NEW products add to storage (existing ones are skipped or updated in place)
+  const sizeInfo = useMemo(() => { if (step !== 3 && step !== 4) return null; const ix = buildIndex(db, cid, source); const fresh = products.filter((p) => p.include && !matchProduct(p, ix)); const est = estimateSize(fresh.map((d) => ({ draft: d, match: null }))); return { est, left: storageLeft(), n: fresh.length }; }, [step, products, db, cid, source]);
   const tooBig = !!sizeInfo && sizeInfo.est > sizeInfo.left;
 
   const start = async (limitTo?: number) => {
-    let list = products; if (limitTo != null) { let k = 0; list = products.map((p) => (p.include && k++ >= limitTo ? { ...p, include: false } : p)); }
+    let list = products; if (limitTo != null) { const ix = buildIndex(db, cid, source); let k = 0; list = products.map((p) => (p.include && !matchProduct(p, ix) && k++ >= limitTo ? { ...p, include: false } : p)); }
     cancel.current = false; setRunning(true); setStep(4); setProg({ done: 0, total: list.filter((p) => p.include).length, created: 0, updated: 0, skipped: 0, failed: 0 });
     const sheets = plans.filter((p) => p.include && p.mapping.includes('name')).map((p) => ({ name: p.sheet.name, headers: p.sheet.headers, mapping: p.mapping, rows: p.sheet.rows, rowNums: p.sheet.rowNums }));
     const r = await runImport({ clientId: cid, products: list, plan: catPlan, source, fileName: files.map((f) => f.fileName).join(', ') || (retryId ? 'retry' : ''), files: files.map((f) => f.fileName), mode: pv.mode, updateGroups: pv.updateGroups, reviewChoices: pv.reviewChoices, defaultCurrency: currency, totals, userName: user?.name as string | undefined, sheets }, setProg, () => cancel.current);
@@ -143,6 +144,7 @@ export default function CatalogImport() {
             <Card className={result.status === 'completed' ? 'border-success/40' : 'border-warning/50'}><CardHeader title={<span className="flex items-center gap-2"><CheckCircle2 size={18} className={result.status === 'completed' ? 'text-success' : 'text-warning'} />{result.status === 'completed' ? bi('Import finished', 'الاستيراد خلص') : result.status === 'cancelled' ? bi('Import cancelled — saved batches were kept', 'الاستيراد اتلغى — الدفعات المحفوظة فضلت') : bi('Import stopped with an error', 'الاستيراد وقف بخطأ')}</span>} />
               <CardBody className="space-y-4">
                 <div className="grid gap-3 sm:grid-cols-4"><Stat label={bi('New products', 'منتجات جديدة')} value={(rec.counts as Record<string, number>).created} tone="success" testid="s-created" /><Stat label={bi('Updated', 'محدّثة')} value={(rec.counts as Record<string, number>).updated} tone="brand" testid="s-updated" /><Stat label={bi('Skipped', 'متخطاة')} value={(rec.counts as Record<string, number>).skipped} testid="s-skipped" /><Stat label={bi('Failed / rejected', 'فاشلة / مرفوضة')} value={(rec.counts as Record<string, number>).failed} tone={(rec.counts as Record<string, number>).failed ? 'danger' : undefined} testid="s-failed" /></div>
+                {result.failed.some((f) => f.reason === 'storage') && <p className="rounded-btn border border-warning/50 bg-warning/5 p-2 text-sm" role="alert" data-testid="storage-failed">{bi('The browser ran out of storage. Batches saved before that are kept; the rest was not imported. Import the remaining products in a smaller file, or move to production storage.', 'مساحة التخزين في المتصفح خلصت. الدفعات اللي اتحفظت قبل كده فضلت، والباقي ماتستوردش. استورد الباقي في ملف أصغر أو انتقل للتخزين الفعلي.')}</p>}
                 {result.createdCategories > 0 && <p className="text-sm text-muted">{bi('Categories created', 'تصنيفات اتعملت')}: <b className="num">{result.createdCategories}</b></p>}
                 <div className="flex flex-wrap gap-2">
                   <Button size="sm" onClick={() => nav(`/c/${cid}/catalog`)} data-testid="open-catalog">{bi('Open the catalog', 'افتح الكتالوج')}</Button>

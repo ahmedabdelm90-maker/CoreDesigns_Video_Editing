@@ -1,7 +1,8 @@
 import { useData } from '@/stores/dataStore';
 import type { Rec } from '@/types';
-import { applyBatch, buildIndex, categoryIdFor, detectCategories, materializeCategories, matchProduct, rollbackCatalogImport, UPDATE_FIELDS, type BatchOpts, type DetectedCat, type ImportChanges, type Mode, type PlannedItem, type Source } from './plan';
+import { toOfferFields, applyBatch, buildIndex, categoryIdFor, detectCategories, materializeCategories, matchProduct, rollbackCatalogImport, UPDATE_FIELDS, type BatchOpts, type DetectedCat, type ImportChanges, type Mode, type PlannedItem, type Source } from './plan';
 import type { ProductDraft } from './group';
+import { persistNow } from '@/repositories/localRepository';
 import { linkedRecords, linkedTotal } from '@/services/offers';
 
 export const BATCH = 250;
@@ -12,7 +13,7 @@ const tick = () => new Promise<void>((r) => setTimeout(r, 0));
 export const storageLeft = (): number => { try { return STORAGE_BUDGET - (localStorage.getItem('strategy-os:db:v1')?.length ?? 0); } catch { return STORAGE_BUDGET; } };
 export const estimateSize = (items: PlannedItem[], sample = 40): number => {
   if (!items.length) return 0; const step = Math.max(1, Math.floor(items.length / sample)); let n = 0, c = 0;
-  for (let i = 0; i < items.length; i += step) { n += JSON.stringify(items[i].draft).length * 1.15; c++; }
+  for (let i = 0; i < items.length; i += step) { n += JSON.stringify(toOfferFields(items[i].draft, undefined, { importId: 'ci_xxxxxxxxxxx', source: { platform: 'shopify', store: '' }, fileName: 'file.csv' })).length * 1.2 + 120; c++; }
   return Math.round((n / c) * items.length);
 };
 
@@ -43,9 +44,12 @@ export async function runImport(p: ImportParams, onProgress: (x: Progress) => vo
   try {
     for (let i = 0; i < items.length; i += BATCH) {
       if (shouldCancel()) { status = 'cancelled'; break; }
-      const slice = items.slice(i, i + BATCH); const cur = useData.getState();
+      const slice = items.slice(i, i + BATCH); const cur = useData.getState(); const prev = cur.db;
       const r = applyBatch(cur.db, p.clientId, slice, { ...bo, orderStart: bo.orderStart + prog.created });
       cur.applyDb(r.db);
+      if (!persistNow()) { // browser storage refused the write: undo this batch so memory and storage stay identical
+        cur.applyDb(prev); persistNow(); failed.push({ key: '*', name: '', rows: [], reason: 'storage' }); status = 'failed'; break;
+      }
       changes.created.push(...r.changes.created); changes.updated.push(...r.changes.updated);
       for (const f of r.failed) { const it = slice.find((s) => s.draft.key === f.key)!; failed.push({ key: f.key, name: it.draft.name, rows: it.draft.rowNums, reason: f.reason }); }
       prog.created += r.created; prog.updated += r.updated; prog.skipped += r.skipped; prog.failed += r.failed.length; prog.done = Math.min(items.length, i + slice.length); onProgress({ ...prog });

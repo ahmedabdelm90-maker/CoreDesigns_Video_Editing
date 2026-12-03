@@ -5,6 +5,7 @@ export function downloadBlob(name: string, data: BlobPart, type: string) { const
 export const downloadCsv = (name: string, rows: (string | number | null | undefined)[][]) => downloadBlob(name, toCsv(rows), 'text/csv;charset=utf-8');
 
 export const ISSUE_TEXT: Record<string, [string, string]> = {
+  storage: ['Browser storage is full — this batch was not saved (nothing partial was kept)', 'مساحة تخزين المتصفح امتلأت — الدفعة دي متحفظتش (ومفيش حاجة ناقصة اتسابت)'],
   missingName: ['Missing product name', 'اسم المنتج ناقص'], invalidPrice: ['Invalid price', 'سعر غير صالح'], negativePrice: ['Negative price', 'سعر بالسالب'], missingPrice: ['Missing price', 'السعر ناقص'], zeroPrice: ['Price is zero', 'السعر صفر'],
   duplicateSku: ['Duplicate SKU in the file', 'SKU مكرر في الملف'], duplicateId: ['Duplicate product ID / handle in the file', 'رقم أو رابط مكرر في الملف'], duplicateVariantSku: ['Duplicate variant SKU', 'SKU مكرر بين الخيارات'],
   missingCategory: ['No category', 'بدون تصنيف'], invalidImage: ['Invalid image URL (ignored)', 'رابط صورة غير صالح (اتتجاهل)'], invalidStock: ['Invalid inventory value (ignored)', 'قيمة مخزون غير صالحة (اتتجاهلت)'], unsupportedStatus: ['Unsupported status (treated as Active)', 'حالة غير مدعومة (اتعاملت كنشط)'],

@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input, Select } from '@/components/ui/input';
 import { Modal } from '@/components/ui/dialog';
 import { useData } from '@/stores/dataStore';
-import { fmtNum, tx } from '@/lib/utils';
+import { tx } from '@/lib/utils';
 import { buildIndex, diffProduct, errorsOf, matchProduct, toOfferFields, validateProducts, UPDATE_FIELDS, categoryIdFor, materializeCategories, type DetectedCat, type Mode, type Source } from '../plan';
 import { normKey, pathKey, type ProductDraft } from '../group';
 import { ISSUE_TEXT, downloadCsv, errorReport } from '../reports';
@@ -55,7 +55,7 @@ export function PreviewStep({ cid, products, setProducts, plan, setPlan, source,
   return (
     <div className="space-y-4" data-testid="preview-step">
       <div className="grid gap-3 sm:grid-cols-4 lg:grid-cols-8">
-        <Stat label={bi('Rows detected', 'صفوف')} value={fmtNum(products.reduce((n, p) => n + p.rowNums.length, 0), lang)} testid="p-rows" /><Stat label={bi('Unique products', 'منتجات فريدة')} value={products.length} testid="p-products" /><Stat label={bi('Variants', 'خيارات')} value={stats.variants} testid="p-variants" />
+        <Stat label={bi('Rows detected', 'صفوف')} value={products.reduce((n, p) => n + p.rowNums.length, 0)} testid="p-rows" /><Stat label={bi('Unique products', 'منتجات فريدة')} value={products.length} testid="p-products" /><Stat label={bi('Variants', 'خيارات')} value={stats.variants} testid="p-variants" />
         <Stat label={bi('New products', 'منتجات جديدة')} value={stats.news} tone="success" testid="p-new" /><Stat label={bi('Existing products', 'منتجات موجودة')} value={stats.ex} testid="p-existing" /><Stat label={bi('To update', 'هتتحدّث')} value={stats.upd} tone="brand" testid="p-update" />
         <Stat label={bi('Categories', 'تصنيفات مكتشفة')} value={plan.length} testid="p-cats" /><Stat label={bi('Invalid', 'غير صالحة')} value={stats.invalid} tone={stats.invalid ? 'danger' : undefined} testid="p-invalid" />
       </div>
@@ -86,7 +86,7 @@ export function PreviewStep({ cid, products, setProducts, plan, setPlan, source,
         {sel.size > 0 && <div className="flex flex-wrap items-center gap-2 rounded-btn bg-primary-soft/40 p-2 text-sm" data-testid="bulk-bar"><b className="num">{sel.size}</b> {bi('selected', 'محدد')}
           <Select aria-label={bi('Assign category', 'تعيين تصنيف')} className="w-auto min-w-[180px]" value={bulkCat} onChange={(e) => setBulkCat(e.target.value)}><option value="">{bi('Assign category…', 'تعيين تصنيف…')}</option>{catOptions.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}</Select>
           <Button size="sm" disabled={!bulkCat} onClick={bulkAssign}>{bi('Apply', 'تطبيق')}</Button><Button size="sm" variant="ghost" onClick={() => setSel(new Set())}>{bi('Clear selection', 'إلغاء التحديد')}</Button></div>}
-        <VirtualTable testid="preview-table" rows={rows} rowHeight={54} height={460} rowKey={(p) => p.key} cols="28px 44px minmax(160px,2fr) minmax(90px,1fr) minmax(140px,1.4fr) 90px 70px 56px 110px 90px"
+        <VirtualTable testid="preview-table" rows={rows} rowHeight={54} height={460} rowKey={(p) => p.key} cols="28px 44px minmax(150px,1.6fr) minmax(90px,1fr) minmax(190px,1.8fr) 90px 70px 56px 110px 90px"
           header={[<input key="a" type="checkbox" aria-label="all" checked={rows.length > 0 && rows.every((r) => sel.has(r.key))} onChange={(e) => setSel(e.target.checked ? new Set(rows.map((r) => r.key)) : new Set())} />, '#', bi('Product', 'المنتج'), 'SKU', bi('Category', 'التصنيف'), bi('Price', 'السعر'), bi('Stock', 'المخزون'), bi('Var.', 'خيارات'), bi('Status', 'الحالة'), bi('Include', 'ضمّن')]}
           render={(p, i) => {
             const m = matches.get(p.key); const errs = errorsOf(p); const warns = p.issues.filter((x) => x.severity === 'warning'); const dfc = diffs.get(p.key)?.length ?? 0;
