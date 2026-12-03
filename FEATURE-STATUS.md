@@ -50,3 +50,29 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | Portfolio price suggestion | ✅ | Needs ≥ 3 comparable fixed prices in the chosen currency; subscriptions, quotations, archived and other currencies excluded; never auto-applied |
 | Pricing extraction: stated min/max/avg, never computed average | ✅ | "30 ألف إلى 45 ألف جنيه" → min 30000, max 45000, EGP, average empty |
 | Scanned PDFs, legacy .doc/.xls, real AI analysis, server-side storage | ❌ / 🔜 | Same limits as Brief Import |
+
+## E-commerce Bulk Product Import & Catalog Management (added)
+| Feature | Status | Notes |
+|---|---|---|
+| Products & Services page options (add product, add service, import from online store, download template) + link to catalog | ✅ | Manual flows unchanged |
+| Upload: .xlsx, .xls, .csv, UTF-8 Arabic/English, several files, several sheets, drag-drop, size/format validation, corrupt/password files rejected | ✅ | 25 MB / 20,000 rows / 200 columns per file. Windows-1256 CSV is decoded with a visible warning |
+| Platform adapters: Shopify, WooCommerce | ✅ | Built from the documented export formats; tested with realistic fixtures |
+| Platform adapters: Salla, Zid, Easy Orders | 🧪 best effort | Common column names only — **not verified against real exports**; the UI says so. Custom files work for any platform |
+| Auto-detect platform + auto column mapping (EN/AR synonyms) + manual correction + saved mapping templates | ✅ | Confidence badges; unmapped columns ignored; custom variant attributes supported |
+| Validation (missing name, invalid/negative/missing price, duplicate SKU/ID, missing category, invalid image URL, invalid stock, unsupported status, mixed currency, orphan variants) | ✅ | Errors skip only the bad record; warnings never block |
+| Variants: group by handle / parent id / external id; own SKU, price, cost, stock, attributes; split/merge in preview | ✅ | Never grouped by name |
+| Categories: hierarchy detection, create / use existing / merge / rename / add parent-child, uncategorized fix, bulk assign | ✅ | |
+| Duplicate prevention: external ID+platform+store → SKU → handle; Skip (default), Update selected field groups, Review & Merge | ✅ | Review is per product × field group (not per single field) |
+| Preview: 8 stats, search, filters, inline edit, include/exclude, error report CSV | ✅ | Virtualised table |
+| Large files: batches of 250, progress, cancel, retry failed rows, storage pre-check, undo of a batch the browser refuses | ✅ | Tested 1,000 / 5,000 / 7,000 / 20,000 rows. **Practical limit ≈ 4,000–5,000 products in the demo (localStorage ~5 MB)**; bigger files import "what fits" and say so |
+| Import history, reports, retry failed, rollback | ✅ | Rollback keeps products that are linked to strategies or edited since; restores updated fields only if unchanged |
+| Catalog page: table, grid, by-category views; search/filter/sort/pagination; bulk category, priority, classification, status, archive; export CSV/Excel; N/A for missing values | ✅ | Product detail = existing product page |
+| Marketing classification (Hero, Best Seller, High-Margin, Entry, Premium, New, Seasonal, Cross-Sell, Upsell, Low-Priority, Not selected) | ✅ | Always manual / bulk — never auto-assigned |
+| Marketing product groups (manual + rule-based) and category/group-level strategy targeting + scope filter (`cat:` / `grp:`) | ✅ | Group & category scope covered by unit tests; one browser check for group creation |
+| Business Brief pricing proposal from the catalog (min, max, average, median, active products, categories) | ✅ | Proposal only; applied to the form fields and still needs Save. Parent price = cheapest variant; average needs ≥ 3 prices |
+| Template download (Excel + CSV) with samples, instructions, required/optional, AR/EN names | ✅ | Only Product Name is required |
+| Storage full → visible error + batch undone; pending save flushed on page hide | ✅ | |
+| AI-assisted mapping / categorisation | ❌ not built | Optional in the brief; deterministic only |
+| Live API sync with stores | ❌ / 🔜 | Not built, no fake connection |
+| Web Worker parsing | ❌ | Chunked + fast; fine up to the limits above |
+| Real multi-user attribution (`user`) | 🧪 | Uses the demo "viewing as" user
