@@ -9,13 +9,11 @@ import { Badge } from '@/components/ui/badge';
 import { EntityForm } from '@/components/forms/EntityForm';
 import { Rich } from '@/components/shared/Rich';
 import { getEntity } from '@/lib/entities';
-import { OPTIONS } from '@/lib/options';
 import { useT, useClientId, useCollection, useCan } from '@/hooks';
 import { cn, tx } from '@/lib/utils';
 import { useData } from '@/stores/dataStore';
-import { legacyItems } from '@/services';
-import { Package } from 'lucide-react';
 import { Briefcase, Sparkles } from 'lucide-react';
+import { OfferingCard } from './OfferingCard';
 
 const SECTIONS: { id: string; en: string; ar: string }[] = [
   { id: 'Overview', en: 'Overview', ar: 'نظرة عامة' }, { id: 'Offer', en: 'Offer', ar: 'العرض' }, { id: 'Objectives & economics', en: 'Objectives & economics', ar: 'الأهداف والاقتصاديات' },
@@ -62,14 +60,7 @@ export default function BusinessPage() {
         </nav>
         <div className="space-y-4">
           {bySection.map((s) => s.id === 'Offer' ? (
-            <Card key={s.id} id={`bi-${s.id}`}>
-              <CardHeader title={t('of.bi.card')} action={<Link to={`/c/${cid}/offers`} className="text-xs text-brand hover:underline">{t('of.bi.go')} →</Link>} />
-              <CardBody className="space-y-2 text-sm">
-                <p className="flex flex-wrap items-center gap-2"><Package size={15} className="text-brand" /><b className="num">{offers.filter((o) => o.archived !== 'yes').length}</b> {t('of.bi.count')}{profile.offerModel && <Badge tone="brand">{L(OPTIONS.offerModel.find((x) => x.value === profile.offerModel)?.label)}</Badge>}</p>
-                <ul className="list-disc ps-5 text-muted">{offers.filter((o) => o.archived !== 'yes').slice(0, 6).map((o) => <li key={o.id}><Link className="hover:text-brand" to={`/c/${cid}/offers/${o.id}`}>{L(o.name)}</Link></li>)}</ul>
-                {legacyItems(profile, offers).length > 0 && <p className="text-xs text-warning">⚠ {legacyItems(profile, offers).length} {t('of.bi.legacy')}</p>}
-              </CardBody>
-            </Card>
+            <OfferingCard key={s.id} cid={cid} profile={profile} offers={offers} />
           ) : (
             <Card key={s.id} id={`bi-${s.id}`}>
               <CardHeader title={lang === 'ar' ? s.ar : s.en} action={can('business', 'edit') && <Button variant="ghost" size="sm" onClick={() => setEdit(s.id)}><Pencil size={13} />{t('c.edit')}</Button>} />

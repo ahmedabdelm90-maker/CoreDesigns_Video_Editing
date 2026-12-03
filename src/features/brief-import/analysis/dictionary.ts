@@ -6,7 +6,7 @@ export const norm = (s: string) => s.toLowerCase()
   .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
   .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 
-export interface FieldMap { fieldId: string; list?: boolean; kw: string[]; section?: string; review?: boolean; note?: string }
+export interface FieldMap { fieldId: string; list?: boolean; num?: boolean; money?: boolean; kw: string[]; section?: string; review?: boolean; note?: string }
 
 /** Business-wide fields → existing `businessProfiles` schema. Keywords are normalised (see norm()). */
 export const BUSINESS_MAP: FieldMap[] = [
@@ -29,6 +29,13 @@ export const BUSINESS_MAP: FieldMap[] = [
   { fieldId: 'previousPerformance', section: 'Market context', kw: ['previous marketing', 'past marketing', 'previous campaigns', 'past campaigns', 'marketing results', 'الاداء التسويقي السابق', 'حملات سابقه', 'نتائج سابقه', 'الحملات السابقه'] },
   { fieldId: 'customerJourney', list: true, section: 'Market context', kw: ['customer journey', 'buyer journey', 'رحله العميل'] },
   { fieldId: 'challenges', list: true, section: 'Market context', kw: ['business challenges', 'challenges', 'pain points of the business', 'التحديات', 'تحديات'] },
+  { fieldId: 'offerOverview', section: 'Offer', kw: ['products and services overview', 'products and services', 'products services overview', 'what we offer', 'general overview of products and services', 'نبذه عامه عن المنتجات والخدمات', 'نبذه عن المنتجات والخدمات', 'المنتجات والخدمات التي نقدمها', 'ما نقدمه'] },
+  { fieldId: 'offerModel', section: 'Offer', kw: ['what does the business offer', 'offering type', 'business offering', 'ماذا يقدم البيزنس', 'نوع العرض'] },
+  { fieldId: 'currency', section: 'Offer', kw: ['currency', 'pricing currency', 'العمله', 'العمله المستخدمه في التسعير'] },
+  { fieldId: 'minPrice', section: 'Offer', num: true, kw: ['minimum price', 'lowest price', 'min price', 'اقل سعر', 'اقل سعر منتج او خدمه', 'الحد الادني للسعر'] },
+  { fieldId: 'maxPrice', section: 'Offer', num: true, kw: ['maximum price', 'highest price', 'max price', 'اعلي سعر', 'اعلي سعر منتج او خدمه', 'الحد الاقصي للسعر'] },
+  { fieldId: 'avgPrice', section: 'Offer', num: true, kw: ['average price', 'avg price', 'average product price', 'متوسط الاسعار', 'متوسط السعر', 'متوسط اسعار المنتجات والخدمات'] },
+  { fieldId: 'pricingNotes', section: 'Offer', kw: ['pricing notes', 'pricing details', 'payment plans', 'installments', 'ملاحظات التسعير', 'ملاحظات حول التسعير', 'التقسيط', 'خطط الدفع'] },
   { fieldId: 'pricing', section: 'Offer', review: true, note: 'bizPrice', kw: ['price range', 'pricing', 'pricing overview', 'نطاق الاسعار', 'الاسعار', 'التسعير'] },
 ];
 
@@ -74,6 +81,17 @@ export const AUDIENCE_MAP: FieldMap[] = [
   { fieldId: 'currentSituation', kw: ['current situation', 'الوضع الحالي'] },
   { fieldId: 'desiredSituation', kw: ['desired situation', 'الوضع المطلوب'] },
 ];
+/**
+ * Client-level answers asked by the onboarding wizard (not fields of the business profile). Used only in onboarding mode.
+ */
+export const CLIENT_MAP: (FieldMap & { money?: boolean })[] = [
+  { fieldId: 'clientName', kw: ['client name', 'business name', 'company name', 'brand name', 'اسم العميل', 'اسم الشركه', 'اسم البيزنس', 'اسم البراند', 'اسم النشاط', 'اسم المشروع'] },
+  { fieldId: 'industry', kw: ['industry', 'sector', 'business field', 'المجال', 'القطاع', 'مجال العمل', 'نوع النشاط', 'النشاط'] },
+  { fieldId: 'channels', list: true, kw: ['marketing channels', 'channels', 'platforms', 'قنوات التسويق', 'القنوات التسويقيه', 'المنصات', 'القنوات'] },
+  { fieldId: 'monthlyBudget', money: true, kw: ['advertising budget', 'ad budget', 'monthly ad budget', 'marketing budget', 'ميزانيه الاعلانات', 'ميزانيه الاعلانات الشهريه', 'ميزانيه التسويق', 'الميزانيه الاعلانيه'] },
+  { fieldId: 'objective', kw: ['marketing objective', 'marketing goal', 'main marketing goal', 'الهدف التسويقي', 'هدف التسويق', 'الهدف التسويقي الحالي'] },
+  { fieldId: 'kpis', list: true, kw: ['kpis', 'target kpis', 'مؤشرات الاداء', 'مؤشرات الاداء المستهدفه'] },
+];
 export const AUDIENCE_NAME_KW = ['segment name', 'segment', 'persona', 'audience', 'اسم الشريحه', 'الشريحه', 'شريحه', 'بيرسونا', 'الجمهور'];
 export const COMPETITOR_MAP: FieldMap[] = [
   { fieldId: 'positioning', kw: ['positioning', 'التموضع', 'الوصف', 'description'] },
@@ -111,11 +129,12 @@ export function matchLabel<T extends { kw: string[] }>(label: string, maps: T[])
 
 const AR_DIG = '٠١٢٣٤٥٦٧٨٩';
 export interface Money { value: number; currency?: string }
+export const detectCurrency = (raw: string): string | undefined => CUR.find(([r]) => r.test(raw))?.[1];
 const CUR: [RegExp, string][] = [[/egp|جنيه|ج\.?م|le\b|£e/i, 'EGP'], [/usd|\$|دولار/i, 'USD'], [/sar|ريال/i, 'SAR'], [/aed|درهم/i, 'AED'], [/eur|€|يورو/i, 'EUR']];
 const toNum = (s: string) => parseFloat(s.replace(/[٠-٩]/g, (d) => String(AR_DIG.indexOf(d))).replace(/[,٬\s]/g, '').replace('٫', '.'));
 /** Parses "5,000 EGP", "٥٠٠٠ جنيه", "5k". Returns null when no number is present (missing ≠ zero). Keeps currency text separately. */
 export function parseMoney(raw: string): Money | null {
-  const m = /(\d[\d,٬٠-٩\s]*(?:[.٫]\d+)?)\s*(k(?![a-z])|ألف)?/i.exec(raw.replace(/[٠-٩]/g, (d) => String(AR_DIG.indexOf(d))));
+  const m = /(\d[\d,٬٠-٩\s]*(?:[.٫]\d+)?)\s*(k(?![a-z])|ألف|الف)?/i.exec(raw.replace(/[٠-٩]/g, (d) => String(AR_DIG.indexOf(d))));
   if (!m) return null;
   let v = toNum(m[1]); if (!Number.isFinite(v)) return null;
   if (m[2]) v *= 1000;
@@ -124,7 +143,7 @@ export function parseMoney(raw: string): Money | null {
 /** "5,000 - 20,000 EGP" → {min,max}. Single value → null (use parseMoney). */
 export function parseRange(raw: string): { min: Money; max: Money } | null {
   const t = raw.replace(/[٠-٩]/g, (d) => String(AR_DIG.indexOf(d)));
-  const m = /(\d[\d,٬]*(?:\.\d+)?)\s*(k)?\s*(?:-|–|—|to|إلى|الى)\s*(\d[\d,٬]*(?:\.\d+)?)\s*(k)?/i.exec(t);
+  const m = /(\d[\d,٬]*(?:\.\d+)?)\s*(k(?![a-z])|ألف|الف)?\s*(?:-|–|—|to|إلى|الى)\s*(\d[\d,٬]*(?:\.\d+)?)\s*(k(?![a-z])|ألف|الف)?/i.exec(t);
   if (!m) return null;
   const a = toNum(m[1]) * (m[2] ? 1000 : 1); const b = toNum(m[3]) * (m[4] ? 1000 : 1);
   if (!Number.isFinite(a) || !Number.isFinite(b)) return null;

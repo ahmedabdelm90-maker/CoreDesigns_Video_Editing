@@ -15,12 +15,12 @@ const tick = () => new Promise<void>((r) => setTimeout(r, 0));
  * Runs the analysis in real, separate steps; `onStage` fires when a step has actually completed (not on a timer).
  * `remote` supplies pre-fetched provider results (already schema-validated); otherwise the deterministic rule-based analyzer runs locally.
  */
-export async function runAnalysis(docs: ExtractedDoc[], db: DB, clientId: string, onStage: (s: Stage, detail?: string) => void, remote?: AnalysisResult[]): Promise<PipelineOut> {
+export async function runAnalysis(docs: ExtractedDoc[], db: DB, clientId: string, onStage: (s: Stage, detail?: string) => void, remote?: AnalysisResult[], opts: { onboarding?: boolean } = {}): Promise<PipelineOut> {
   const readable = docs.filter((d) => ['ok', 'partial'].includes(d.status));
   onStage('extracting', `${readable.reduce((s, d) => s + d.blocks.length + d.tables.reduce((x, t) => x + t.rows.length, 0), 0)}`); await tick();
   let raw: AnalysisResult[]; let unmapped = 0;
   if (remote) raw = remote.map((r) => analysisResultSchema.parse(r));
-  else { raw = []; for (const d of readable) { const r = walkDocument(d); unmapped += r.unmapped; raw.push(r); } }
+  else { raw = []; for (const d of readable) { const r = walkDocument(d, opts); unmapped += r.unmapped; raw.push(r); } }
   const names = Object.fromEntries(docs.map((d) => [d.id, d.name]));
   const c = consolidate(raw, names);
   onStage('offers', `${c.entities.filter((e) => e.entityType === 'offer').length}`); await tick();

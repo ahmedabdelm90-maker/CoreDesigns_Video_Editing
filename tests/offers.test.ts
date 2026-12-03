@@ -81,3 +81,22 @@ describe('demo text repair', () => {
     expect(m.campaigns.find((c) => c.id === 'y')!.name).toEqual(['A', 'ب']);
   });
 });
+
+import { validatePricing, avgPosition, portfolioPricing } from '../src/services/pricing';
+describe('business pricing summary', () => {
+  it('validates min ≤ avg ≤ max only between present values', () => {
+    expect(validatePricing(30000, undefined, 45000).ok).toBe(true); expect(validatePricing(30000, 37000, 45000).ok).toBe(true);
+    expect(validatePricing(30000, 50000, 45000).errors).toContain('avgGtMax'); expect(validatePricing(30000, 20000, 45000).errors).toContain('minGtAvg'); expect(validatePricing(50000, undefined, 45000).errors).toContain('minGtMax');
+    expect(validatePricing(null, null, null).ok).toBe(true);
+  });
+  it('positions the average on the range; null when it cannot be placed', () => { expect(avgPosition(0, 50, 100)).toBe(50); expect(avgPosition(10, null, 20)).toBeNull(); expect(avgPosition(10, 5, 10)).toBeNull(); });
+  const o = (x: Record<string, unknown>) => ({ id: Math.random().toString(), createdAt: '', updatedAt: '', ...x }) as any;
+  it('suggests min/max from comparable prices; average needs ≥3 fixed prices and is their mean', () => {
+    const few = portfolioPricing([o({ pricingModel: 'fixed', fixedPrice: 30000 }), o({ pricingModel: 'fixed', fixedPrice: 45000 })], 'EGP'); expect(few).toMatchObject({ min: 30000, max: 45000, avg: null, reason: 'few' });
+    const many = portfolioPricing([o({ pricingModel: 'fixed', fixedPrice: 30000 }), o({ pricingModel: 'fixed', fixedPrice: 33000 }), o({ pricingModel: 'fixed', fixedPrice: 45000 })], 'EGP'); expect(many.avg).toBe(36000); // not (30000+45000)/2
+  });
+  it('excludes subscriptions, quotations, archived and other-currency offers', () => {
+    const r = portfolioPricing([o({ pricingModel: 'subscription', subscriptionPrice: 100 }), o({ pricingModel: 'quotation' }), o({ pricingModel: 'fixed', fixedPrice: 5, archived: 'yes' }), o({ pricingModel: 'fixed', fixedPrice: 9, currency: 'USD' }), o({ pricingModel: 'range', minPrice: 1000, maxPrice: 2000 })], 'EGP');
+    expect(r).toMatchObject({ min: 1000, max: 2000, avg: null, excluded: 3 }); expect(portfolioPricing([], 'EGP').reason).toBe('none');
+  });
+});

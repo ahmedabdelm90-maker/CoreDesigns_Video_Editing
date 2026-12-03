@@ -143,7 +143,7 @@ export function ReviewStep({ cid, imp, setImp, onNext, onBack }: { cid: string; 
               <div key={p.id} className="grid gap-3 p-4 lg:grid-cols-[1.1fr_1fr_1fr_auto]" data-testid="answer-row" data-field={p.fieldId} data-status={p.status} data-decision={p.decision}>
                 <div className="space-y-1"><div className="text-xs text-muted">{t('bi.rev.question')}</div><div className="text-sm font-medium">{fieldLabel(p.entityType, p.fieldId, lang)}</div>
                   {e && <Badge tone="neutral">{entName(e)}</Badge>}<div className="flex flex-wrap gap-1"><StatusBadge p={p} /><ConfBadge c={p.confidence} /></div>
-                  {nk && <p className="text-[11px] text-warning">{t(`bi.note.${nk}`)}{p.note && !['derived', 'startingFrom', 'kindFromSection', 'bizPrice', 'period', 'userAnswer'].includes(p.note) ? ` (${p.note})` : ''}</p>}
+                  {nk && <p className="text-[11px] text-warning">{t(`bi.note.${nk}`)}{p.note && !['derived', 'startingFrom', 'kindFromSection', 'bizPrice', 'period', 'userAnswer', 'fragment'].includes(p.note) ? ` (${p.note})` : ''}</p>}
                   {!nk && p.note && p.note.length <= 4 && <p className="text-[11px] text-muted">{p.note}</p>}</div>
                 <div className="space-y-1"><div className="text-xs text-muted">{t('bi.rev.current')}</div><div className={cn('text-sm', !hasCur && 'text-muted')} dir="auto">{hasCur ? fmtValue(p.entityType, p.fieldId, cur, lang, db) : t('bi.rev.none')}</div>
                   {hasCur && p.decision !== 'accepted' && <p className="text-[11px] text-muted">{t('bi.rev.existingKept')}</p>}</div>

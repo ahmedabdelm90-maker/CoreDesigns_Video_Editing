@@ -5,7 +5,7 @@ import { COL, businessEntity, existingValue, findExisting, isEmpty } from './mer
 import { GROUPS, groupOf, type Group } from './format';
 import type { ExtractedDoc, Proposal, ProposedEntity } from './types';
 
-const REQ: Record<'business' | 'brand' | 'marketing', string[]> = { business: ['overview', 'model', 'targetMarkets', 'objectives'], brand: ['usp', 'positioning', 'tone'], marketing: ['sw_s', 'sw_w', 'previousPerformance', 'challenges'] };
+const REQ: Record<'business' | 'brand' | 'marketing', string[]> = { business: ['overview', 'model', 'targetMarkets', 'offerOverview', 'minPrice', 'maxPrice', 'objectives'], brand: ['usp', 'positioning', 'tone'], marketing: ['sw_s', 'sw_w', 'previousPerformance', 'challenges'] };
 const AUD_REQ = ['demographics', 'painPoints', 'motivations', 'objections'];
 const COMP_REQ = ['positioning', 'pricing', 'strengths', 'weaknesses'];
 /** Only directly supported, non-conflicting, non-rejected proposals count as answers. Inferred / review-needed suggestions never raise the percentage. */

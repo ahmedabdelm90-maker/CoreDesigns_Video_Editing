@@ -31,4 +31,4 @@ export function sourceLabel(s: Source, lang: Lang): string {
   else { if (s.page) parts.push(`${lang === 'ar' ? 'ص' : 'p.'}${s.page}`); if (s.paragraph) parts.push(`${lang === 'ar' ? 'فقرة' : '¶'}${s.paragraph}`); }
   return parts.join(' · ');
 }
-export const noteKey = (p: Proposal): string | null => (p.note && ['derived', 'startingFrom', 'kindFromSection', 'bizPrice', 'period', 'userAnswer'].includes(p.note) ? p.note : null);
+export const noteKey = (p: Proposal): string | null => (p.note && ['derived', 'startingFrom', 'kindFromSection', 'bizPrice', 'period', 'userAnswer', 'fragment'].includes(p.note) ? p.note : null);

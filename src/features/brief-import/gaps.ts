@@ -10,7 +10,7 @@ export const GAP_GROUPS = ['business', 'offers', 'pricing', 'financial', 'audien
 export type GapGroup = (typeof GAP_GROUPS)[number];
 export interface Question { id: string; group: GapGroup; priority: 1 | 2 | 3; entityId: string; entityType: Proposal['entityType']; entityName: string; fieldId: string; labelEn: string; labelAr: string; reason: 'missing' | 'conflicting' | 'review' }
 
-const BUSINESS_REQUIRED = ['overview', 'model', 'targetMarkets', 'objectives', 'usp', 'positioning', 'tone', 'sw_s', 'sw_w', 'previousPerformance', 'challenges'];
+const BUSINESS_REQUIRED = ['overview', 'model', 'targetMarkets', 'offerOverview', 'currency', 'minPrice', 'maxPrice', 'avgPrice', 'objectives', 'usp', 'positioning', 'tone', 'sw_s', 'sw_w', 'previousPerformance', 'challenges'];
 const AUD_REQUIRED = ['demographics', 'painPoints', 'motivations', 'objections'];
 const COMP_REQUIRED = ['positioning', 'pricing', 'strengths', 'weaknesses'];
 const PRICE_FIELDS = new Set(['pricingModel', 'fixedPrice', 'minPrice', 'maxPrice', 'discountedPrice', 'subscriptionPrice', 'quotationNote', 'originalPrice']);
@@ -29,7 +29,7 @@ export function computeGaps(db: DB, clientId: string, entities: ProposedEntity[]
   const push = (q: Omit<Question, 'id'>) => { qs.push({ ...q, id: `${q.entityId}:${q.fieldId}` }); };
 
   const prof = findExisting(db, clientId, businessEntity());
-  for (const f of BUSINESS_REQUIRED) if (!has('business', f, prof)) { const l = labelOf('businessProfiles', f); push({ group: 'business', priority: ['overview', 'model', 'objectives'].includes(f) ? 1 : 2, entityId: 'business', entityType: 'business', entityName: '', fieldId: f, labelEn: l.en, labelAr: l.ar, reason: 'missing' }); }
+  for (const f of BUSINESS_REQUIRED) if (!has('business', f, prof)) { const l = labelOf('businessProfiles', f); push({ group: 'business', priority: ['overview', 'model', 'objectives', 'offerOverview', 'minPrice', 'maxPrice'].includes(f) ? 1 : 2, entityId: 'business', entityType: 'business', entityName: '', fieldId: f, labelEn: l.en, labelAr: l.ar, reason: 'missing' }); }
 
   for (const e of entities.filter((x) => x.action !== 'skip')) {
     const rec = e.matchId ? db[COL[e.entityType as Exclude<typeof e.entityType, 'business'>]]?.find((r) => r.id === e.matchId) ?? null : null;

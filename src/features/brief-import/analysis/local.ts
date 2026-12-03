@@ -1,8 +1,8 @@
 import type { AnalysisResult, Block, ExtractedDoc, EntityType, Source, SourceRef, Table } from '../types';
 import { colLetter } from '../extraction/common';
 import {
-  AUDIENCE_MAP, AUDIENCE_NAME_KW, BUSINESS_MAP, COMPETITOR_MAP, COMPETITOR_NAME_KW, LIST_HEADINGS, OFFER_MAP, OFFER_NAME_KW, REVENUE_NAME_KW,
-  kindFromWord, matchLabel, norm, parseMoney, parseRange, splitList, type FieldMap, type OfferMap,
+  AUDIENCE_MAP, AUDIENCE_NAME_KW, BUSINESS_MAP, CLIENT_MAP, COMPETITOR_MAP, COMPETITOR_NAME_KW, LIST_HEADINGS, OFFER_MAP, OFFER_NAME_KW, REVENUE_NAME_KW,
+  detectCurrency, kindFromWord, matchLabel, norm, parseMoney, parseRange, splitList, type FieldMap, type OfferMap,
 } from './dictionary';
 
 type Prop = AnalysisResult['proposals'][number];
@@ -21,7 +21,8 @@ class Walker {
   private list: { type: Exclude<EntityType, 'business'>; level: number; kind?: string } | null = null;
   private acc: Acc | null = null;
   private flaggedSeen = false;
-  constructor(private doc: ExtractedDoc) {}
+  constructor(private doc: ExtractedDoc, private onboarding = false) {}
+  private get bmaps(): (FieldMap & { money?: boolean; num?: boolean })[] { return this.onboarding ? [...BUSINESS_MAP, ...CLIENT_MAP] : BUSINESS_MAP; }
 
   private src(b: { ref: SourceRef; text: string }, cell?: string, sheet?: string): Source {
     return { docId: this.doc.id, docName: this.doc.name, page: b.ref.page, paragraph: b.ref.paragraph, sheet: sheet ?? b.ref.sheet, cell: cell ?? b.ref.cell, row: b.ref.row, excerpt: b.text.slice(0, 300) };
@@ -52,13 +53,34 @@ class Walker {
     if (m.fieldId === 'category') { this.put('offer', id, 'categoryId', v, source, base); return; }
     this.put('offer', id, m.fieldId, m.list ? splitList(v) : v, source, base);
   }
-  private emitGeneric(type: EntityType, id: string, m: FieldMap, raw: string, source: Source, exact: boolean) {
+  private emitGeneric(type: EntityType, id: string, m: FieldMap & { money?: boolean; num?: boolean }, raw: string, source: Source, exact: boolean) {
     const v = raw.trim(); if (!v || EMPTY.test(v)) return;
     const extra: Partial<Prop> = { confidence: exact ? 'high' : 'medium' };
     if (m.review) { extra.requiresReview = true; extra.note = m.note; }
+    if (type === 'business' && (m.money || m.num)) { const p = parseMoney(v); if (!p) { this.unmapped++; return; } this.put(type, id, m.fieldId, p.value, source, { ...extra, note: p.currency }); if (m.fieldId !== 'monthlyBudget' && p.currency) this.put(type, id, 'currency', p.currency, source, extra); return; }
+    if (type === 'business' && m.fieldId === 'currency') { const c = detectCurrency(v) ?? (/^[A-Z]{3}$/.test(v.toUpperCase()) ? v.toUpperCase() : undefined); if (c) this.put(type, id, 'currency', c, source, extra); else this.unmapped++; return; }
+    if (type === 'business' && m.fieldId === 'offerModel') { const n = norm(v); const p = /منتج|product/.test(n); const sv = /خدم|service/.test(n); const val = p && sv ? 'both' : p ? 'products' : sv ? 'services' : null; if (val) this.put(type, id, 'offerModel', val, source, extra); else this.unmapped++; return; }
     this.put(type, id, m.fieldId, m.list ? splitList(v) : v, source, extra);
+    // a stated price range ("Prices: 30,000 – 45,000 EGP") also fills the business-level min / max — the average is never derived
+    if (type === 'business' && m.fieldId === 'pricing') this.priceRange(v, source, extra);
   }
-  private mapsOf(t: EntityType): FieldMap[] { return t === 'offer' ? OFFER_MAP : t === 'audience' ? AUDIENCE_MAP : t === 'competitor' ? COMPETITOR_MAP : t === 'revenueStream' ? [{ fieldId: 'currentRevenue', kw: ['revenue', 'monthly revenue', 'الايراد', 'الايراد الشهري'] } as FieldMap] : BUSINESS_MAP; }
+  /** Min / max stated in a text. Average price is NEVER computed here (the distribution of prices is unknown). */
+  private priceRange(text: string, source: Source, extra: Partial<Prop> = {}) {
+    const r = parseRange(text); if (!r) return false;
+    this.put('business', 'business', 'minPrice', r.min.value, source, { ...extra, note: r.min.currency });
+    this.put('business', 'business', 'maxPrice', r.max.value, source, { ...extra, note: r.max.currency });
+    if (r.min.currency) this.put('business', 'business', 'currency', r.min.currency, source, extra);
+    return true;
+  }
+  /** Free-text sentences like "نقدم ركنات وانتريهات جاهزة، وتتراوح الأسعار من 30 ألف إلى 45 ألف جنيه". */
+  private priceSentence(b: Block, coveredByAcc: boolean) {
+    if (this.cur || !/(price|prices|pricing|range|سعر|اسعار|أسعار|الأسعار|تتراوح|يتراوح)/i.test(b.text)) return;
+    const src = this.src(b); if (!this.priceRange(b.text, src, { confidence: 'medium' })) return;
+    if (coveredByAcc) return;
+    const head = b.text.split(/[،,.]?\s*(?:و)?(?:تتراوح|يتراوح|الأسعار|الاسعار|prices?\s+(?:range|start|vary)|with prices)/i)[0].replace(/^\s*(?:نقدم|نوفر|نبيع|نصنع|we\s+(?:offer|sell|provide|make))\s+/i, '').trim();
+    if (head.length >= 6) this.put('business', 'business', 'offerOverview', head, src, { confidence: 'medium', requiresReview: true, note: 'fragment' });
+  }
+  private mapsOf(t: EntityType): FieldMap[] { return t === 'offer' ? OFFER_MAP : t === 'audience' ? AUDIENCE_MAP : t === 'competitor' ? COMPETITOR_MAP : t === 'revenueStream' ? [{ fieldId: 'currentRevenue', kw: ['revenue', 'monthly revenue', 'الايراد', 'الايراد الشهري'] } as FieldMap] : this.bmaps; }
   private emit(type: EntityType, id: string, m: FieldMap, raw: string, source: Source, exact: boolean) {
     if (type === 'offer') this.emitOffer(m as OfferMap, id, raw, source, exact);
     else if (type === 'revenueStream') { const p = parseMoney(raw); if (p) this.put(type, id, 'currentRevenue', p.value, source, { status: 'review', requiresReview: true, note: p.currency ?? 'period' }); }
@@ -115,7 +137,7 @@ class Walker {
       const m = matchLabel(label, this.mapsOf(this.cur.type));
       if (m) { this.emit(this.cur.type, this.cur.id, m.map, value, source, m.exact); return true; }
     }
-    const bm = matchLabel(label, BUSINESS_MAP);
+    const bm = matchLabel(label, this.bmaps);
     if (bm) { this.cur = null; this.list = null; this.emit('business', 'business', bm.map, value, source, bm.exact); return true; }
     this.unmapped++; return false;
   }
@@ -135,12 +157,13 @@ class Walker {
       }
       if (this.list && (b.level ?? 1) <= this.list.level) this.list = null;
       const kv = this.splitKV(b.text); if (kv && this.handleLabel(kv[0], kv[1], b)) return;
-      const bm = matchLabel(b.text, BUSINESS_MAP);
+      const bm = matchLabel(b.text, this.bmaps);
       if (bm) { this.cur = null; this.acc = { type: 'business', entityId: 'business', map: bm.map, exact: bm.exact, first: b, parts: [] }; return; }
       this.cur = null; return;
     }
     const kv = this.splitKV(b.text);
     if (kv && this.handleLabel(kv[0], kv[1], b)) return;
+    this.priceSentence(b, !!this.acc);
     if (this.acc) { this.acc.parts.push(b.text); return; }
     if (this.list && b.kind === 'list' && !this.cur) { this.itemEntity(this.list.type, b.text, this.src(b), this.list.kind); this.cur = null; return; }
     this.unmapped++;
@@ -197,8 +220,8 @@ class Walker {
   }
 }
 
-export function walkDocument(doc: ExtractedDoc): AnalysisResult & { unmapped: number } {
-  const w = new Walker(doc);
+export function walkDocument(doc: ExtractedDoc, opts: { onboarding?: boolean } = {}): AnalysisResult & { unmapped: number } {
+  const w = new Walker(doc, !!opts.onboarding);
   doc.blocks.forEach((b, i) => {
     // Documents without heading styles (many PDFs / plain Word files): a short title-like line inside a products/audience section
     // that is immediately followed by "label: value" lines starts a new record.

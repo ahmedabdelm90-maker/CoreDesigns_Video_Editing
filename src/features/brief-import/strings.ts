@@ -76,6 +76,7 @@ const P: [string, string, string][] = [
   ['dec.pending', 'Pending', 'معلّق'], ['dec.accepted', 'Accepted', 'مقبول'], ['dec.rejected', 'Rejected', 'مرفوض'],
   ['conf.high', 'Strong evidence', 'دليل قوي'], ['conf.medium', 'Moderate evidence', 'دليل متوسط'], ['conf.low', 'Weak / needs checking', 'دليل ضعيف / محتاج تأكيد'],
   ['conf.note', 'Evidence quality is not a probability: it reflects how explicit the source is.', 'جودة الدليل مش احتمال: بتعبّر عن وضوح المصدر.'],
+  ['note.fragment', 'Taken from part of a sentence — please check the wording', 'مأخوذ من جزء من جملة — راجع الصياغة'], ['note.stated', 'Stated in the document', 'مذكور في المستند'],
   ['note.derived', 'Derived from the price format', 'مستنتج من شكل السعر'], ['note.startingFrom', 'Source says "starting from" — treated as a minimum, not a fixed price', 'المصدر بيقول "يبدأ من" — اتعامل كحد أدنى مش سعر ثابت'], ['note.kindFromSection', 'Type taken from the section / sheet name', 'النوع مأخوذ من اسم القسم / الشيت'],
   ['note.bizPrice', 'Business-wide statement — NOT applied to any product', 'كلام عام عن البيزنس — مش بيتطبق على أي منتج'], ['note.period', 'Check the period (monthly?) before accepting', 'اتأكد من الفترة (شهري؟) قبل القبول'], ['note.userAnswer', 'Answered by you', 'إجابتك أنت'],
   ['gap.title', 'Missing information', 'المعلومات الناقصة'],

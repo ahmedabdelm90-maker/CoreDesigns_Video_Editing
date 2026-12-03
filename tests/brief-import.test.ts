@@ -178,3 +178,21 @@ describe('PDF Arabic + headingless documents + review edits', () => {
     const pc = val(r.proposals, sofa.id, 'fixedPrice')!; const ch = chooseAlt(s0, pc.id, pc.alternatives[0]); expect(ch.proposals.find((p) => p.id === pc.id)).toMatchObject({ decision: 'accepted', edited: true });
   });
 });
+
+describe('business-level pricing extraction', () => {
+  const doc = (lines: string[]): ExtractedDoc => ({ id: 'd1', name: 'b.txt', ext: 'txt', size: 1, category: 'brief', status: 'ok', warnings: [], tables: [], blocks: lines.map((text, i) => ({ id: `b${i}`, kind: 'paragraph' as const, text, ref: { paragraph: i + 1 } })) });
+  it('Arabic range "من 30 ألف إلى 45 ألف جنيه": min/max/currency set, average NOT invented', async () => {
+    const r = await run([doc(['نقدم ركنات وانتريهات جاهزة وعمولة، وتتراوح الأسعار من 30 ألف إلى 45 ألف جنيه.'])]);
+    expect(val(r.proposals, 'business', 'minPrice')?.proposedValue).toBe(30000); expect(val(r.proposals, 'business', 'maxPrice')?.proposedValue).toBe(45000); expect(val(r.proposals, 'business', 'currency')?.proposedValue).toBe('EGP');
+    expect(val(r.proposals, 'business', 'avgPrice')).toBeUndefined(); expect(r.proposals.some((p) => p.proposedValue === 37500)).toBe(false);
+    expect(val(r.proposals, 'business', 'offerOverview')).toMatchObject({ proposedValue: 'ركنات وانتريهات جاهزة وعمولة', requiresReview: true });
+    expect(r.gaps.some((q) => q.fieldId === 'avgPrice')).toBe(true); // user is asked for it
+  });
+  it('labelled min / max / stated average / currency / offering type are mapped', async () => {
+    const r = await run([doc(['Minimum price: 4,200', 'Maximum price: 19,900', 'Average price: 11,000', 'Currency: SAR', 'What does the business offer: products and services'])]);
+    const g = (f: string) => val(r.proposals, 'business', f)?.proposedValue; expect([g('minPrice'), g('maxPrice'), g('avgPrice'), g('currency'), g('offerModel')]).toEqual([4200, 19900, 11000, 'SAR', 'both']);
+  });
+  it('"Pricing: X – Y" fills min/max but never the average', async () => {
+    const r = await run([doc(['Price range: 5,000 - 20,000 EGP'])]); expect(val(r.proposals, 'business', 'minPrice')?.proposedValue).toBe(5000); expect(val(r.proposals, 'business', 'avgPrice')).toBeUndefined();
+  });
+});
