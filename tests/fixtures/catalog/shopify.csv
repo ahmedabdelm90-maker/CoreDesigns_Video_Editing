@@ -1,0 +1,9 @@
+﻿Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Variant SKU,Variant Inventory Qty,Variant Price,Variant Compare At Price,Cost per item,Image Src,Status
+oversize-tee,Oversize T-Shirt,<p>Heavy cotton oversize tee</p>,Nova,Apparel > Clothing > Shirts,T-Shirts,"summer,cotton",Color,Black,Size,Medium,TEE-BLK-M,12,450,,200,https://cdn.example.com/tee-black.jpg,active
+oversize-tee,,,,,,,,Black,,Large,TEE-BLK-L,8,450,,200,,
+oversize-tee,,,,,,,,White,,Medium,TEE-WHT-M,0,480,550,210,,
+oversize-tee,,,,,,,,White,,Large,TEE-WHT-L,5,480,550,210,,
+oversize-tee,,,,,,,,,,,,,,,,https://cdn.example.com/tee-back.jpg,
+classic-cap,Classic Cap,Adjustable cap,Nova,Apparel > Accessories,Caps,cap,Title,Default Title,,,CAP-1,30,199,,80,https://cdn.example.com/cap.jpg,active
+denim-jacket,Denim Jacket,Winter jacket,Nova,Apparel > Clothing > Jackets,Jackets,,Size,M,,,JKT-M,4,1200,1500,600,https://cdn.example.com/jkt.jpg,draft
+denim-jacket,,,,,,,Size,L,,,JKT-L,2,1200,1500,600,,

@@ -1,0 +1,4 @@
+﻿Product Name,Product ID,SKU,Category,Subcategory,Description,Selling Price,Original Price,Cost,Currency,Stock,Product URL,Image URL,Parent Product ID,Color,Size,Status
+Basic Mug,M1,MUG-1,Home,Kitchen,Ceramic mug,90,120,40,EGP,50,https://shop.example.com/mug,https://cdn.example.com/mug.jpg,,,,active
+Basic Mug - Blue,M1-B,MUG-1-B,,,,90,,40,EGP,20,,,M1,Blue,,active
+Basic Mug - Red,M1-R,MUG-1-R,,,,95,,40,EGP,30,,,M1,Red,,active

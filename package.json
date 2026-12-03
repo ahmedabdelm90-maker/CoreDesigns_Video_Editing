@@ -12,6 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@e965/xlsx": "^0.20.3",
     "@fontsource/ibm-plex-sans-arabic": "^5.1.0",
     "@fontsource/inter": "^5.1.0",
     "@hookform/resolvers": "^3.9.0",

@@ -1,0 +1,10 @@
+﻿Product Name,SKU,Category,Price,Cost,Stock,Image URL,Status,Currency
+Wooden Chair,CH-1,Furniture > Chairs,"1,250.50",600,10,https://img.example.com/c.jpg,active,EGP
+Wooden Chair Duplicate,CH-1,Furniture > Chairs,1300,600,5,,active,EGP
+,NONAME-1,Furniture,300,,1,,active,EGP
+Bad Price Table,TB-1,Furniture > Tables,abc,,2,,active,EGP
+Negative Lamp,LP-1,Lighting,-50,,2,,active,EGP
+No Price Sofa,SF-1,Furniture > Sofas,,,3,not-a-url,active,EGP
+Stock Issue Desk,DK-1,,2500,1000,many,,weird-status,EGP
+Dollar Item,DL-1,Imports,40,,1,,active,USD
+Free Gift,GF-1,Imports,0,,1,,active,EGP

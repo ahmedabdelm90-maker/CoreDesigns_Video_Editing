@@ -17,7 +17,7 @@ export interface ReportData {
 export function buildReport(db: DB, clientId: string, template: string, lang: Lang, scope = 'all'): ReportData {
   const ar = lang === 'ar'; const L = (en: string, a: string) => (ar ? a : en);
   const client = db.clients.find((c) => c.id === clientId)!;
-  const by = (c: keyof DB) => db[c].filter((r: Rec) => r.clientId === clientId && ((LINK_COLLECTIONS as readonly string[]).includes(c) ? matchesScope(r, scope, db.offers) : true));
+  const by = (c: keyof DB) => db[c].filter((r: Rec) => r.clientId === clientId && ((LINK_COLLECTIONS as readonly string[]).includes(c) ? matchesScope(r, scope, db.offers, { cats: db.offerCategories, groups: db.productGroups }) : true));
   const camps = by('campaigns'), content = by('content'), tests = by('tests'), learnings = by('learnings'), plans = by('plans');
   const sum = (k: string) => camps.reduce((a, c) => a + (Number(c[k]) || 0), 0);
   const spend = sum('a_spend'), leads = sum('a_leads'), rev = sum('a_revenue'), budget = sum('budget');

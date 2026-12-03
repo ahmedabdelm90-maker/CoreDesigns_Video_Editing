@@ -3,6 +3,7 @@ import type { Rec } from '@/types';
 import { OFFER_TABS, type OfferTab } from '@/lib/offerEntities';
 import { getEntity, type FieldDef } from '@/lib/entities';
 import { deriveMetrics } from './metrics';
+import { descendantCategoryIds, groupMembers } from './catalog';
 
 const num = (v: unknown): number | null => (v === '' || v == null || Number.isNaN(Number(v)) ? null : Number(v));
 const filled = (v: unknown) => v != null && v !== '' && !(Array.isArray(v) && v.length === 0);
@@ -62,7 +63,8 @@ export function completion(o: Rec): Completion {
  *  - `category` targeting: the record's category equals the offer's category
  *  - `brand` (or untouched) records never match a specific offer
  */
-export function matchesOffer(rec: Rec, offerId: string, offers: Rec[]): boolean {
+export interface ScopeCtx { cats?: Rec[]; groups?: Rec[] }
+export function matchesOffer(rec: Rec, offerId: string, offers: Rec[], ctx: ScopeCtx = {}): boolean {
   const type = rec.targetType ?? (rec.offerIds?.length ? 'offers' : 'brand');
   const offer = offers.find((o) => o.id === offerId);
   if (type === 'offers') {
@@ -70,24 +72,31 @@ export function matchesOffer(rec: Rec, offerId: string, offers: Rec[]): boolean 
     if (ids.includes(offerId)) return true;
     return ids.some((id) => offers.find((o) => o.id === id)?.includedOfferIds?.includes(offerId));
   }
-  if (type === 'category') return !!offer?.categoryId && rec.offerCategoryId === offer.categoryId;
+  if (type === 'category') return !!offer?.categoryId && !!rec.offerCategoryId && (rec.offerCategoryId === offer.categoryId || descendantCategoryIds(ctx.cats ?? [], rec.offerCategoryId).has(offer.categoryId));
+  if (type === 'group') { const g = ctx.groups?.find((x) => x.id === rec.productGroupId); return !!g && !!offer && groupMembers(g, offers, ctx.cats ?? []).some((m) => m.id === offerId); }
   return false;
 }
 export const isBrandWide = (rec: Rec) => (rec.targetType ?? (rec.offerIds?.length ? 'offers' : 'brand')) === 'brand';
 
 /** Scope filter value: 'all' | '__brand' | offer id. */
-export function matchesScope(rec: Rec, scope: string | undefined, offers: Rec[]): boolean {
+export function matchesScope(rec: Rec, scope: string | undefined, offers: Rec[], ctx: ScopeCtx = {}): boolean {
   if (!scope || scope === 'all') return true;
   if (scope === '__brand') return isBrandWide(rec);
-  return matchesOffer(rec, scope, offers);
+  const type = rec.targetType ?? (rec.offerIds?.length ? 'offers' : 'brand');
+  if (scope.startsWith('cat:')) { // a category scope shows records for that category (or a parent category) and for any product inside it
+    const id = scope.slice(4); if (type === 'category') return !!rec.offerCategoryId && (rec.offerCategoryId === id || descendantCategoryIds(ctx.cats ?? [], rec.offerCategoryId).has(id) || descendantCategoryIds(ctx.cats ?? [], id).has(rec.offerCategoryId));
+    const inCat = descendantCategoryIds(ctx.cats ?? [], id); return type === 'offers' && (rec.offerIds ?? []).some((oid: string) => inCat.has(offers.find((o) => o.id === oid)?.categoryId));
+  }
+  if (scope.startsWith('grp:')) { const g = ctx.groups?.find((x) => x.id === scope.slice(4)); if (!g) return false; if (type === 'group') return rec.productGroupId === g.id; const members = new Set(groupMembers(g, offers, ctx.cats ?? []).map((m) => m.id)); return type === 'offers' && (rec.offerIds ?? []).some((oid: string) => members.has(oid)); }
+  return matchesOffer(rec, scope, offers, ctx);
 }
 
 export const LINK_COLLECTIONS = ['audiences', 'insights', 'competitors', 'plans', 'pillars', 'topics', 'angles', 'concepts', 'content', 'campaigns', 'tests', 'learnings'] as const;
 
 export function linkedRecords(db: DB, clientId: string, offerId: string) {
-  const offers = db.offers.filter((o) => o.clientId === clientId);
+  const offers = db.offers.filter((o) => o.clientId === clientId); const ctx = { cats: db.offerCategories.filter((c) => c.clientId === clientId), groups: db.productGroups.filter((g) => g.clientId === clientId) };
   const out = {} as Record<(typeof LINK_COLLECTIONS)[number], Rec[]>;
-  for (const c of LINK_COLLECTIONS) out[c] = db[c].filter((r) => r.clientId === clientId && matchesOffer(r, offerId, offers));
+  for (const c of LINK_COLLECTIONS) out[c] = db[c].filter((r) => r.clientId === clientId && matchesOffer(r, offerId, offers, ctx));
   return out;
 }
 export const linkedTotal = (l: ReturnType<typeof linkedRecords>) => Object.values(l).reduce((a, r) => a + r.length, 0);

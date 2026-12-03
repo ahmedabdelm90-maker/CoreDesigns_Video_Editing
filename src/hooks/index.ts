@@ -34,13 +34,13 @@ export function useClient(): Rec | undefined {
  */
 export function useCollection(col: CollectionName, clientId?: string): Rec[] {
   const rows = useData((s) => s.db[col]);
-  const offers = useData((s) => s.db.offers);
+  const offers = useData((s) => s.db.offers); const cats = useData((s) => s.db.offerCategories); const groups = useData((s) => s.db.productGroups);
   const scope = useUI((s) => (clientId ? s.offerScope[clientId] : undefined));
   return useMemo(() => {
     const r = clientId ? rows.filter((x) => x.clientId === clientId) : rows;
-    if (clientId && scope && scope !== 'all' && (LINK_COLLECTIONS as readonly string[]).includes(col)) return r.filter((x) => matchesScope(x, scope, offers));
+    if (clientId && scope && scope !== 'all' && (LINK_COLLECTIONS as readonly string[]).includes(col)) return r.filter((x) => matchesScope(x, scope, offers, { cats, groups }));
     return r;
-  }, [rows, clientId, scope, offers, col]);
+  }, [rows, clientId, scope, offers, cats, groups, col]);
 }
 
 export function useRecordTitle() {
@@ -73,7 +73,7 @@ export function useClientData() {
   const db = useData((s) => s.db);
   const scope = useUI((s) => (cid ? s.offerScope[cid] : undefined));
   return useMemo(() => {
-    const by = (c: CollectionName) => db[c].filter((r) => r.clientId === cid && (!scope || scope === 'all' || !(LINK_COLLECTIONS as readonly string[]).includes(c) || matchesScope(r, scope, db.offers)));
+    const by = (c: CollectionName) => db[c].filter((r) => r.clientId === cid && (!scope || scope === 'all' || !(LINK_COLLECTIONS as readonly string[]).includes(c) || matchesScope(r, scope, db.offers, { cats: db.offerCategories, groups: db.productGroups })));
     return { content: by('content'), concepts: by('concepts'), angles: by('angles'), topics: by('topics'), pillars: by('pillars'), tests: by('tests'), campaigns: by('campaigns'), learnings: by('learnings'), audiences: by('audiences'), insights: by('insights'), plans: by('plans'), events: by('events') };
   }, [db, cid, scope]);
 }

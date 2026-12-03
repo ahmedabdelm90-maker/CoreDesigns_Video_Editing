@@ -16,6 +16,7 @@ const f = (tab: OfferTab, section: [string, string], key: string, en: string, ar
 const model = (...m: string[]) => (v: Record<string, any>) => m.includes(v.pricingModel);
 
 const BASIC: [string, string] = ['Basic information', 'معلومات أساسية'];
+const CAT: [string, string] = ['E-commerce catalog data', 'بيانات كتالوج المتجر'];
 const PRICE: [string, string] = ['Pricing & offer structure', 'التسعير وهيكل العرض'];
 const FIN: [string, string] = ['Financial information', 'المعلومات المالية'];
 const RES: [string, string] = ['Customer research', 'بحث العميل'];
@@ -34,6 +35,9 @@ const offerFields: FieldDef[] = [
   f('overview', BASIC, 'description', 'Description', 'الوصف', 'textarea', { wide: true, core: true }),
   f('overview', BASIC, 'status', 'Current status', 'الحالة الحالية', 'select', { options: 'offerStatus', core: true }),
   f('overview', BASIC, 'url', 'Product / service URL', 'رابط المنتج / الخدمة', 'url'),
+  f('overview', CAT, 'sku', 'SKU', 'كود المنتج (SKU)'), f('overview', CAT, 'barcode', 'Barcode', 'الباركود'), f('overview', CAT, 'brand', 'Brand', 'العلامة التجارية'), f('overview', CAT, 'tags', 'Tags', 'الوسوم', 'list'),
+  f('overview', CAT, 'shortDescription', 'Short description', 'وصف مختصر', 'textarea', { wide: true }), f('overview', CAT, 'stock', 'Stock quantity', 'الكمية المتاحة', 'number', { min: 0 }),
+  f('overview', CAT, 'catalogStatus', 'Catalog status', 'حالة الكتالوج', 'select', { options: 'catalogStatus' }), f('overview', CAT, 'stockStatus', 'Stock status', 'حالة المخزون', 'select', { options: 'stockStatus' }),
   f('overview', BASIC, 'images', 'Product images / service references (links)', 'صور المنتج / مراجع الخدمة (روابط)', 'list'),
   // Pricing
   f('pricing', PRICE, 'pricingModel', 'Pricing model', 'نموذج التسعير', 'select', { options: 'pricingModel', core: true, help: b('Only the price fields relevant to this model are shown.', 'بتظهر بس حقول السعر المناسبة للنموذج ده.') }),
@@ -133,8 +137,13 @@ export const OFFER_ENTITIES: Partial<Record<CollectionName, EntityConfig>> = {
   },
   offerCategories: {
     name: 'offerCategories', singular: S('Category', 'فئة'), plural: S('Categories', 'الفئات'), titleKey: 'name', scoped: true,
-    fields: [g('name', 'Category name', 'اسم الفئة', 'text', { required: true }), g('description', 'Description', 'الوصف', 'textarea', { wide: true })],
+    fields: [g('name', 'Category name', 'اسم الفئة', 'text', { required: true }), g('parentId', 'Parent category', 'الفئة الأم', 'ref', { ref: 'offerCategories' }), g('description', 'Description', 'الوصف', 'textarea', { wide: true })],
     columns: ['name', 'description'], filters: [], searchKeys: ['name', 'description'],
+  },
+  productGroups: {
+    name: 'productGroups', singular: S('Product group', 'مجموعة منتجات'), plural: S('Marketing product groups', 'مجموعات المنتجات التسويقية'), titleKey: 'name', scoped: true,
+    fields: [g('name', 'Group name', 'اسم المجموعة', 'text', { required: true }), g('type', 'Selection method', 'طريقة الاختيار', 'select', { options: 'groupType', required: true }), g('description', 'Description', 'الوصف', 'textarea', { wide: true })],
+    columns: ['name', 'type', 'description'], filters: ['type'], searchKeys: ['name', 'description'],
   },
   revenueStreams: {
     name: 'revenueStreams', singular: S('Revenue stream', 'مصدر إيراد'), plural: S('Revenue streams', 'مصادر الإيراد'), titleKey: 'name', scoped: true,
@@ -157,6 +166,7 @@ export const offerScopeFields = (): FieldDef[] => {
   return [
     { key: 'targetType', label: b('Applies to', 'ينطبق على'), type: 'select', options: 'targetType', section: sec, help: b('Leave as "Entire brand" for general brand-awareness content.', 'سيبها "البراند كله" لمحتوى الوعي العام.') },
     { key: 'offerCategoryId', label: b('Category', 'الفئة'), type: 'ref', ref: 'offerCategories', section: sec, showIf: (v) => v.targetType === 'category' },
+    { key: 'productGroupId', label: b('Marketing product group', 'مجموعة المنتجات التسويقية'), type: 'ref', ref: 'productGroups', section: sec, showIf: (v) => v.targetType === 'group' },
     { key: 'offerIds', label: b('Products / services / packages', 'المنتجات / الخدمات / الباقات'), type: 'refMulti', ref: 'offers', section: sec, showIf: (v) => v.targetType === 'offers' },
   ];
 };
