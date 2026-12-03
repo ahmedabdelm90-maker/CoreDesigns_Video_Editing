@@ -18,7 +18,6 @@ export interface MiniDef {
 }
 
 export function buildMini(d: MiniDef): Spec {
-  const cid = d.client.id as string;
   const pid = (i: number) => `p${i + 1}`, tid = (i: number) => `t${i + 1}`, aid = (i: number) => `an${i + 1}`, crid = (i: number) => `cr${i + 1}`;
   const concepts = d.concepts.map((c, i) => ({ k: crid(i), creativeId: `${d.code}-CR-${String(i + 1).padStart(3, '0')}`, title: c.title, topicId: tid(d.angles[c.angle].topic), angleId: aid(c.angle), format: c.format, platform: c.platform, funnel: c.funnel, status: c.status, hook: c.hook, mainMessage: c.msg, framework: 'Hook → Value → Proof → CTA', cta: c.cta,
     script: b('Script outlined in the creative brief.', 'السكريبت موضح في البريف الإبداعي.'), visual: b('Clean brand visuals with clear product focus', 'بصريات نظيفة للبراند مع تركيز واضح على المنتج'), shotList: [], requirements: b('Standard production', 'إنتاج قياسي'), cost: c.cost, assigneeId: c.format.match(/talking|ugc|screen|testimonial|motion|educational/i) ? 'u_karim' : 'u_hana',

@@ -39,7 +39,7 @@ function MixEditor({ plan }: { plan: Rec }) {
           <span>{t('c.total')}: <span className="num">{total}%</span></span>{!valid && <span className="text-xs font-normal">{t('so.mixTotal')}</span>}</div>
         <div className="flex gap-2"><Button size="sm" disabled={!valid || !dirty} onClick={() => { update('socialPlans', plan.id, { mix }); toast.success(t('c.saved')); }}>{t('so.saveMix')}</Button>{dirty && <Button size="sm" variant="ghost" onClick={() => setMix({ ...Object.fromEntries(KEYS.map((k) => [k, 0])), ...(plan.mix ?? {}) })}>{t('c.cancel')}</Button>}</div>
       </div>
-      <ChartBox height={240}><PieChart><Pie data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={2}>{data.map((_, i) => <Cell key={i} fill={PALETTE[i]} />)}</Pie><Tooltip {...tipStyle} formatter={(v: any) => `${v}%`} /></PieChart></ChartBox>
+      <ChartBox height={240}><PieChart><Pie isAnimationActive={false} data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={2}>{data.map((_, i) => <Cell key={i} fill={PALETTE[i]} />)}</Pie><Tooltip {...tipStyle} formatter={(v: any) => `${v}%`} /></PieChart></ChartBox>
     </div>
   );
 }
@@ -72,7 +72,7 @@ export default function SocialPage() {
                 <div><dt className="text-xs text-muted">{L({ en: 'Journey stages', ar: 'مراحل الرحلة' })}</dt><dd className="mt-0.5 flex flex-wrap gap-1">{(current.journey ?? []).map((k: string) => <Badge key={k} tone="info">{opt('journey', k)}</Badge>)}</dd></div>
                 <div className="sm:col-span-2"><dt className="text-xs text-muted">{t('nav.creative')}</dt><dd className="mt-0.5 flex flex-wrap gap-1">{(current.pillarIds?.length ? current.pillarIds : pillars.map((p) => p.id)).map((id: string) => <Badge key={id} tone="brand">{tx(pillars.find((p) => p.id === id)?.name, lang)}</Badge>)}</dd></div>
               </dl></CardBody></Card>
-            <ChartCard title={L({ en: 'Publishing frequency', ar: 'تكرار النشر' })}><ChartBox height={200}><BarChart data={freq}><GridLines /><XAxis dataKey="name" {...axis.x} /><YAxis {...axis.y} allowDecimals={false} /><Tooltip {...tipStyle} /><Bar dataKey="value" fill="#AE6B61" radius={[4, 4, 0, 0]} /></BarChart></ChartBox></ChartCard>
+            <ChartCard title={L({ en: 'Publishing frequency', ar: 'تكرار النشر' })}><ChartBox height={200}><BarChart data={freq}><GridLines /><XAxis dataKey="name" {...axis.x} /><YAxis {...axis.y} allowDecimals={false} /><Tooltip {...tipStyle} /><Bar isAnimationActive={false} dataKey="value" fill="#AE6B61" radius={[4, 4, 0, 0]} /></BarChart></ChartBox></ChartCard>
             <Card className="lg:col-span-3"><CardHeader title={`${t('so.mix')} — ${opt('platform', current.platform)}`} sub={t('so.mixBody')} /><CardBody><MixEditor plan={current} /></CardBody></Card>
           </div>)}
       </>}

@@ -1,11 +1,9 @@
 import * as M from '@radix-ui/react-dropdown-menu';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { useUI } from '@/stores/uiStore';
 
 export interface MenuItem { label: ReactNode; onClick?: () => void; icon?: ReactNode; danger?: boolean; hidden?: boolean; separator?: boolean }
 export function Menu({ trigger, items, align = 'end' }: { trigger: ReactNode; items: MenuItem[]; align?: 'start' | 'end' }) {
-  const lang = useUI((s) => s.lang);
   return (
     <M.Root>
       <M.Trigger asChild>{trigger}</M.Trigger>

@@ -84,11 +84,11 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <ChartCard title={t('d.contentByStatus')} className="lg:col-span-1">
-          <ChartBox height={250}><PieChart><Pie data={byStatus} dataKey="value" nameKey="name" innerRadius={50} outerRadius={85} paddingAngle={2}>{byStatus.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}</Pie><Tooltip {...tipStyle} /></PieChart></ChartBox>
+          <ChartBox height={250}><PieChart><Pie isAnimationActive={false} data={byStatus} dataKey="value" nameKey="name" innerRadius={50} outerRadius={85} paddingAngle={2}>{byStatus.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}</Pie><Tooltip {...tipStyle} /></PieChart></ChartBox>
           <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted">{byStatus.slice(0, 8).map((s, i) => <li key={s.name} className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: PALETTE[i % PALETTE.length] }} />{s.name} <b className="ms-auto text-ink num">{s.value}</b></li>)}</ul>
         </ChartCard>
         <ChartCard title={t('d.workload')} sub={lang === 'ar' ? 'مهام مفتوحة لكل عضو' : 'Open items per member'} className="lg:col-span-2">
-          <ChartBox height={290}><BarChart data={workload} margin={{ left: 0, right: 0 }}><GridLines /><XAxis dataKey="name" {...axis.x} /><YAxis {...axis.y} allowDecimals={false} /><Tooltip {...tipStyle} /><Bar dataKey="open" fill="#451851" radius={[4, 4, 0, 0]} /></BarChart></ChartBox>
+          <ChartBox height={290}><BarChart data={workload} margin={{ left: 0, right: 0 }}><GridLines /><XAxis dataKey="name" {...axis.x} /><YAxis {...axis.y} allowDecimals={false} /><Tooltip {...tipStyle} /><Bar isAnimationActive={false} dataKey="open" fill="#451851" radius={[4, 4, 0, 0]} /></BarChart></ChartBox>
         </ChartCard>
       </div>
 

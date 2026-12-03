@@ -49,3 +49,6 @@ body { background: rgb(var(--bg)); color: rgb(var(--ink)); font-size: 14px; -web
   body { background: #fff !important; }
   .print-page { break-inside: avoid; }
 }
+
+/* Grid/flex children must be allowed to shrink (prevents mobile overflow) */
+.grid > * { min-width: 0; }
