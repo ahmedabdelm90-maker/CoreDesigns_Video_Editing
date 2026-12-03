@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { CollectionView } from '@/components/shared/CollectionView';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Card, CardBody } from '@/components/ui/card';
 import { Progress, Avatar } from '@/components/ui/misc';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { useT } from '@/hooks';
@@ -20,7 +21,7 @@ import { Users } from 'lucide-react';
 export default function ClientsPage() {
   const { t, lang, opt } = useT();
   const nav = useNavigate();
-  const db = useData((s) => s.db); const update = useData((s) => s.update);
+  const db = useData((s) => s.db); const update = useData((s) => s.update); const removeDraft = useData((s) => s.remove); const drafts = db.onboardingDrafts;
   const { f, set } = useFilters('clients');
   const showArchived = f.showArchived === 'yes';
   const [arch, setArch] = useState<Rec | null>(null);
@@ -56,6 +57,8 @@ export default function ClientsPage() {
   return (
     <div>
       <PageHeader icon={<Users size={20} />} title={t('nav.clients')} sub={t('demo.banner')} />
+      {drafts.length > 0 && <Card className="mb-4" data-testid="onboarding-drafts"><CardBody className="space-y-2"><div className="text-sm font-medium">{lang === 'ar' ? 'مسودات إضافة عملاء' : 'Client onboarding drafts'}</div>
+        <ul className="divide-y divide-line text-sm">{drafts.map((d) => <li key={d.id} className="flex items-center gap-2 py-1.5"><span className="min-w-0 flex-1 truncate" dir="auto">{d.name}</span><Badge tone="neutral">{d.source === 'brief' ? (lang === 'ar' ? 'من بريف' : 'From brief') : (lang === 'ar' ? 'يدوي' : 'Manual')}</Badge><Button size="sm" variant="outline" onClick={() => nav(`/clients/new?draft=${d.id}`)}>{lang === 'ar' ? 'استكمال' : 'Resume'}</Button><Button size="sm" variant="ghost" onClick={() => removeDraft('onboardingDrafts', d.id)}>{t('c.delete')}</Button></li>)}</ul></CardBody></Card>}
       <CollectionView col="clients" module="clients" scope="clients" filter={(r) => showArchived || r.status !== 'archived'} renderCard={card} onCreate={() => nav('/clients/new')} addLabel={t('cl.add')}
         onOpen={(r) => nav(`/c/${r.id}/overview`)}
         toolbarExtra={<label className="flex items-center gap-1.5 text-[13px] text-muted"><input type="checkbox" checked={showArchived} onChange={(e) => set('showArchived', e.target.checked ? 'yes' : 'no')} />{t('cl.showArchived')}</label>}

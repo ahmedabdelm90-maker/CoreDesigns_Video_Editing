@@ -12,7 +12,7 @@ import { translate } from '@/locales';
 const L = (p: () => Promise<any>) => lazy(p);
 const Dashboard = L(() => import('@/features/dashboard/DashboardPage'));
 const Clients = L(() => import('@/features/clients/ClientsPage'));
-const Wizard = L(() => import('@/features/clients/ClientWizard'));
+const Wizard = L(() => import('@/features/clients/ClientOnboarding'));
 const Overview = L(() => import('@/features/clients/ClientOverview'));
 const Business = L(() => import('@/features/business-intelligence/BusinessPage'));
 const Audience = L(() => import('@/features/audience-intelligence/AudiencePage'));

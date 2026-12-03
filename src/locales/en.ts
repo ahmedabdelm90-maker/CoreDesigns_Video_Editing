@@ -32,7 +32,7 @@ export const en: Record<string, string> = {
   'cl.add': 'Add client', 'cl.edit': 'Edit client', 'cl.archived': 'Archived', 'cl.active': 'Active', 'cl.onboarding': 'Onboarding', 'cl.paused': 'Paused', 'cl.contract': 'Contract', 'cl.budget': 'Monthly budget',
   'cl.objective': 'Current objective', 'cl.manager': 'Account manager', 'cl.progress': 'Monthly progress', 'cl.deadlines': 'Upcoming deadlines', 'cl.approvals': 'Pending approvals',
   'cl.wizard': 'Client onboarding', 'cl.showArchived': 'Show archived', 'cl.archiveTitle': 'Archive this client?', 'cl.archiveBody': 'The workspace and all its data are kept and can be restored.',
-  'w.s1': 'Business', 'w.s2': 'Products', 'w.s3': 'Objectives', 'w.s4': 'Brand', 'w.s5': 'Audience', 'w.s6': 'Channels', 'w.s7': 'Budget & KPIs', 'w.s8': 'Team',
+  'w.s1': 'Business', 'w.s2': 'Offering', 'w.s3': 'Objectives', 'w.s4': 'Brand', 'w.s5': 'Audience', 'w.s6': 'Channels', 'w.s7': 'Budget & KPIs', 'w.s8': 'Team',
   // strategy chain
   'chain.insight': 'Audience Insight', 'chain.pillar': 'Content Pillar', 'chain.topic': 'Topic', 'chain.angle': 'Marketing Angle', 'chain.concept': 'Creative Concept', 'chain.hook': 'Hook', 'chain.script': 'Script',
   'chain.asset': 'Creative Asset', 'chain.test': 'Test', 'chain.result': 'Result', 'chain.learning': 'Learning',

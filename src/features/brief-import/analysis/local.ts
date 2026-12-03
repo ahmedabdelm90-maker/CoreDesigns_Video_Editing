@@ -135,10 +135,10 @@ class Walker {
     this.flush();
     if (this.cur) {
       const m = matchLabel(label, this.mapsOf(this.cur.type));
-      if (m) { this.emit(this.cur.type, this.cur.id, m.map, value, source, m.exact); return true; }
+      if (m) { if (!value.trim()) { this.acc = { type: this.cur.type, entityId: this.cur.id, map: m.map, exact: m.exact, first: b, parts: [] }; return true; } this.emit(this.cur.type, this.cur.id, m.map, value, source, m.exact); return true; }
     }
     const bm = matchLabel(label, this.bmaps);
-    if (bm) { this.cur = null; this.list = null; this.emit('business', 'business', bm.map, value, source, bm.exact); return true; }
+    if (bm) { this.cur = null; this.list = null; if (!value.trim()) { this.acc = { type: 'business', entityId: 'business', map: bm.map, exact: bm.exact, first: b, parts: [] }; return true; } this.emit('business', 'business', bm.map, value, source, bm.exact); return true; }
     this.unmapped++; return false;
   }
 

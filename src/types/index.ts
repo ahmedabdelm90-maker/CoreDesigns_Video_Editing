@@ -16,7 +16,7 @@ export const COLLECTIONS = [
   'clients', 'team', 'businessProfiles', 'audiences', 'insights', 'competitors',
   'plans', 'socialPlans', 'pillars', 'topics', 'angles', 'concepts',
   'content', 'campaigns', 'tests', 'learnings', 'events', 'assets', 'reports', 'notifications', 'activity',
-  'offerCategories', 'offers', 'revenueStreams', 'briefImports',
+  'offerCategories', 'offers', 'revenueStreams', 'briefImports', 'onboardingDrafts',
 ] as const;
 export type CollectionName = (typeof COLLECTIONS)[number];
 

@@ -28,7 +28,7 @@ export const ar: Record<string, string> = {
   'cl.add': 'إضافة عميل', 'cl.edit': 'تعديل العميل', 'cl.archived': 'مؤرشف', 'cl.active': 'نشط', 'cl.onboarding': 'قيد الإعداد', 'cl.paused': 'متوقف', 'cl.contract': 'العقد', 'cl.budget': 'الميزانية الشهرية',
   'cl.objective': 'الهدف الحالي', 'cl.manager': 'مدير الحساب', 'cl.progress': 'التقدم الشهري', 'cl.deadlines': 'المواعيد القادمة', 'cl.approvals': 'موافقات معلّقة',
   'cl.wizard': 'إعداد عميل جديد', 'cl.showArchived': 'إظهار المؤرشف', 'cl.archiveTitle': 'تؤرشف العميل ده؟', 'cl.archiveBody': 'المساحة وكل بياناتها هتفضل محفوظة وتقدر ترجعها.',
-  'w.s1': 'البيزنس', 'w.s2': 'المنتجات', 'w.s3': 'الأهداف', 'w.s4': 'الهوية', 'w.s5': 'الجمهور', 'w.s6': 'القنوات', 'w.s7': 'الميزانية والـ KPIs', 'w.s8': 'الفريق',
+  'w.s1': 'البيزنس', 'w.s2': 'العرض', 'w.s3': 'الأهداف', 'w.s4': 'الهوية', 'w.s5': 'الجمهور', 'w.s6': 'القنوات', 'w.s7': 'الميزانية والـ KPIs', 'w.s8': 'الفريق',
   'chain.insight': 'Audience Insight', 'chain.pillar': 'Content Pillar', 'chain.topic': 'Topic', 'chain.angle': 'Marketing Angle', 'chain.concept': 'Creative Concept', 'chain.hook': 'Hook', 'chain.script': 'Script',
   'chain.asset': 'Creative Asset', 'chain.test': 'Test', 'chain.result': 'Result', 'chain.learning': 'Learning',
   'cr.score': 'درجة الأولوية', 'cr.weights': 'أوزان التقييم', 'cr.explain': 'إزاي بتتحسب الدرجة', 'cr.formula': 'الدرجة = مجموع (تقييم المعيار × وزنه) ÷ مجموع الأوزان، على مقياس 0–100. تكلفة الاختبار معكوسة: كل ما كانت أرخص الدرجة أعلى.',

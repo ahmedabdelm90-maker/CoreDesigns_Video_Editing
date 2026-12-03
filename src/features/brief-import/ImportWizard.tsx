@@ -15,6 +15,7 @@ import { ACCEPT, LIMITS, extOf, extractDocument, validateFile } from './extracti
 import { DOC_CATEGORIES, type DocCategory, type ExtractedDoc, type ImportRecord, type AnalysisResult } from './types';
 import { STAGES, runAnalysis, type Stage } from './analysis/pipeline';
 import { aiEndpoint, analyzeRemote } from './analysis/remote';
+import { emptyDb } from './prefill';
 import { SummaryStep, OffersStep, ReviewStep } from './ReviewSteps';
 import { GapsStep, ApproveStep, HistoryStep } from './FinishSteps';
 import type { Rec } from '@/types';
@@ -23,7 +24,7 @@ export type StepId = 'method' | 'upload' | 'processing' | 'summary' | 'offers' |
 const ORDER: StepId[] = ['method', 'upload', 'processing', 'summary', 'offers', 'review', 'gaps', 'approve', 'history'];
 const CAT_LABEL: Record<DocCategory, [string, string]> = { brief: ['Business brief', 'بريف البيزنس'], catalog: ['Product catalog', 'كتالوج المنتجات'], priceList: ['Price list', 'قائمة أسعار'], customerResearch: ['Customer research', 'بحث العملاء'], competitor: ['Competitor analysis', 'تحليل المنافسين'], strategy: ['Marketing strategy', 'استراتيجية تسويق'], salesReport: ['Sales report', 'تقرير مبيعات'], brandGuidelines: ['Brand guidelines', 'إرشادات البراند'], marketingReport: ['Previous marketing report', 'تقرير تسويق سابق'], financial: ['Financial spreadsheet', 'شيت مالي'], other: ['Other', 'أخرى'] };
 
-interface FileItem { id: string; file: File; category: DocCategory; status: 'reading' | 'read' | 'error'; progress: number; error?: string; buf?: ArrayBuffer }
+export interface FileItem { id: string; file: File; category: DocCategory; status: 'reading' | 'read' | 'error'; progress: number; error?: string; buf?: ArrayBuffer }
 const kb = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 const FileTypeIcon = ({ ext }: { ext: string }) => (ext === 'xlsx' || ext === 'csv' || ext === 'xls' ? <FileSpreadsheet size={18} className="text-success" /> : ext === 'pdf' ? <FileText size={18} className="text-danger" /> : ext === 'docx' || ext === 'doc' ? <FileText size={18} className="text-info" /> : <FileIcon size={18} className="text-muted" />);
 
@@ -107,7 +108,8 @@ function readWithProgress(file: File, onProgress: (p: number) => void): Promise<
   return new Promise((res, rej) => { const r = new FileReader(); r.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100)); r.onload = () => res(r.result as ArrayBuffer); r.onerror = () => rej(r.error); r.readAsArrayBuffer(file); });
 }
 
-function UploadStep({ items, setItems, instructions, setInstructions, useRemote, setUseRemote, consent, setConsent, canEdit, onStart }: {
+export function UploadStep({ items, setItems, instructions, setInstructions, useRemote, setUseRemote, consent, setConsent, canEdit, onStart, startLabel }: {
+  startLabel?: string;
   items: FileItem[]; setItems: React.Dispatch<React.SetStateAction<FileItem[]>>; instructions: string; setInstructions: (s: string) => void; useRemote: boolean; setUseRemote: (b: boolean) => void; consent: boolean; setConsent: (b: boolean) => void; canEdit: boolean; onStart: () => void;
 }) {
   const { t, lang } = useT(); const [drag, setDrag] = useState(false); const input = useRef<HTMLInputElement>(null); const endpoint = aiEndpoint();
@@ -167,13 +169,13 @@ function UploadStep({ items, setItems, instructions, setInstructions, useRemote,
             </>) : (<><Badge tone="info">{t('bi.mode.local')}</Badge><p className="flex gap-2 text-muted"><Info size={16} className="mt-0.5 shrink-0" />{t('bi.mode.localD')}</p></>)}
             <p className="flex gap-2 text-xs text-muted"><ShieldCheck size={14} className="mt-0.5 shrink-0" />{t('bi.mode.untrusted')}</p>
           </CardBody></Card>
-        <Button className="w-full" size="lg" disabled={!canEdit || !ready.length || reading || (useRemote && !consent)} onClick={onStart} data-testid="start-analysis"><Sparkles size={16} />{t('bi.upload.start')}</Button>
+        <Button className="w-full" size="lg" disabled={!canEdit || !ready.length || reading || (useRemote && !consent)} onClick={onStart} data-testid="start-analysis"><Sparkles size={16} />{startLabel ?? t('bi.upload.start')}</Button>
       </div>
     </div>
   );
 }
 
-function ProcessingStep({ cid, items, instructions, remote, userName, onDone, onBack }: { cid: string; items: FileItem[]; instructions: string; remote: boolean; userName?: string; onDone: (r: ImportRecord, d: ExtractedDoc[]) => void; onBack: () => void }) {
+export function ProcessingStep({ cid, items, instructions, remote, userName, onDone, onBack, onboarding }: { onboarding?: boolean; cid: string; items: FileItem[]; instructions: string; remote: boolean; userName?: string; onDone: (r: ImportRecord, d: ExtractedDoc[]) => void; onBack: () => void }) {
   const { t } = useT(); const started = useRef(false);
   const [done, setDone] = useState<Stage[]>([]); const [fileState, setFileState] = useState<Record<string, ExtractedDoc | 'working'>>({});
   const [failed, setFailed] = useState<string | null>(null); const [nothing, setNothing] = useState(false);
@@ -191,8 +193,8 @@ function ProcessingStep({ cid, items, instructions, remote, userName, onDone, on
       try {
         let results: AnalysisResult[] | undefined; let failedChunks = 0;
         if (remote) { const r = await analyzeRemote(docs, { clientId: cid, instructions }); results = r.results; failedChunks = r.failed; if (!r.results.length) throw new Error(t('bi.err.aiDown')); }
-        const db = useData.getState().db;
-        const out = await runAnalysis(docs, db, cid, (s) => setDone((x) => (x.includes(s) ? x : [...x, s])), results);
+        const db = onboarding ? emptyDb() : useData.getState().db;
+        const out = await runAnalysis(docs, db, cid, (s) => setDone((x) => (x.includes(s) ? x : [...x, s])), results, { onboarding });
         const warnings = [...out.warnings, ...(failedChunks ? ['failedChunks'] : [])];
         const rec: ImportRecord = {
           id: `imp_${Date.now().toString(36)}`, clientId: cid, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), status: 'analyzed', mode: 'fill', provider: out.provider,
