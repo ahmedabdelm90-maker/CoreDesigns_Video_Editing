@@ -9,14 +9,16 @@ import { hasArabic, plain } from './model';
  * Output is selectable text in an embedded subset font — not an image.
  */
 const bidi = bidiFactory();
-let rtlGlyphs = false; const FLIP = false;
-// fontkit lays glyphs out in logical order; for a right-to-left run they must be emitted reversed, so this wrapper flips them while drawing one RTL run.
+// pdf-lib only writes widths / ToUnicode for glyphs that have a Unicode code point. Arabic shaping uses extra glyphs without one (".short" variants, ligatures),
+// which would get a default width (letters drift apart) and no text mapping. So we expose *every* glyph id to pdf-lib and give unnamed ones the code point from their name.
+type FkGlyph = { id: number; name?: string; codePoints?: number[] };
+type FkFont = { numGlyphs: number; getGlyph: (i: number) => FkGlyph; layout: (...a: unknown[]) => unknown };
 const shapingFontkit = {
   create(data: Uint8Array, ps?: string) {
-    const f = (fontkit as unknown as { create: (d: Uint8Array, p?: string) => { layout: (...a: unknown[]) => { glyphs: unknown[]; positions: unknown[] } } }).create(data, ps);
-    const orig = f.layout.bind(f);
-    f.layout = (...a: unknown[]) => { const r = orig(...a); if (rtlGlyphs && FLIP) { r.glyphs = [...r.glyphs].reverse(); r.positions = [...r.positions].reverse(); } return r; };
-    return f;
+    const f = (fontkit as unknown as { create: (d: Uint8Array, p?: string) => FkFont }).create(data, ps);
+    const ids = Array.from({ length: f.numGlyphs }, (_, i) => i);
+    const glyphFor = (i: number): FkGlyph => { const g = f.getGlyph(i); if (g.codePoints && g.codePoints.length) return g; const m = /^uni([0-9A-Fa-f]{4,5})/.exec(g.name ?? ''); return m ? Object.create(g, { codePoints: { value: [parseInt(m[1], 16)] } }) : g; };
+    return new Proxy(f, { get(t, k) { if (k === 'characterSet') return ids; if (k === 'glyphForCodePoint') return glyphFor; const v = Reflect.get(t, k, t); return typeof v === 'function' ? v.bind(t) : v; } });
   },
 };
 export interface FontBytes { regular: Uint8Array; bold: Uint8Array }
@@ -55,7 +57,7 @@ export class PdfWriter {
 
   // ----- text shaping / bidi ------------------------------------------------------------------------------------------------------------
   private font(bold?: boolean) { return bold ? this.bold : this.regular; }
-  private measure(text: string, bold: boolean | undefined, size: number) { rtlGlyphs = false; try { return this.font(bold).widthOfTextAtSize(text, size); } catch { return text.length * size * 0.5; } }
+  private measure(text: string, bold: boolean | undefined, size: number) { try { return this.font(bold).widthOfTextAtSize(text, size); } catch { return text.length * size * 0.5; } }
   private toSegs(runs: Inline[], size: number, color: ReturnType<typeof rgb>, baseRtl: boolean): Seg[] {
     const text = runs.map((r) => r.t).join(''); const styles: Inline[] = []; runs.forEach((r) => { for (let i = 0; i < r.t.length; i++) styles.push(r); });
     const lv = bidi.getEmbeddingLevels(text, baseRtl ? 'rtl' : 'ltr').levels as Uint8Array; const out: Seg[] = []; let s = 0;
@@ -68,7 +70,7 @@ export class PdfWriter {
   }
   private drawSegs(segs: Seg[], x: number, y: number) {
     for (const s of segs) {
-      if (s.text.trim() !== '' || s.text.length) { rtlGlyphs = s.rtl; try { this.page.drawText(s.text, { x, y, size: s.size, font: this.font(s.bold), color: s.color }); } catch { /* glyph missing */ } rtlGlyphs = false; }
+      if (s.text.trim() !== '' || s.text.length) { try { this.page.drawText(s.text, { x, y, size: s.size, font: this.font(s.bold), color: s.color }); } catch { /* glyph missing */ } }
       if (s.u) this.page.drawLine({ start: { x, y: y - 1.5 }, end: { x: x + s.w, y: y - 1.5 }, thickness: 0.5, color: s.color });
       x += s.w;
     }

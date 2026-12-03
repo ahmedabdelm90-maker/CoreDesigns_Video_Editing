@@ -8,13 +8,13 @@ export interface ImportIssue { id: string; kind: 'invalid' | 'unmatchedOption' |
 export interface ParsedAnswers { answers: Record<string, Answer>; issues: ImportIssue[]; unknownIds: string[]; answered: number; format: 'xlsx' | 'docx' | 'pdf'; templateId?: string }
 
 const AR_DIG = '٠١٢٣٤٥٦٧٨٩'; const norm = (s: string) => s.toLowerCase().replace(/[ً-ٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
-const toNum = (s: string): number | null => { const t = s.replace(/[٠-٩]/g, (d) => String(AR_DIG.indexOf(d))).replace(/[٬,\s]/g, '').replace(/٫/g, '.').replace(/[^\d.\-]/g, ''); if (t === '' || t === '-' || t === '.') return null; const n = Number(t); return Number.isFinite(n) ? n : null; };
+const toNum = (s: string): number | null => { const t = s.replace(/[٠-٩]/g, (d) => String(AR_DIG.indexOf(d))).replace(/[٬,\s]/g, '').replace(/٫/g, '.').replace(/[^\d.-]/g, ''); if (t === '' || t === '-' || t === '.') return null; const n = Number(t); return Number.isFinite(n) ? n : null; };
 const YES = new Set(['yes', 'y', 'true', 'نعم', 'ايوه', 'اه', '1', '✓', 'x']); const NO = new Set(['no', 'n', 'false', 'لا', 'لأ', '0']);
 const isChecked = (line: string) => /^[\s]*(☒|☑|✓|✔|\[x\]|x\b)/i.test(line);
 
 /** Deterministic coercion of a raw cell/field value into the question's type. Never guesses: failures are reported as issues. */
 export function coerce(q: Question, raw: string, issues: ImportIssue[]): Answer {
-  const s = raw.replace(/ /g, ' ').trim(); if (s === '') return null;
+  const s = raw.replace(/\u00a0/g, ' ').trim(); if (s === '') return null;
   const bad = (kind: ImportIssue['kind'] = 'invalid') => { issues.push({ id: q.id, kind, raw: s }); return null; };
   switch (q.type) {
     case 'number': case 'currency': { const n = toNum(s); return n == null ? bad() : n; }

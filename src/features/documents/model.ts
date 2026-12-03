@@ -24,7 +24,7 @@ export interface DocModel {
 export const run = (t: string, o: Partial<Inline> = {}): Inline => ({ t, ...o });
 export const para = (t: string, o: Partial<Extract<Block, { k: 'p' }>> = {}): Block => ({ k: 'p', runs: [run(t)], ...o });
 export const plain = (runs: Inline[]) => runs.map((r) => r.t).join('');
-export const hasArabic = (s: string) => /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(s);
+export const hasArabic = (s: string) => /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(s);
 
 /** ProseMirror (TipTap) JSON → blocks. Placeholders must already be resolved by the caller. */
 export interface PMNode { type: string; text?: string; attrs?: Record<string, unknown>; content?: PMNode[]; marks?: { type: string }[] }
@@ -50,5 +50,10 @@ export function pmToBlocks(doc: PMNode | undefined, depth = 0): Block[] {
 /** Plain text → minimal ProseMirror doc (paragraph per line, `**bold**` honoured). */
 export function textToPM(text: string): PMNode {
   const mk = (line: string): PMNode => { const parts = line.split(/(\*\*[^*]+\*\*)/g).filter(Boolean); return { type: 'paragraph', content: parts.length ? parts.map((p) => (p.startsWith('**') ? { type: 'text', text: p.slice(2, -2), marks: [{ type: 'bold' }] } : { type: 'text', text: p })) : undefined }; };
-  return { type: 'doc', content: text.split(/\n/).map(mk) };
+  const out: PMNode[] = []; let list: PMNode | null = null;
+  for (const line of text.split(/\n/)) {
+    const m = line.match(/^\s*[-•]\s+(.*)$/);
+    if (m) { if (!list) { list = { type: 'bulletList', content: [] }; out.push(list); } list.content!.push({ type: 'listItem', content: [mk(m[1])] }); } else { list = null; out.push(mk(line)); }
+  }
+  return { type: 'doc', content: out };
 }

@@ -21,7 +21,7 @@ export async function buildDocx(m: DocModel, _o: DocxOptions = {}): Promise<Uint
       spacing: { before: o.before ?? 0, after: o.after ?? 100, line: 300 },
       indent: o.bullet ? { start: 360, hanging: 260 } : undefined,
       border: o.border ? { bottom: { style: BorderStyle.SINGLE, size: 6, color: 'C9C2CC', space: 2 } } : undefined,
-      children: [...(o.bullet ? [new TextRun({ text: `${o.num ?? '•'}  `, font: FONT, size: o.size })] : []), ...runs(rs, { size: o.size, color: o.color, bold: o.bold })],
+      children: [...(o.bullet ? [new TextRun({ text: `${o.num ?? '•'}  `, font: FONT, size: o.size })] : []), ...runs(rs, { size: o.size, color: o.color, bold: o.bold })],
     });
   const cellParas = (blocks: Block[], head?: boolean): Paragraph[] => { const out = blocks.flatMap((b) => blockToDocx(b, true, head)).filter((x): x is Paragraph => x instanceof Paragraph); return out.length ? out : [new Paragraph({ children: [] })]; };
   const border = { style: BorderStyle.SINGLE, size: 4, color: 'BFBFC6' } as const; const borders = { top: border, bottom: border, left: border, right: border };
