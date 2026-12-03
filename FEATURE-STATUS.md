@@ -34,3 +34,19 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | Gap analysis (grouped/prioritised, answer inline, save for later, copy, print-to-PDF, client-friendly, WhatsApp text) | ✅ | PDF = browser print |
 | Merge modes (fill missing / review & merge / selected sections), import history, rollback | ✅ | Rollback only reverts what was not edited since |
 | Role-based document access, org-level isolation, server-side document storage, audit log service | 🔜 | Client isolation by `clientId` is implemented; storage/audit need the backend |
+
+## Smart Client Onboarding & Business Offering Brief (added)
+| Feature | Status | Notes |
+|---|---|---|
+| "Add new client" method selection (manual / import ready brief) | ✅ | `features/clients/ClientOnboarding.tsx`; manual = the existing wizard |
+| Brief upload for onboarding (Word, PDF, Excel, CSV, TXT; multi-file; drag-drop; remove; status; instructions) | ✅ | Reuses the Brief Import upload/extraction components; analysis runs on an **empty workspace** (no data of other clients is read) |
+| Analysis → pre-filled questionnaire (name, industry, overview, model, offering & pricing, objectives, challenges, performance, USP, positioning, tone, audience, competitors, channels, budget, KPIs) | 🧪 | Rule-based (**not AI**) and labelled so; works for labelled fields, headings, lists, tables and the stated-price sentence. Free-form prose is not understood. AI path = same Edge Function (prepared, not deployed) |
+| Analysis summary (answered / unanswered / needs review / products / services / completion %) and the four actions | ✅ | Completion % = required fields only |
+| Field indicators (extracted / needs review / not available / edited manually) + source reference | ✅ | "Edited" = differs from the extracted value; kept in drafts |
+| Detected products & services → independent portfolio records on approval (per-item include/skip), extra segments, competitors | ✅ | Created through `commitImport` (audited, import record kept for rollback in Brief Import history) |
+| Drafts (save, list, resume, delete) | ✅ | `onboardingDrafts` collection; the client workspace is created **only** on final approval |
+| Offering section refactor (7 simple fields) + Pricing Summary card (range bar, average marker, "Not specified", never 0) | ✅ | Business page + wizard; legacy `products`/`pricing` text kept and flagged |
+| Pricing validation (min ≤ avg ≤ max, non-negative) | ✅ | Wizard, editor and `services/pricing.ts` |
+| Portfolio price suggestion | ✅ | Needs ≥ 3 comparable fixed prices in the chosen currency; subscriptions, quotations, archived and other currencies excluded; never auto-applied |
+| Pricing extraction: stated min/max/avg, never computed average | ✅ | "30 ألف إلى 45 ألف جنيه" → min 30000, max 45000, EGP, average empty |
+| Scanned PDFs, legacy .doc/.xls, real AI analysis, server-side storage | ❌ / 🔜 | Same limits as Brief Import |
