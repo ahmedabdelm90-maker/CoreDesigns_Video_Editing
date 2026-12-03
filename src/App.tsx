@@ -13,6 +13,7 @@ const L = (p: () => Promise<any>) => lazy(p);
 const Dashboard = L(() => import('@/features/dashboard/DashboardPage'));
 const Clients = L(() => import('@/features/clients/ClientsPage'));
 const Wizard = L(() => import('@/features/clients/ClientOnboarding'));
+const NewClient = L(() => import('@/features/onboarding/OnboardingPage'));
 const Overview = L(() => import('@/features/clients/ClientOverview'));
 const Business = L(() => import('@/features/business-intelligence/BusinessPage'));
 const Audience = L(() => import('@/features/audience-intelligence/AudiencePage'));
@@ -31,6 +32,7 @@ const Learning = L(() => import('@/features/learning/LearningPage'));
 const Assets = L(() => import('@/features/learning/AssetsPage'));
 const Team = L(() => import('@/features/team/TeamPage'));
 const Reports = L(() => import('@/features/reports/ReportsPage'));
+const Contracts = L(() => import('@/features/contracts/ui/ContractsPage'));
 const Settings = L(() => import('@/features/settings/SettingsPage'));
 const Offers = L(() => import('@/features/offers/OffersPage'));
 const Catalog = L(() => import('@/features/catalog/CatalogPage'));
@@ -60,13 +62,13 @@ export default function App() {
           <Routes>
             <Route element={<AppLayout />}>
               <Route index element={<Dashboard />} />
-              <Route path="clients" element={<Clients />} /><Route path="clients/new" element={<Wizard />} />
+              <Route path="clients" element={<Clients />} /><Route path="clients/new" element={<NewClient />} /><Route path="clients/new/classic" element={<Wizard />} />
               <Route path="annual-calendar" element={<Calendar mode="global" defaultView="year" />} /><Route path="content-calendar" element={<Calendar mode="global" defaultView="month" />} />
               <Route path="tasks" element={<Tasks />} /><Route path="approvals" element={<Approvals />} /><Route path="performance" element={<Performance />} />
               <Route path="team" element={<Team />} /><Route path="reports" element={<Reports mode="global" />} /><Route path="settings" element={<Settings />} /><Route path="ai" element={<AI />} />
               <Route path="c/:clientId" element={<ClientGuard />}>
                 <Route index element={<Navigate to="overview" replace />} />
-                <Route path="overview" element={<Overview />} /><Route path="business" element={<Business />} /><Route path="business/import" element={<ImportWizard />} /><Route path="offers" element={<Offers />} /><Route path="offers/:offerId" element={<OfferDetail />} /><Route path="catalog" element={<Catalog />} /><Route path="catalog/import" element={<CatalogImport />} /><Route path="audience" element={<Audience />} /><Route path="competitors" element={<Competitors />} />
+                <Route path="overview" element={<Overview />} /><Route path="business" element={<Business />} /><Route path="business/import" element={<ImportWizard />} /><Route path="offers" element={<Offers />} /><Route path="offers/:offerId" element={<OfferDetail />} /><Route path="contracts" element={<Contracts />} /><Route path="catalog" element={<Catalog />} /><Route path="catalog/import" element={<CatalogImport />} /><Route path="audience" element={<Audience />} /><Route path="competitors" element={<Competitors />} />
                 <Route path="plans/:level" element={<Plans />} /><Route path="social" element={<Social />} /><Route path="creative" element={<Creative />} /><Route path="content" element={<Content />} />
                 <Route path="calendar" element={<Calendar />} /><Route path="production" element={<Production />} /><Route path="campaigns" element={<Campaigns />} /><Route path="testing" element={<Testing />} />
                 <Route path="analytics" element={<Analytics />} /><Route path="learning" element={<Learning />} /><Route path="assets" element={<Assets />} /><Route path="reports" element={<Reports />} /><Route path="ai" element={<AI />} />

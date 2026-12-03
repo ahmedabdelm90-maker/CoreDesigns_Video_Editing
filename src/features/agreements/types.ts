@@ -16,7 +16,7 @@ export interface BusinessLegal {
   id: string; clientId: string; legalName: string; country: string; city: string; address: string; website: string; social: { platform: string; url: string }[]; commercialReg: string; taxReg: string; logo?: string; industry?: string; businessModel?: string; description?: string; createdAt: string; updatedAt: string;
 }
 export interface ProviderProfile {
-  id: string; legalName: string; commercialName: string; logo?: string; representative: string; representativeTitle: string; phone: string; email: string; address: string; commercialReg: string; taxReg: string; paymentInfo: string; defaultTerms: string; footer: string; updatedAt: string;
+  id: string; remindDays?: number; legalName: string; commercialName: string; logo?: string; representative: string; representativeTitle: string; phone: string; email: string; address: string; commercialReg: string; taxReg: string; paymentInfo: string; defaultTerms: string; footer: string; updatedAt: string;
 }
 export const emptyProvider = (): ProviderProfile => ({ id: 'provider_default', legalName: '', commercialName: '', representative: '', representativeTitle: '', phone: '', email: '', address: '', commercialReg: '', taxReg: '', paymentInfo: '', defaultTerms: '', footer: '', updatedAt: '' });
 

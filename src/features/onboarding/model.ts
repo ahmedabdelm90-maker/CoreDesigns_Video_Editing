@@ -80,3 +80,14 @@ export function reqState(d: OnboardingData, tpl: QTemplate): ReqState {
   const s = stepStates(d, tpl);
   return { clientInfo: s.client === 'complete', businessInfo: s.business === 'complete', services: s.services === 'complete', brief: s.brief === 'complete', scope: s.scope === 'complete', financial: s.financial === 'complete', contractDrafted: s.contract === 'complete', contractApproved: false, contractSigned: false };
 }
+
+import type { ContractSnapshot } from '../contracts/types';
+import type { ProviderProfile } from '../agreements/types';
+import { buildSchedule } from '../agreements/finance';
+/** Everything the contract is built from, as it is right now. Frozen (deep-copied) when a contract version is approved. */
+export function snapshotFromOnboarding(d: OnboardingData, provider: ProviderProfile, takenAt = new Date().toISOString()): ContractSnapshot {
+  const fin = financialInput(d); const financial = calcFinancials(fin);
+  const schedule = buildSchedule(fin, financial, { upfront: d.contract.lang === 'ar' ? 'الدفعة المقدمة' : 'Upfront payment', monthN: (n) => (d.contract.lang === 'ar' ? `الدفعة ${n}` : `Instalment ${n}`), oneTime: '', variable: d.contract.lang === 'ar' ? 'رسوم متغيرة (تقديرية)' : 'Variable fees (estimated)', expenses: '' });
+  const legal = { id: 'legal', clientId: '', legalName: d.business.legalName, country: d.business.country, city: d.business.city, address: d.business.address, website: d.business.website, social: d.business.social, commercialReg: d.business.commercialReg, taxReg: d.business.taxReg, createdAt: '', updatedAt: '' };
+  return { takenAt, provider, brandName: d.business.brandName, legal, contacts: normalizeContacts(d.contacts).filter((c) => c.fullName.trim()).map((c) => ({ ...c, clientId: '', createdAt: '', updatedAt: '' })), services: d.services.map((s, i) => ({ ...s, clientId: '', order: i + 1, createdAt: '', updatedAt: '' })), financialInput: fin, financial, schedule, months: fin.months };
+}

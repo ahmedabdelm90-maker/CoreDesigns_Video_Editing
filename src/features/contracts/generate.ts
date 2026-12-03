@@ -12,13 +12,15 @@ export interface BuildOpts { type: ContractType; lang: 'ar' | 'en'; ref: string;
 export const defaultVars = (): Record<string, string> => ({ notice_days: String(DEFAULT_VALUES.noticeDays), cure_days: String(DEFAULT_VALUES.cureDays), acceptance_days: String(DEFAULT_VALUES.acceptanceDays), governing_law: '', jurisdiction: '', approval_text: '', additional_terms: '', renewal_text: '' });
 
 const paras = (t: string): string => t;
+/** The 28-clause library in one language, with the contract type's wording applied. Also used to re-add a removed clause. */
+export function libraryClauses(type: ContractType, lang: 'ar' | 'en'): Clause[] {
+  const ov = TYPE_OVERRIDES[type]; const ar = lang === 'ar';
+  return BASE_CLAUSES.map((d: ClauseDef, i) => { const base = ar ? d.ar : d.en; const body = ov[d.key]?.[lang] ?? base.body; return { id: `cl_${d.key}`, key: d.key, title: base.title, body: textToPM(paras(body)), auto: d.auto, enabled: true, front: d.front, order: i + 1 }; });
+}
 /** Builds the editable contract (28 clauses) from the type's wording. Nothing here depends on client data: placeholders are resolved at render. */
 export function buildContent(snap: ContractSnapshot, o: BuildOpts): ContractContent {
   const ar = o.lang === 'ar'; const ov = TYPE_OVERRIDES[o.type]; const p = snap.provider;
-  const clauses: Clause[] = BASE_CLAUSES.map((d: ClauseDef, i) => {
-    const base = ar ? d.ar : d.en; const body = ov[d.key]?.[o.lang] ?? base.body;
-    return { id: `cl_${d.key}`, key: d.key, title: base.title, body: textToPM(paras(body)), auto: d.auto, enabled: true, front: d.front, order: i + 1 };
-  });
+  const clauses: Clause[] = libraryClauses(o.type, o.lang); void ov;
   return {
     lang: o.lang, type: o.type, name: o.name ?? nm(CONTRACT_TYPES.find((t) => t.value === o.type)!, ar), ref: o.ref, date: o.date, startDate: o.startDate, endDate: o.endDate, clauses, vars: { ...defaultVars(), ...o.vars },
     header: { logo: p.logo, text: p.commercialName || p.legalName, sub: '' }, footer: { text: p.footer, pageNumbers: true }, includeAppendix: o.includeAppendix ?? true,
@@ -134,7 +136,7 @@ function deliverablesTable(s: ContractSnapshot, ar: boolean): Block {
   for (const sv of s.services) { if (!sv.scope.deliverables.length) rows.push(row(nm(sv.name, ar), '—', '—', '—')); for (const d of sv.scope.deliverables) rows.push(row(nm(sv.name, ar), d.name, d.qty == null ? (ar ? 'يحدد لاحقًا' : 'To be agreed') : String(d.qty), freqLabel(d.frequency, ar))); }
   return { k: 'table', header: true, widths: [2.5, 4, 1.5, 2], rows };
 }
-function appendixBlocks(s: ContractSnapshot, ar: boolean): Block[] {
+export function appendixBlocks(s: ContractSnapshot, ar: boolean): Block[] {
   const out: Block[] = [];
   for (const sv of s.services) {
     const sc = sv.scope; out.push({ k: 'h', level: 2, runs: T(nm(sv.name, ar)) }); const r: Block[][][] = []; const add = (k: string, v: string | undefined | null) => { if (v && v.trim()) r.push([cell(k, true), cell(v)]); };
