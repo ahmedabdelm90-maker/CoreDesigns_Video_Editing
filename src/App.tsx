@@ -33,6 +33,8 @@ const Team = L(() => import('@/features/team/TeamPage'));
 const Reports = L(() => import('@/features/reports/ReportsPage'));
 const Settings = L(() => import('@/features/settings/SettingsPage'));
 const Offers = L(() => import('@/features/offers/OffersPage'));
+const Catalog = L(() => import('@/features/catalog/CatalogPage'));
+const CatalogImport = L(() => import('@/features/catalog/ui/CatalogImport'));
 const ImportWizard = L(() => import('@/features/brief-import/ImportWizard'));
 const OfferDetail = L(() => import('@/features/offers/OfferDetail'));
 const AI = L(() => import('@/features/ai/AIPage'));
@@ -64,7 +66,7 @@ export default function App() {
               <Route path="team" element={<Team />} /><Route path="reports" element={<Reports mode="global" />} /><Route path="settings" element={<Settings />} /><Route path="ai" element={<AI />} />
               <Route path="c/:clientId" element={<ClientGuard />}>
                 <Route index element={<Navigate to="overview" replace />} />
-                <Route path="overview" element={<Overview />} /><Route path="business" element={<Business />} /><Route path="business/import" element={<ImportWizard />} /><Route path="offers" element={<Offers />} /><Route path="offers/:offerId" element={<OfferDetail />} /><Route path="audience" element={<Audience />} /><Route path="competitors" element={<Competitors />} />
+                <Route path="overview" element={<Overview />} /><Route path="business" element={<Business />} /><Route path="business/import" element={<ImportWizard />} /><Route path="offers" element={<Offers />} /><Route path="offers/:offerId" element={<OfferDetail />} /><Route path="catalog" element={<Catalog />} /><Route path="catalog/import" element={<CatalogImport />} /><Route path="audience" element={<Audience />} /><Route path="competitors" element={<Competitors />} />
                 <Route path="plans/:level" element={<Plans />} /><Route path="social" element={<Social />} /><Route path="creative" element={<Creative />} /><Route path="content" element={<Content />} />
                 <Route path="calendar" element={<Calendar />} /><Route path="production" element={<Production />} /><Route path="campaigns" element={<Campaigns />} /><Route path="testing" element={<Testing />} />
                 <Route path="analytics" element={<Analytics />} /><Route path="learning" element={<Learning />} /><Route path="assets" element={<Assets />} /><Route path="reports" element={<Reports />} /><Route path="ai" element={<AI />} />

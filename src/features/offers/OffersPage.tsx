@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Package, Plus, Search, ChevronDown, ChevronUp, ArrowUp, ArrowDown, MoreHorizontal, Copy, Archive, ArchiveRestore, Trash2, LayoutGrid, Rows3, ExternalLink, ChevronsDownUp } from 'lucide-react';
+import { Download, Upload, Package, Plus, Search, ChevronDown, ChevronUp, ArrowUp, ArrowDown, MoreHorizontal, Copy, Archive, ArchiveRestore, Trash2, LayoutGrid, Rows3, ExternalLink, ChevronsDownUp } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { CollectionView } from '@/components/shared/CollectionView';
@@ -23,6 +23,7 @@ import { fmtMoney, fmtPct, fmtNum, tx } from '@/lib/utils';
 import type { Rec } from '@/types';
 import { CompletionBar, useFinanceAccess, useOfferActions } from './parts';
 import { LegacyReview } from './LegacyReview';
+import { downloadTemplateXlsx } from '@/features/catalog/template';
 
 const NEW_FIELDS = ['name', 'kind', 'categoryId', 'description', 'status', 'pricingModel'];
 
@@ -122,6 +123,9 @@ export default function OffersPage() {
           <Button onClick={() => setCreate({ kind: 'product' })}><Plus size={16} />{t('of.addProduct')}</Button>
           <Button variant="outline" onClick={() => setCreate({ kind: 'service' })}><Plus size={16} />{t('of.addService')}</Button>
           <Button variant="outline" onClick={() => setCreate({ kind: 'package' })}><Plus size={16} />{t('of.addPackage')}</Button>
+          <Link to={`/c/${cid}/catalog/import`}><Button variant="outline" data-testid="offers-import"><Upload size={16} />{lang === 'ar' ? 'استيراد المنتجات من المتجر الإلكتروني' : 'Import products from online store'}</Button></Link>
+          <Button variant="outline" onClick={() => void downloadTemplateXlsx(lang === 'ar')} data-testid="offers-template"><Download size={16} />{lang === 'ar' ? 'تحميل نموذج ملف المنتجات' : 'Download product file template'}</Button>
+          <Link to={`/c/${cid}/catalog`}><Button variant="outline" data-testid="offers-catalog"><Package size={16} />{lang === 'ar' ? 'كتالوج المنتجات' : 'Product catalog'}</Button></Link>
           <Button variant="outline" onClick={() => { setTab('categories'); setCatForm(true); }}><Plus size={16} />{t('of.addCategory')}</Button></>} />
       {profile && (
         <Card className="mb-4"><CardBody className="flex flex-wrap items-center gap-3">

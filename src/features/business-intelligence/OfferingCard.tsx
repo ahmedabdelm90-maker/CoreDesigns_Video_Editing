@@ -12,6 +12,7 @@ import { getEntity } from '@/lib/entities';
 import { OPTIONS, optLabel } from '@/lib/options';
 import { fmtCur } from '@/lib/currency';
 import { cn, tx } from '@/lib/utils';
+import { catalogPricing } from '@/services/catalog';
 import { avgPosition, legacyItems, portfolioPricing, validatePricing } from '@/services';
 import { useT, useCan } from '@/hooks';
 import { useData } from '@/stores/dataStore';
@@ -48,6 +49,7 @@ function OfferingEditor({ profile, offers, onClose }: { profile: Rec; offers: Re
   const { lang } = useT(); const ar = lang === 'ar'; const update = useData((s) => s.update);
   const [v, setV] = useState({ offerModel: profile.offerModel ?? '', offerOverview: tx(profile.offerOverview, lang) === '' ? '' : tx(profile.offerOverview, lang), currency: profile.currency ?? 'EGP', minPrice: profile.minPrice ?? '', maxPrice: profile.maxPrice ?? '', avgPrice: profile.avgPrice ?? '', pricingNotes: tx(profile.pricingNotes, lang) });
   const sg = useMemo(() => portfolioPricing(offers, v.currency), [offers, v.currency]);
+  const cp = useMemo(() => (offers.some((o) => o.imported === 'yes') ? catalogPricing(offers, v.currency) : null), [offers, v.currency]);
   const n = { min: toNum(String(v.minPrice)), max: toNum(String(v.maxPrice)), avg: toNum(String(v.avgPrice)) };
   const invalidNum = [n.min, n.max, n.avg].some((x) => x !== null && Number.isNaN(x));
   const check = validatePricing(Number.isNaN(n.min as number) ? null : n.min, Number.isNaN(n.avg as number) ? null : n.avg, Number.isNaN(n.max as number) ? null : n.max);
@@ -93,6 +95,14 @@ function OfferingEditor({ profile, offers, onClose }: { profile: Rec; offers: Re
               <Button size="sm" variant="outline" data-testid="apply-suggestion" onClick={() => setV((s) => ({ ...s, minPrice: sg.min ?? s.minPrice, maxPrice: sg.max ?? s.maxPrice, avgPrice: sg.avg ?? s.avgPrice }))}>{ar ? 'تطبيق الاقتراح على الحقول' : 'Apply suggestion to the fields'}</Button></div>)}
           <p className="mt-1 text-muted">{ar ? 'مبيتطبقش تلقائياً — القيم المعتمدة عندك بتفضل زي ما هي إلا لو طلبت.' : 'Never applied automatically — your approved values stay unless you apply them.'}</p>
         </div>
+        {cp && cp.priced > 0 && (
+          <div className="rounded-card border border-dashed border-brand/50 p-3 text-xs" data-testid="catalog-suggestion">
+            <div className="mb-1 flex items-center gap-1.5 font-medium"><Wand2 size={13} />{ar ? 'اقتراح من كتالوج المنتجات المستورد' : 'Proposal from the imported product catalog'}</div>
+            <div className="flex flex-wrap gap-3"><span>{ar ? 'الأقل' : 'Min'}: <b className="num">{fmtCur(cp.min, v.currency, lang)}</b></span><span>{ar ? 'الأعلى' : 'Max'}: <b className="num">{fmtCur(cp.max, v.currency, lang)}</b></span><span>{ar ? 'المتوسط' : 'Avg'}: <b className="num">{cp.avg != null ? fmtCur(cp.avg, v.currency, lang) : (ar ? 'غير محدد' : 'Not specified')}</b></span><span>{ar ? 'الوسيط' : 'Median'}: <b className="num">{cp.median != null ? fmtCur(cp.median, v.currency, lang) : (ar ? 'غير محدد' : 'Not specified')}</b></span><span>{ar ? 'منتجات نشطة' : 'Active products'}: <b className="num">{cp.activeProducts}</b></span><span>{ar ? 'تصنيفات' : 'Categories'}: <b className="num">{cp.categories}</b></span></div>
+            <p className="mt-1 text-muted">{ar ? `محسوب من سعر بيع ${cp.priced} منتج (المنتج الأساسي بأرخص خيار، بدون عدّ الخيارات مرتين) بعملة ${v.currency}. ${cp.excluded} مستبعد (بدون سعر / عملة مختلفة / اشتراك).` : `Based on the selling price of ${cp.priced} products (parent product = cheapest variant, variants not double-counted) in ${v.currency}. ${cp.excluded} excluded (no price / other currency / subscription).`}</p>
+            <Button size="sm" variant="outline" className="mt-1.5" data-testid="apply-catalog-suggestion" onClick={() => setV((x) => ({ ...x, minPrice: cp.min ?? x.minPrice, maxPrice: cp.max ?? x.maxPrice, avgPrice: cp.avg ?? x.avgPrice }))}>{ar ? 'تطبيق الاقتراح على الحقول' : 'Apply proposal to the fields'}</Button>
+            <p className="mt-1 text-muted">{ar ? 'مبيتطبقش تلقائياً — لازم تضغط حفظ.' : 'Never applied automatically — you still need to save.'}</p>
+          </div>)}
         <Field label={ar ? 'ملاحظات إضافية حول التسعير (اختياري)' : 'Additional pricing notes (optional)'} hint={ar ? 'عروض أسعار مخصصة، اشتراكات، اختلاف الأسعار، تقسيط، باقات، تسعير موسمي.' : 'Custom quotations, subscriptions, price variations, installments, packages, seasonal pricing.'} htmlFor="of-notes"><Textarea id="of-notes" rows={2} value={v.pricingNotes} onChange={(e) => set('pricingNotes', e.target.value)} /></Field>
       </div>
     </Modal>

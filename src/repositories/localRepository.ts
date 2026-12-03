@@ -14,7 +14,7 @@ export const localRepository: Repository = {
   save(db) {
     if (timer) clearTimeout(timer);
     timer = setTimeout(() => {
-      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { console.warn('Persist failed', e); }
+      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { console.warn('Persist failed', e); try { window.dispatchEvent(new CustomEvent('strategy-os:storage-error')); } catch { /* non-browser */ } }
     }, 150);
   },
   clear() { localStorage.removeItem(KEY); },

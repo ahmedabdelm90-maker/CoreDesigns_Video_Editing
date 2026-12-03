@@ -9,6 +9,7 @@ import { Kbd } from '@/components/ui/misc';
 import { useUI } from '@/stores/uiStore';
 import { useT, useClientId } from '@/hooks';
 import { cn } from '@/lib/utils';
+import { toast } from 'sonner';
 
 export function AppLayout() {
   const collapsed = useUI((s) => s.collapsed); const toggle = useUI((s) => s.toggleCollapsed);
@@ -37,6 +38,7 @@ export function AppLayout() {
   }, [nav, cid, toggle]);
 
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => { let last = 0; const h = () => { if (Date.now() - last < 8000) return; last = Date.now(); toast.error(useUI.getState().lang === 'ar' ? 'مساحة التخزين في المتصفح امتلأت — آخر تغييرات مش محفوظة. صدّر بياناتك أو قلّل حجم الكتالوج.' : 'Browser storage is full — the latest changes are not saved. Export your data or reduce the catalog size.', { duration: 12000 }); }; window.addEventListener('strategy-os:storage-error', h); return () => window.removeEventListener('strategy-os:storage-error', h); }, []);
 
   const shortcuts: [string, string][] = [['⌘/Ctrl + K', t('c.commandPalette')], ['g  d', t('nav.dashboard')], ['g  c', t('nav.clients')], ['g  t', t('nav.tasks')], ['g  a', t('nav.approvals')], ['g  p', t('nav.production')], ['g  k', t('nav.calendar')], ['g  s', t('nav.creative')], ['g  o', t('nav.content')], ['g  n', t('nav.analytics')], ['[', t('c.collapse')], ['?', t('c.shortcuts')]];
   return (
