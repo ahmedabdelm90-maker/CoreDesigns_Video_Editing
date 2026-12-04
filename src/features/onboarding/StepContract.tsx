@@ -19,7 +19,7 @@ import type { StepProps } from './stepProps';
 
 /** Contract generation is optional. Drafts are template-based (no AI) and editable; approval + signing happen later in the client's Contracts section. */
 export default function StepContract({ data, setData, lang }: StepProps) {
-  const ar = lang === 'ar'; const c = data.contract; const provider = useProvider(); const create = useData((s) => s.create); const refs = useData((s) => s.db.contracts.map((x) => x.ref as string)); const templates = useData((s) => s.db.contractTemplates) as unknown as (ContractTemplate & { id: string })[];
+  const ar = lang === 'ar'; const c = data.contract; const provider = useProvider(); const create = useData((s) => s.create); const contractRows = useData((s) => s.db.contracts); const refs = useMemo(() => contractRows.map((x) => x.ref as string), [contractRows]); const templates = useData((s) => s.db.contractTemplates) as unknown as (ContractTemplate & { id: string })[];
   const snap = useMemo(() => snapshotFromOnboarding(data, provider), [data, provider]); const [confirm, setConfirm] = useState(false);
   const type = (c.content?.type ?? c.type) as ContractType;
   const set = (p: Partial<typeof c>) => setData((d) => ({ ...d, contract: { ...d.contract, ...p } }));
