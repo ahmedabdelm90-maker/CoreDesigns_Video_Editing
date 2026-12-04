@@ -97,3 +97,18 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | Proposed recurring tasks generated from the scope (with confirmation for large counts) | ❌ not built | |
 | Reusable scope/contract/questionnaire templates list in Settings | ✅ | Rename/edit of saved templates: 🔜 (delete only) |
 | E-signature, contract emailing, server-side storage | ❌ / 🔜 | Not built |
+
+## Client Portal, content approval, email & WhatsApp (this update)
+| Capability | Status | Notes |
+|---|---|---|
+| Portal admin: enable, contacts, invite link, email invite (queued), resend, revoke, preview as client | ✅ browser demo | Session = sessionStorage; **not production security**. Real auth: 🔜 Supabase Auth + RLS (SQL prepared) |
+| 18 visibility sections, deny by default, always-private list | ✅ | Enforced in the portal data view (`portalView`) and tested; DB-level RLS prepared, not deployed |
+| Portal pages: overview, plan, calendar, approvals, service progress, reports, documents, notifications | ✅ demo data | Performance numbers are manual entries, labelled with period/source; no fictional metrics. Shared-document upload: ❌ not built |
+| Approval policies (4 modes, 4 levels, any/all/primary), logged changes, approver reassignment with history | ✅ tested | |
+| 14-status derived view, gate for approved/scheduled/published, version binding, invalidation on edit, compare | ✅ tested | Gate also blocks legacy moves when a policy exists |
+| Client review: explicit approve, change request with categories, structured feedback, internal/client separation, revision task, bulk approval of exact versions | ✅ browser-tested | |
+| Reminders (24h/48h/before deadline/custom/max/stop rules, manager alert) | ✅ logic tested | Scheduler (cron) not deployed: runs only when invoked; Edge Function is a skeleton |
+| Email templates A–E (AR/EN) + preview | ✅ | **Actual sending: ❌ no provider connected** (status `notConfigured`); Edge Function adapters for Resend/Postmark/SendGrid written, untested |
+| WhatsApp Click-to-Chat (wa.me), preview/edit, templates manager, consent, per-event switches | ✅ | Opening ≠ sent. Cloud API (Mode B): interfaces + signed webhook skeleton only 🔜 |
+| Notification center (email/WhatsApp/in-app), communication history, retry | ✅ | Retry cannot succeed without a provider |
+| Supabase migration + RLS, Edge Functions, SPF/DKIM/DMARC doc | 🧪 prepared, **not applied/deployed/tested** | See API-SPECIFICATION.md for the missing-dependencies list |

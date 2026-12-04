@@ -24,7 +24,7 @@ export function ApprovalPanel({ r }: { r: Rec }) {
   const link = portalLink(origin(), r.clientId!, r.id, v?.version);
   const sent = (db.deliveries as unknown as Delivery[]).filter((d) => d.relatedId === r.id && d.clientId === r.clientId).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6);
   const tasks = (db.revisionTasks as unknown as RevisionTask[]).filter((t) => t.contentId === r.id); const internalFb = feedbackFor(db, r.id, 'internal');
-  const clientName = String(db.clients.find((c) => c.id === r.clientId)?.name ?? ''); const canApprove = can('production', 'approve');
+  const clientName = String(db.clients.find((c) => c.id === r.clientId)?.name ?? ''); const canApprove = can('production', 'approve') && !['scheduled', 'published', 'analysis'].includes(String(r.stage));
   const channels = (): Channel[] | undefined => (ch === 'default' ? undefined : ch === 'both' ? ['email', 'whatsapp', 'inApp'] : ch === 'inApp' ? ['inApp'] : [ch, 'inApp']);
   const sendClient = (type: 'approvalRequest' | 'resubmitted' | 'approvalReminder', forceChannels?: Channel[]) => {
     const s = submitForApproval(db, r.id, 'client', by, { channels: forceChannels ?? channels() }); if (s.error || !s.request) { toast.error(s.error === 'No client approver is assigned.' ? (ar ? 'حدد معتمد من تبويب سياسة الموافقة الأول' : 'Assign an approver in the Approval policy tab first') : s.error === 'Internal approval is required first.' ? (ar ? 'محتاج موافقة داخلية الأول' : 'Internal approval is required first') : s.error ?? 'error'); return; }

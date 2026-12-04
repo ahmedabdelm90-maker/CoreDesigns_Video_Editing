@@ -83,6 +83,7 @@ function ruleMet(rule: ApproverRule, approvers: string[], primary: string | unde
 export interface SubmitOpts { approverIds?: string[]; channels?: Channel[]; dueAt?: string }
 export function submitForApproval(db: DB, contentId: string, stage: RequestStage, by: Actor, opts: SubmitOpts = {}): { db: DB; request?: ApprovalRequest; error?: string } {
   const c = contentOf(db, contentId); if (!c) return { db, error: 'content not found' };
+  if (['scheduled', 'published', 'analysis'].includes(c.stage)) return { db, error: 'This content is already scheduled or published.' };
   const { policy, mode } = resolvePolicy(db, c); const need = requiredStages(mode);
   if (!need.includes(stage)) return { db, error: 'This approval stage is not required by the policy.' };
   const { db: d1, version } = ensureVersion(db, contentId, by);
@@ -195,7 +196,8 @@ export function derivedStatus(db: DB, c: Rec): ApprovalStatus {
   if (source !== 'default' && need.length && clientOk && internalOk) return need.includes('client') ? (c.readyForScheduling ? 'readyForScheduling' : 'clientApproved') : (c.readyForScheduling ? 'readyForScheduling' : 'internallyApproved');
   if (source === 'default' && stage === 'approved') return 'readyForScheduling';
   if (internalOk && need.includes('internal') && need.includes('client') && isStageApproved(db, c.id, 'internal')) return 'internallyApproved';
-  if (stage === 'internalReview' || stage === 'clientApproval') return stage === 'clientApproval' ? 'awaitingClient' : 'internalReview';
+  if (stage === 'clientApproval') return source !== 'default' && need.includes('client') ? 'internallyApproved' : 'awaitingClient'; // with a policy, 'awaiting client' only exists when a request was actually sent
+  if (stage === 'internalReview') return 'internalReview';
   if (['production', 'copywriting'].includes(stage)) return 'inProduction';
   return 'draft';
 }

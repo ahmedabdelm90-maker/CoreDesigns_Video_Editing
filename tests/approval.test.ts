@@ -55,6 +55,7 @@ describe('version binding', () => {
   });
   it('resubmitting the same version does not duplicate requests', () => { const db = mk(); const a = submitForApproval(db, 'ct1', 'client', team); const b = submitForApproval(a.db, 'ct1', 'client', team); expect(b.request!.id).toBe(a.request!.id); expect((b.db as any).approvalRequests.length).toBe(1); });
 });
+describe('already published', () => { it('cannot be sent for approval', () => { const db = mk(); (db as any).content[0].stage = 'published'; expect(submitForApproval(db, 'ct1', 'client', team).error).toMatch(/already/); }); });
 describe('decisions', () => {
   it('needs confirmation, feedback for changes, and the right person', () => {
     const s = submitForApproval(mk(), 'ct1', 'client', team);

@@ -57,7 +57,7 @@ export function DeliveryRow({ d, showClient }: { d: Delivery; showClient?: strin
   return (<div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line/60 py-2 text-xs" data-testid="delivery-row">
     <span className="num w-28 shrink-0 text-muted" dir="ltr">{fmtDate(d.createdAt, lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
     <Badge>{d.channel === 'inApp' ? (ar ? 'داخل السيستم' : 'In-app') : d.channel === 'email' ? (ar ? 'إيميل' : 'Email') : (ar ? 'واتساب' : 'WhatsApp')}{d.mode === 'manual' ? (ar ? ' · يدوي' : ' · manual') : ''}</Badge>
-    <b>{d.type}</b><span>{d.recipientName || '—'}</span>{showClient && <span className="text-muted">{showClient}</span>}
+    <b>{(() => { const e = WA_EVENTS.find((x) => x.key === d.type); return e ? (ar ? e.ar : e.en) : d.type; })()}</b><span>{d.recipientName || '—'}</span>{showClient && <span className="text-muted">{showClient}</span>}
     <Badge tone={TONE[d.status]}>{ar ? l.ar : l.en}</Badge>
     {d.failure && <span className="text-warning" title={d.failure}>{d.status === 'notConfigured' ? (ar ? 'مفيش مزوّد إيميل متوصّل — مفيش حاجة اتبعتت' : 'No email provider connected — nothing was sent') : d.failure.slice(0, 80)}</span>}
     <span className="ms-auto flex gap-1.5">
