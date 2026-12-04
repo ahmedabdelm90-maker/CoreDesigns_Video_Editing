@@ -4,7 +4,7 @@
  *  - email  → notConfigured (queued for the future server-side provider; NOT sent)
  *  - WhatsApp manual (Click-to-Chat) → prepared; becomes "opened" only when the user opens the link (never "sent"). */
 import type { DB } from '@/repositories';
-import { uid, now, today } from '@/lib/utils';
+import { uid, now, today, tx } from '@/lib/utils';
 import { normalizePhone, renderTemplate, eventRequired, whatsappLink, DEFAULT_WA_TEMPLATES, type WaEventKey, type WaTemplate } from '@/features/communication/whatsapp';
 import { emailFor, renderEmail, type EmailBrand } from '@/features/communication/emailTemplates';
 import { channelsOf, defaultCommPrefs, type Channel, type CommPrefs, type Delivery, type DeliveryStatus, type NotificationEvent, type ApprovalRequest } from './types';
@@ -100,11 +100,11 @@ export function runReminders(db0: DB, ctx: PlanCtx, at?: number): { db: DB; sent
   let db = db0, sent = 0;
   for (const { request: r, tag } of dueReminders(db0, at)) {
     const c = contentOf(db, r.contentId)!; const v = latestVersion(db, r.contentId)!; const prefs = prefsOf(db, r.clientId); const client = db.clients.find((x) => x.id === r.clientId);
-    const res = planNotification(db, { key: `rem:${r.id}:${tag}`, type: 'approvalReminder', clientId: r.clientId, audience: 'client', contentId: r.contentId, version: v.version, recipients: r.approverIds.map((id) => ({ kind: 'contact' as const, id })), vars: { business_name: String(client?.name ?? ''), content_title: String(c.title ?? ''), publishing_date: String(c.publishDate ?? ''), content_version: String(v.version) }, relatedKind: 'content', relatedId: r.contentId, link: portalLink(ctx.origin ?? '', r.clientId, r.contentId, v.version), createdBy: 'system', channelOverride: r.channels.length ? [...new Set([...r.channels, ...prefs.reminders.channels])] : undefined }, ctx);
+    const res = planNotification(db, { key: `rem:${r.id}:${tag}`, type: 'approvalReminder', clientId: r.clientId, audience: 'client', contentId: r.contentId, version: v.version, recipients: r.approverIds.map((id) => ({ kind: 'contact' as const, id })), vars: { business_name: String(client?.name ?? ''), content_title: tx(c.title, prefs.language), publishing_date: String(c.publishDate ?? ''), content_version: String(v.version) }, relatedKind: 'content', relatedId: r.contentId, link: portalLink(ctx.origin ?? '', r.clientId, r.contentId, v.version), createdBy: 'system', channelOverride: r.channels.length ? [...new Set([...r.channels, ...prefs.reminders.channels])] : undefined }, ctx);
     db = res.db; if (res.deliveries.length || res.skipped.some((s) => s.reason !== 'duplicate')) { db = put(db, 'approvalRequests', L(db, 'approvalRequests').map((x) => (x.id === r.id ? { ...x, remindersSent: x.remindersSent + 1, lastReminderAt: now() } : x))); sent++; }
     // approaching deadline: tell the account manager (internal, in-app)
     const days = c.publishDate ? (Date.parse(c.publishDate) - (at ?? Date.parse(today()))) / (24 * HOUR) : Infinity;
-    if (days <= prefs.reminders.notifyManagerDaysBefore && c.reviewerId) db = planNotification(db, { key: `mgr:${r.id}:${c.publishDate}`, type: 'internalDeadline', clientId: r.clientId, audience: 'internal', contentId: r.contentId, version: v.version, recipients: [{ kind: 'team', id: c.reviewerId }], vars: { content_title: String(c.title ?? ''), publishing_date: String(c.publishDate ?? ''), summary: `${c.title}: approval still pending` }, relatedKind: 'content', relatedId: r.contentId, createdBy: 'system' }, ctx).db;
+    if (days <= prefs.reminders.notifyManagerDaysBefore && c.reviewerId) db = planNotification(db, { key: `mgr:${r.id}:${c.publishDate}`, type: 'internalDeadline', clientId: r.clientId, audience: 'internal', contentId: r.contentId, version: v.version, recipients: [{ kind: 'team', id: c.reviewerId }], vars: { content_title: tx(c.title, prefs.language), publishing_date: String(c.publishDate ?? ''), summary: `${tx(c.title, prefs.language)}: approval still pending` }, relatedKind: 'content', relatedId: r.contentId, createdBy: 'system' }, ctx).db;
   }
   return { db, sent };
 }

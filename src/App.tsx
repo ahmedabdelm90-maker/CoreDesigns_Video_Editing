@@ -34,6 +34,7 @@ const Team = L(() => import('@/features/team/TeamPage'));
 const Reports = L(() => import('@/features/reports/ReportsPage'));
 const PortalAdmin = L(() => import('@/features/portal/ui/PortalAdminPage'));
 const PortalApp = L(() => import('@/features/portal/app/PortalApp'));
+const NotifCenter = L(() => import('@/features/portal/ui/NotificationCenter'));
 const Contracts = L(() => import('@/features/contracts/ui/ContractsPage'));
 const Settings = L(() => import('@/features/settings/SettingsPage'));
 const Offers = L(() => import('@/features/offers/OffersPage'));
@@ -67,7 +68,7 @@ export default function App() {
               <Route index element={<Dashboard />} />
               <Route path="clients" element={<Clients />} /><Route path="clients/new" element={<NewClient />} /><Route path="clients/new/classic" element={<Wizard />} />
               <Route path="annual-calendar" element={<Calendar mode="global" defaultView="year" />} /><Route path="content-calendar" element={<Calendar mode="global" defaultView="month" />} />
-              <Route path="tasks" element={<Tasks />} /><Route path="approvals" element={<Approvals />} /><Route path="performance" element={<Performance />} />
+              <Route path="notifications" element={<NotifCenter />} /><Route path="tasks" element={<Tasks />} /><Route path="approvals" element={<Approvals />} /><Route path="performance" element={<Performance />} />
               <Route path="team" element={<Team />} /><Route path="reports" element={<Reports mode="global" />} /><Route path="settings" element={<Settings />} /><Route path="ai" element={<AI />} />
               <Route path="c/:clientId" element={<ClientGuard />}>
                 <Route index element={<Navigate to="overview" replace />} />

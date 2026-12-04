@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, ArrowLeft, CheckCircle2, Copy, Download, FilePlus2, FileSignature, History, Paperclip, RefreshCw, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { ContactWhatsApp } from '@/features/portal/ui/ContactWhatsApp';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -97,7 +98,7 @@ function Detail({ id, back }: { id: string; back: () => void }) {
     {cur.approved && cur.id === contract.currentVersionId && <Button size="sm" variant="outline" onClick={editNew} data-testid="new-version"><Copy size={13} />{ar ? 'نسخة جديدة للتعديل' : 'New version to edit'}</Button>}</div>;
   return (
     <div className="space-y-4" data-testid="contract-detail">
-      <PageHeader icon={<FileSignature size={20} />} title={`${contract.ref} — ${content.name}`} sub={<span className="flex flex-wrap items-center gap-2"><Badge tone={TONE[st]}>{label(st)}</Badge><span className="num">v{contract.version}</span>{contract.renewOfId && <Badge>{ar ? 'تجديد' : 'Renewal'}</Badge>}</span> as never} actions={<Button variant="ghost" onClick={back}><ArrowLeft size={14} className="rtl:rotate-180" />{ar ? 'كل العقود' : 'All contracts'}</Button>} />
+      <PageHeader icon={<FileSignature size={20} />} title={`${contract.ref} — ${content.name}`} sub={<span className="flex flex-wrap items-center gap-2"><Badge tone={TONE[st]}>{label(st)}</Badge><span className="num">v{contract.version}</span>{contract.renewOfId && <Badge>{ar ? 'تجديد' : 'Renewal'}</Badge>}</span> as never} actions={<><ContactWhatsApp clientId={contract.clientId as string} event="contractReady" vars={{ contract_url: window.location.href }} relatedKind="contract" relatedId={contract.id} label={ar ? 'إرسال عبر واتساب' : 'Share via WhatsApp'} /><Button variant="ghost" onClick={back}><ArrowLeft size={14} className="rtl:rotate-180" />{ar ? 'كل العقود' : 'All contracts'}</Button></>} />
       <Card><CardBody className="flex flex-wrap items-center gap-2" data-testid="status-actions">
         <span className="text-xs text-muted">{ar ? 'نقل إلى:' : 'Move to:'}</span>
         {next.map((t) => <Button key={t} size="sm" variant={t === 'terminated' ? 'danger' : 'outline'} data-testid={`to-${t}`} onClick={() => (t === 'signed' ? setSignDlg(true) : t === 'terminated' ? setTermDlg(true) : t === 'approved' ? approve() : go(t))}>{label(t)}</Button>)}

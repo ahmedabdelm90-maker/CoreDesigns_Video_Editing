@@ -39,7 +39,8 @@ function Notifications() {
   const items = useData((s) => s.db.notifications);
   const read = useUI((s) => s.readNotifs); const markRead = useUI((s) => s.markRead);
   const nav = useNavigate();
-  const unread = items.filter((n) => !read.includes(n.id));
+  const comm = useData((s) => s.db.deliveries) as unknown as { channel: string; audience: string; read?: boolean }[];
+  const unread = [...items.filter((n) => !read.includes(n.id)), ...comm.filter((d) => d.channel === 'inApp' && d.audience === 'internal' && !d.read)];
   return (
     <P.Root>
       <P.Trigger asChild>
@@ -60,6 +61,7 @@ function Notifications() {
               </P.Item>
             ))}
           </div>
+          <button className="w-full border-t border-line px-3 py-2 text-center text-xs font-medium text-brand hover:bg-surface2" onClick={() => nav('/notifications')} data-testid="all-notifs">{lang === 'ar' ? 'مركز الإشعارات (إيميل · واتساب · داخل السيستم)' : 'Notification center (email · WhatsApp · in-app)'}</button>
         </P.Content>
       </P.Portal>
     </P.Root>

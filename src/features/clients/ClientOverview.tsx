@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { Pencil } from 'lucide-react';
 import { toast } from 'sonner';
+import { ContactWhatsApp } from '@/features/portal/ui/ContactWhatsApp';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -32,7 +33,7 @@ export default function ClientOverview() {
   return (
     <div className="space-y-5">
       <PageHeader title={<span className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-full" style={{ background: c.color }} />{c.name}</span>} sub={<span className="flex flex-wrap items-center gap-2">{tx(c.industry, lang)}<LifecycleBadge clientId={c.id} editable /></span>}
-        actions={<><Badge tone={optTone('clientStatus', c.status)}>{opt('clientStatus', c.status)}</Badge>{can('clients', 'edit') && <Button variant="outline" size="sm" onClick={() => setEdit(true)}><Pencil size={14} />{t('c.edit')}</Button>}</>} />
+        actions={<><ContactWhatsApp clientId={c.id} /><Badge tone={optTone('clientStatus', c.status)}>{opt('clientStatus', c.status)}</Badge>{can('clients', 'edit') && <Button variant="outline" size="sm" onClick={() => setEdit(true)}><Pencil size={14} />{t('c.edit')}</Button>}</>} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatCard label={t('cl.objective')} value={<span className="text-sm font-medium leading-snug">{c.objective}</span>} />
         <StatCard label={t('cl.budget')} value={fmtMoney(c.monthlyBudget, lang)} sub={`${t('cl.contract')}: ${fmtDate(c.contractStart, lang, { month: 'short', year: 'numeric' })} → ${fmtDate(c.contractEnd, lang, { month: 'short', year: 'numeric' })}`} />

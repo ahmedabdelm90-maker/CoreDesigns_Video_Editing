@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { Bar, BarChart, Legend } from 'recharts';
 import { FileText, Printer } from 'lucide-react';
 import { toast } from 'sonner';
+import { ContactWhatsApp } from '@/features/portal/ui/ContactWhatsApp';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Select, Textarea } from '@/components/ui/input';
@@ -35,7 +36,7 @@ export default function ReportsPage({ mode = 'client' }: { mode?: 'client' | 'gl
 
   return (
     <div className="space-y-4">
-      <PageHeader icon={<FileText size={20} />} title={t('nav.reports')} sub={L({ en: 'Report templates built from the selected client\'s data. PDF export uses the browser\'s Print → Save as PDF.', ar: 'قوالب تقارير مبنية على بيانات العميل. تصدير PDF بيتم من طباعة المتصفح ← حفظ كـ PDF.' })} />
+      <PageHeader icon={<FileText size={20} />} title={t('nav.reports')} sub={L({ en: 'Report templates built from the selected client\'s data. PDF export uses the browser\'s Print → Save as PDF.', ar: 'قوالب تقارير مبنية على بيانات العميل. تصدير PDF بيتم من طباعة المتصفح ← حفظ كـ PDF.' })}  actions={clientId ? <ContactWhatsApp clientId={clientId} event="monthlyReport" vars={{ report_url: `${window.location.origin}/portal/${clientId}/reports` }} relatedKind="report" label={L({ en: 'Share via WhatsApp', ar: 'إرسال عبر واتساب' })} /> : undefined} />
       <Card className="no-print"><CardHeader title={t('rp.templates')} /><CardBody>
         <div className="mb-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{OPTIONS.reportTemplate.map((o) => <button key={o.value} onClick={() => { setTemplate(o.value); setGenerated(false); }} aria-pressed={template === o.value} className={cn('rounded-btn border px-3 py-2 text-start text-sm', template === o.value ? 'border-brand bg-primary-soft/60 font-semibold' : 'border-line hover:bg-surface2')}>{L(o.label)}</button>)}</div>
         <div className="flex flex-wrap items-center gap-2">{mode === 'global' && <Select aria-label={t('c.client')} className="w-auto" value={clientId} onChange={(e) => { setClientId(e.target.value); setGenerated(false); }}>{clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select>}

@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, Textarea, Field } from '@/components/ui/input';
 import { useT, useCan } from '@/hooks';
 import { useData } from '@/stores/dataStore';
-import { fmtDate } from '@/lib/utils';
+import { fmtDate, tx } from '@/lib/utils';
 import { addFeedback, cancelRequests, decide, derivedStatus, feedbackFor, latestVersion, removePolicy, requestsOf, requiredStages, resolvePolicy, setPolicy, submitForApproval, versionsOf, type Actor } from '../approval';
 import { planNotification, portalLink, prefsOf } from '../notify';
 import { APPROVAL_MODES, APPROVAL_STATUS_LABEL, type ApprovalMode, type ApprovalPolicy, type Channel, type Delivery, type RevisionTask } from '../types';
@@ -30,7 +30,7 @@ export function ApprovalPanel({ r }: { r: Rec }) {
     const s = submitForApproval(db, r.id, 'client', by, { channels: forceChannels ?? channels() }); if (s.error || !s.request) { toast.error(s.error === 'No client approver is assigned.' ? (ar ? 'حدد معتمد من تبويب سياسة الموافقة الأول' : 'Assign an approver in the Approval policy tab first') : s.error === 'Internal approval is required first.' ? (ar ? 'محتاج موافقة داخلية الأول' : 'Internal approval is required first') : s.error ?? 'error'); return; }
     const isResub = type === 'approvalRequest' && reqs.some((q) => q.stage === 'client' && q.status === 'changes');
     const t = isResub ? 'resubmitted' : type; const key = type === 'approvalReminder' ? `rem:manual:${s.request.id}:${Date.now()}` : `${t}:${s.request.id}`;
-    const p = planNotification(s.db, { key, type: t, clientId: r.clientId!, audience: 'client', contentId: r.id, version: s.request.version, recipients: s.request.approverIds.map((id) => ({ kind: 'contact' as const, id })), vars: { business_name: clientName, content_title: String(r.title ?? ''), publishing_date: String(r.publishDate ?? ''), content_version: String(s.request.version), account_manager: by.name }, relatedKind: 'content', relatedId: r.id, link, createdBy: by.id, channelOverride: forceChannels ?? channels() }, { brand, origin: origin() });
+    const p = planNotification(s.db, { key, type: t, clientId: r.clientId!, audience: 'client', contentId: r.id, version: s.request.version, recipients: s.request.approverIds.map((id) => ({ kind: 'contact' as const, id })), vars: { business_name: clientName, content_title: tx(r.title, lang), publishing_date: String(r.publishDate ?? ''), content_version: String(s.request.version), account_manager: by.name }, relatedKind: 'content', relatedId: r.id, link, createdBy: by.id, channelOverride: forceChannels ?? channels() }, { brand, origin: origin() });
     apply(() => p.db);
     const wa = p.deliveries.some((d) => d.channel === 'whatsapp'), em = p.deliveries.some((d) => d.channel === 'email'); const why = p.skipped.filter((x) => x.reason !== 'duplicate').map((x) => `${x.channel}: ${x.reason}`).join(', ');
     toast.success(ar ? `الطلب اتجهّز. ${wa ? 'رسالة واتساب جاهزة تفتحها من تحت. ' : ''}${em ? 'الإيميل في الطابور (مزوّد الإيميل مش متوصّل — مفيش حاجة اتبعتت). ' : ''}${why ? `اتخطّى: ${why}` : ''}` : `Request prepared. ${wa ? 'WhatsApp message is ready below. ' : ''}${em ? 'Email is queued (no provider connected — nothing was sent). ' : ''}${why ? `Skipped: ${why}` : ''}`, { duration: 8000 });

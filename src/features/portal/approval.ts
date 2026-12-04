@@ -1,7 +1,7 @@
 /** Approval engine: pure functions over the DB. Nothing here talks to a server; the rules are mirrored by RLS/Edge Functions for production. */
 import type { DB } from '@/repositories';
 import type { Rec } from '@/types';
-import { uid, now } from '@/lib/utils';
+import { uid, now, tx } from '@/lib/utils';
 import type { ApprovalMode, ApprovalPolicy, ApprovalRequest, ApprovalDecision, ApprovalStatus, ContentFeedback, ContentSnapshotFields, ContentVersion, ActivityLogEntry, RequestStage, ApproverRule, Channel } from './types';
 
 export interface Actor { kind: 'team' | 'client' | 'system'; id: string; name: string; role: string }
@@ -132,7 +132,7 @@ export function decide(db: DB, input: DecideInput, by: Actor): { db: DB; error?:
   out = log(out, req.clientId, by, input.decision === 'approved' ? 'approval.approved' : 'approval.changes', { relatedKind: 'content', relatedId: req.contentId, version: req.version, note: input.comment });
   if (input.decision === 'changes') {
     const fb = (L(out, 'contentFeedback') as ContentFeedback[]).filter((f) => f.contentId === req.contentId && f.versionId === req.versionId && !f.resolved).map((f) => f.id);
-    out = put(out, 'revisionTasks', [...L(out, 'revisionTasks'), { id: uid('rev'), clientId: req.clientId, contentId: req.contentId, versionId: req.versionId, feedbackIds: fb, decisionId: d.id, assigneeId: c.copywriterId ?? c.designerId ?? c.editorId, status: 'open', title: `Revise: ${c.title ?? ''}`, createdAt: now(), updatedAt: now() }]);
+    out = put(out, 'revisionTasks', [...L(out, 'revisionTasks'), { id: uid('rev'), clientId: req.clientId, contentId: req.contentId, versionId: req.versionId, feedbackIds: fb, decisionId: d.id, assigneeId: c.copywriterId ?? c.designerId ?? c.editorId, status: 'open', title: `Revise: ${tx(c.title, 'en')}`, createdAt: now(), updatedAt: now() }]);
     out = put(out, 'content', L(out, 'content').map((x) => (x.id === c.id ? { ...x, stage: 'revision', updatedAt: now() } : x)));
   } else if (status === 'approved' && req.stage === 'client') {
     out = put(out, 'content', L(out, 'content').map((x) => (x.id === c.id && !GATED_STAGES.includes(x.stage) ? { ...x, stage: 'approved', updatedAt: now() } : x)));

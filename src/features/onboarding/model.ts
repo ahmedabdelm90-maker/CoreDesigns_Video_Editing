@@ -22,7 +22,7 @@ export interface BriefState { method: 'manual' | 'import' | 'questionnaire' | nu
 export interface FinancialState { currency: string; startDate: string; endDate: string; adBudgetMonthly: number | null; expenses: ExpenseLine[]; payment: PaymentTerms; skipped?: boolean }
 export interface ContractState { enabled: boolean; type: ContractType; lang: 'ar' | 'en'; content: ContractContent | null; ref: string }
 export interface ActivationState { requirements: ReqKey[]; modules: ModuleKey[]; modulesTouched: boolean }
-export interface OnboardingData { contacts: ContactDraft[]; business: BusinessDraft; services: ServiceDraft[]; brief: BriefState; financial: FinancialState; contract: ContractState; activation: ActivationState }
+export interface OnboardingData { /** Communication & notification settings (optional: older drafts have none) */ comm?: { channel: 'email' | 'whatsapp' | 'both' | 'inApp'; language: 'ar' | 'en' }; contacts: ContactDraft[]; business: BusinessDraft; services: ServiceDraft[]; brief: BriefState; financial: FinancialState; contract: ContractState; activation: ActivationState }
 export interface OnboardingRecord { id: string; name: string; step: number; status: 'draft' | 'activated'; clientId?: string; visited: Partial<Record<StepKey, boolean>>; data: OnboardingData; createdAt: string; updatedAt: string }
 
 export const emptyContact = (id: string, primary = false): ContactDraft => ({ id, fullName: '', phone: '', whatsapp: '', email: '', jobTitle: '', relationship: '', channel: '', notes: '', roles: [], isPrimary: primary, isSignatory: false });

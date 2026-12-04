@@ -59,7 +59,7 @@ export function DeliveryRow({ d, showClient }: { d: Delivery; showClient?: strin
     <Badge>{d.channel === 'inApp' ? (ar ? 'داخل السيستم' : 'In-app') : d.channel === 'email' ? (ar ? 'إيميل' : 'Email') : (ar ? 'واتساب' : 'WhatsApp')}{d.mode === 'manual' ? (ar ? ' · يدوي' : ' · manual') : ''}</Badge>
     <b>{d.type}</b><span>{d.recipientName || '—'}</span>{showClient && <span className="text-muted">{showClient}</span>}
     <Badge tone={TONE[d.status]}>{ar ? l.ar : l.en}</Badge>
-    {d.failure && <span className="text-warning" title={d.failure}>{d.failure.slice(0, 60)}</span>}
+    {d.failure && <span className="text-warning" title={d.failure}>{d.status === 'notConfigured' ? (ar ? 'مفيش مزوّد إيميل متوصّل — مفيش حاجة اتبعتت' : 'No email provider connected — nothing was sent') : d.failure.slice(0, 80)}</span>}
     <span className="ms-auto flex gap-1.5">
       {wa && d.status === 'prepared' && <a href={wa} target="_blank" rel="noopener noreferrer" onClick={() => { useData.getState().applyDb(markOpened(useData.getState().db, d.id)); }} className="inline-flex h-7 items-center gap-1 rounded-btn bg-[#25D366] px-2 font-semibold text-white"><ExternalLink size={12} />{ar ? 'فتح واتساب' : 'Open WhatsApp'}</a>}
       {(d.status === 'failed' || d.status === 'notConfigured') && d.channel !== 'whatsapp' && <Button size="sm" variant="ghost" onClick={() => { apply((db) => retryDelivery(db, d.id)); toast.message(ar ? 'مفيش مزوّد إيميل متوصّل — الحالة فضلت "لم يُرسل"' : 'No provider connected — status stays "not sent"'); }}><RefreshCw size={12} />{ar ? 'إعادة المحاولة' : 'Retry'}</Button>}

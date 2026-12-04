@@ -46,6 +46,7 @@ export function activateOnboarding(db0: DB, onb: OnboardingRecord, tpl: QTemplat
   } else typed.forEach((n) => add('competitors', mk('co', { clientId: cid, name: n })));
   // onboarding data
   normalizeContacts(d.contacts).filter((c) => c.fullName.trim()).forEach((c) => add('clientContacts', mk('kc', { ...c, clientId: cid })));
+  if (d.comm) add('notificationPrefs', mk('np', { clientId: cid, channel: d.comm.channel, language: d.comm.language, events: {}, reminders: { enabled: false, after24h: true, after48h: true, customHours: null, beforePublishHours: 48, maxCount: 3, channels: ['email', 'inApp'], notifyManagerDaysBefore: 2 } }));
   add('businessLegal', mk('bl', { clientId: cid, legalName: b.legalName, country: b.country, city: b.city, address: b.address, website: b.website, social: b.social, commercialReg: b.commercialReg, taxReg: b.taxReg, logo: b.logo, industry: b.industry, businessModel: b.model, description: b.description }));
   d.services.forEach((s, i) => add('clientServices', mk('cs', { id: s.id, clientId: cid, serviceId: s.serviceId, custom: s.custom, name: s.name, categoryId: s.categoryId, scope: s.scope, pricing: s.pricing, order: i + 1 })));
   if (d.services.length && !d.financial.skipped) add('financialAgreements', mk('fa', { clientId: cid, input: fin, result: calc, schedule: buildSchedule(fin, calc, { upfront: 'Upfront', monthN: (n) => `Month ${n}`, oneTime: 'One-time', variable: 'Variable (estimated)', expenses: 'Expenses' }), currency: d.financial.currency, startDate: d.financial.startDate, endDate: d.financial.endDate }));

@@ -29,7 +29,8 @@ export const APPROVAL_STATUS_LABEL: Record<ApprovalStatus, { en: string; ar: str
   awaitingClient: { en: 'Awaiting Client Approval', ar: 'بانتظار موافقة العميل' }, clientChangesRequested: { en: 'Client Changes Requested', ar: 'العميل طلب تعديل' }, revisionInProgress: { en: 'Revision in Progress', ar: 'التعديل قيد التنفيذ' }, resubmitted: { en: 'Resubmitted for Client Approval', ar: 'أُعيد إرساله لموافقة العميل' },
   clientApproved: { en: 'Client Approved', ar: 'اعتمده العميل' }, readyForScheduling: { en: 'Ready for Scheduling', ar: 'جاهز للجدولة' }, scheduled: { en: 'Scheduled', ar: 'مجدول' }, published: { en: 'Published', ar: 'منشور' }, cancelled: { en: 'Cancelled', ar: 'ملغي' },
 };
-export type ContentSnapshotFields = { title: string; caption: string; hook: string; script: string; cta: string; hashtags: string; attachments: string[]; visualRefs: string[]; platform: string; format: string; publishDate: string; objective: string; funnel: string };
+type T = string | { en: string; ar: string };
+export type ContentSnapshotFields = { title: T; caption: T; hook: T; script: T; cta: T; hashtags: string; attachments: string[]; visualRefs: string[]; platform: string; format: string; publishDate: string; objective: T; funnel: string };
 export interface ContentVersion { id: string; clientId: string; contentId: string; version: number; fields: ContentSnapshotFields; hash: string; submittedBy: string; submittedAt: string; note: string; createdAt?: string; updatedAt?: string }
 export type RequestStage = 'internal' | 'client';
 export type RequestStatus = 'pending' | 'approved' | 'changes' | 'superseded' | 'cancelled';

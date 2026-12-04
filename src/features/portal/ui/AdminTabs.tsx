@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/misc';
 import { Field, Input, Select } from '@/components/ui/input';
 import { useT } from '@/hooks';
 import { useData } from '@/stores/dataStore';
-import { fmtDate } from '@/lib/utils';
+import { fmtDate, tx } from '@/lib/utils';
 import { SECTIONS, ALWAYS_PRIVATE, type SectionKey } from '../sections';
 import { savePortalSettings, settingsOf } from '../access';
 import { resolvePolicy, setPolicy, removePolicy, reassignApprovers } from '../approval';
@@ -59,10 +59,10 @@ export function ApprovalTab({ clientId }: { clientId: string }) {
         <CardBody className="space-y-2">{policies.filter((p) => p.scope !== 'client').map((p) => <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 rounded-btn border border-line p-2 text-sm"><span><Badge>{scopeLabel(p.scope, ar)}</Badge> <b className="ms-1">{p.key}</b> — {modeLabel(p.mode)}</span><Button size="sm" variant="ghost" onClick={() => apply((d) => removePolicy(d, p.id, by))}>{ar ? 'حذف' : 'Remove'}</Button></div>)}
           <div className="flex flex-wrap items-end gap-2">
             <Field label={ar ? 'المستوى' : 'Level'}><Select value={nw.scope} onChange={(e) => setNw({ ...nw, scope: e.target.value as 'platform', key: e.target.value === 'platform' ? 'instagram' : e.target.value === 'format' ? 'reel' : items[0]?.id ?? '' })}><option value="platform">{scopeLabel('platform', ar)}</option><option value="format">{scopeLabel('format', ar)}</option><option value="item">{scopeLabel('item', ar)}</option></Select></Field>
-            <Field label={ar ? 'المفتاح' : 'Key'}>{nw.scope === 'item' ? <Select value={nw.key} onChange={(e) => setNw({ ...nw, key: e.target.value })}>{items.map((c) => <option key={c.id} value={c.id}>{String(c.title ?? c.id)}</option>)}</Select> : <Input value={nw.key} onChange={(e) => setNw({ ...nw, key: e.target.value })} dir="ltr" />}</Field>
+            <Field label={ar ? 'المفتاح' : 'Key'}>{nw.scope === 'item' ? <Select value={nw.key} onChange={(e) => setNw({ ...nw, key: e.target.value })}>{items.map((c) => <option key={c.id} value={c.id}>{tx(c.title ?? c.id, lang)}</option>)}</Select> : <Input value={nw.key} onChange={(e) => setNw({ ...nw, key: e.target.value })} dir="ltr" />}</Field>
             <Field label={ar ? 'النمط' : 'Mode'}><Select value={nw.mode} onChange={(e) => setNw({ ...nw, mode: e.target.value as ApprovalMode })}>{APPROVAL_MODES.map((m) => <option key={m.value} value={m.value}>{ar ? m.ar : m.en}</option>)}</Select></Field>
             <Button onClick={() => { if (!nw.key) return; save({ scope: nw.scope, key: nw.key, mode: nw.mode }); toast.success(ar ? 'اتحفظت' : 'Saved'); }}>{ar ? 'إضافة سياسة' : 'Add policy'}</Button></div></CardBody></Card>
-      {effective.length > 0 && <Card><CardHeader title={ar ? 'السياسة الفعلية على المحتوى' : 'Effective policy per item'} /><CardBody className="space-y-1 text-sm">{effective.map(({ c, r }) => <div key={c.id} className="flex justify-between gap-2"><span className="truncate">{String(c.title ?? c.id)}</span><span className="shrink-0 text-xs text-muted">{r.source === 'default' ? (ar ? 'من غير سياسة (قديم)' : 'No policy (legacy)') : `${scopeLabel(r.source, ar)} · ${modeLabel(r.mode)}`}</span></div>)}</CardBody></Card>}
+      {effective.length > 0 && <Card><CardHeader title={ar ? 'السياسة الفعلية على المحتوى' : 'Effective policy per item'} /><CardBody className="space-y-1 text-sm">{effective.map(({ c, r }) => <div key={c.id} className="flex justify-between gap-2"><span className="truncate">{tx(c.title ?? c.id, lang)}</span><span className="shrink-0 text-xs text-muted">{r.source === 'default' ? (ar ? 'من غير سياسة (قديم)' : 'No policy (legacy)') : `${scopeLabel(r.source, ar)} · ${modeLabel(r.mode)}`}</span></div>)}</CardBody></Card>}
     </div>
   );
 }

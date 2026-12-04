@@ -1,4 +1,4 @@
-import { Globe, Package, LayoutDashboard, Users, CalendarRange, CalendarDays, UsersRound, CheckSquare, ShieldCheck, TrendingUp, FileText, Settings, Sparkles, Briefcase, Target, Swords, Map, Share2, Lightbulb, Layers, Megaphone, FlaskConical, BarChart3, BookOpenCheck, FolderOpen, Gauge, Calendar, CalendarClock, FileSignature } from 'lucide-react';
+import { Bell, Globe, Package, LayoutDashboard, Users, CalendarRange, CalendarDays, UsersRound, CheckSquare, ShieldCheck, TrendingUp, FileText, Settings, Sparkles, Briefcase, Target, Swords, Map, Share2, Lightbulb, Layers, Megaphone, FlaskConical, BarChart3, BookOpenCheck, FolderOpen, Gauge, Calendar, CalendarClock, FileSignature } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export interface NavItem { key: string; to: string; icon: LucideIcon; group?: string; end?: boolean }
@@ -9,6 +9,7 @@ export const agencyNav: NavItem[] = [
   { key: 'nav.globalCalendar', to: '/content-calendar', icon: CalendarDays },
   { key: 'nav.tasks', to: '/tasks', icon: CheckSquare },
   { key: 'nav.approvals', to: '/approvals', icon: ShieldCheck },
+  { key: 'nav.notifications', to: '/notifications', icon: Bell },
   { key: 'nav.performance', to: '/performance', icon: TrendingUp },
   { key: 'nav.team', to: '/team', icon: UsersRound },
   { key: 'nav.reports', to: '/reports', icon: FileText },
