@@ -83,9 +83,9 @@ function Crumbs() {
     return out;
   }, [loc.pathname, client, t]);
   return (
-    <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-[13px] text-muted lg:flex">
+    <nav aria-label="Breadcrumb" className="hidden min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-[13px] text-muted lg:flex">
       {crumbs.map((c, i) => (
-        <span key={i} className="flex items-center gap-1.5 truncate">
+        <span key={i} className={i === crumbs.length - 1 ? 'flex shrink-0 items-center gap-1.5 whitespace-nowrap' : 'flex min-w-0 items-center gap-1.5 truncate'}>
           {i > 0 && <span aria-hidden className="rtl:rotate-180">›</span>}
           {c.to && i < crumbs.length - 1 ? <Link to={c.to} className="hover:text-ink">{c.label}</Link> : <span className={i === crumbs.length - 1 ? 'font-medium text-ink' : ''}>{c.label}</span>}
         </span>
@@ -109,7 +109,7 @@ export function Header({ onPalette, onShortcuts }: { onPalette: () => void; onSh
       <Crumbs />
       <div className="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 sm:gap-1">
         <button onClick={onPalette} className="hidden h-9 items-center gap-2 rounded-btn border border-line bg-surface2 px-3 text-[13px] text-muted hover:text-ink sm:flex" aria-label={t('c.commandPalette')}>
-          <Search size={14} />{t('c.search')}<kbd className="ms-6 flex items-center gap-0.5 rounded border border-line bg-surface px-1 text-[11px]"><Command size={10} />K</kbd>
+          <Search size={14} /><span className="hidden 2xl:inline">{t('c.search')}</span><kbd className="ms-6 hidden items-center gap-0.5 2xl:flex rounded border border-line bg-surface px-1 text-[11px]"><Command size={10} />K</kbd>
         </button>
         <Button variant="ghost" size="icon" className="sm:hidden" onClick={onPalette} aria-label={t('c.search')}><Search size={18} /></Button>
         <div className="hidden items-center gap-1 lg:flex">

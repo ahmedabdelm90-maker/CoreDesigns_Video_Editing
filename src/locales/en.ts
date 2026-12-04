@@ -5,7 +5,7 @@ export const en: Record<string, string> = {
   'nav.agency': 'Agency', 'nav.client': 'Client workspace',
   'nav.dashboard': 'Dashboard', 'nav.clients': 'Clients', 'nav.annualCalendar': 'Annual Calendar', 'nav.globalCalendar': 'Content Calendar',
   'nav.team': 'Team', 'nav.tasks': 'Tasks', 'nav.approvals': 'Approvals', 'nav.performance': 'Performance', 'nav.reports': 'Reports', 'nav.settings': 'Settings', 'nav.ai': 'AI Assistant',
-  'nav.overview': 'Overview', 'nav.business': 'Business Intelligence', 'nav.audience': 'Audience Intelligence', 'nav.competitors': 'Competitors',
+  'nav.overview': 'Overview', 'nav.business': 'Business Strategy', 'nav.audience': 'Audience Analysis & Persona Development', 'nav.competitors': 'Competitors',
   'nav.strategy': 'Strategy Plans', 'nav.annual': 'Annual', 'nav.quarterly': 'Quarterly', 'nav.monthly': 'Monthly',
   'nav.social': 'Social Media Strategy', 'nav.creative': 'Creative Strategy', 'nav.content': 'Content', 'nav.calendar': 'Content Calendar',
   'nav.production': 'Production', 'nav.campaigns': 'Campaigns', 'nav.testing': 'Creative Testing', 'nav.analytics': 'Analytics', 'nav.learning': 'Learning & Decisions', 'nav.assets': 'Asset Library',

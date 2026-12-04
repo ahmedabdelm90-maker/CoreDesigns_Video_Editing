@@ -6,7 +6,7 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | Agency dashboard, clients list/wizard, team | ✅ | Filters persist; client archive/duplicate |
 | Annual / content / client calendars | ✅ | Year/month/week/list; drag-drop (mouse) + "Move to" select for touch |
 | Tasks, approvals, performance, reports (agency) | ✅ | |
-| Client overview, Business Intelligence, Audience, Competitors | ✅ | SWOT, segments, VoC, confidence levels |
+| Client overview, Business Strategy, Audience Analysis & Persona Development, Competitors | ✅ | SWOT, segments, VoC, confidence levels |
 | Annual / quarterly / monthly strategy, Social strategy | ✅ | Mix validation, next-month draft |
 | Creative Strategy Engine (Insight→…→Learning) | ✅ | Tree/table/board/gallery, priority score, editable weights |
 | Content library, Production Kanban (11 stages) | ✅ | Workflow rules, overdue flags |

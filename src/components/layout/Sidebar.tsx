@@ -14,7 +14,7 @@ function Item({ i, collapsed, onNavigate }: { i: NavItem; collapsed: boolean; on
     <NavLink to={i.to} end={i.end} onClick={onNavigate} title={collapsed ? t(i.key) : undefined}
       className={({ isActive }) => cn('flex items-center gap-3 rounded-btn px-3 py-2 text-[13.5px] font-medium transition-colors', collapsed && 'justify-center px-0',
         isActive ? 'bg-primary text-white dark:bg-[#7b3c8e]' : 'text-ink/80 hover:bg-surface2')}>
-      <i.icon size={17} className="shrink-0" />{!collapsed && <span className="truncate">{t(i.key)}</span>}
+      <i.icon size={17} className="shrink-0" />{!collapsed && <span className="min-w-0 whitespace-normal break-words leading-snug">{t(i.key)}</span>}
     </NavLink>
   );
 }

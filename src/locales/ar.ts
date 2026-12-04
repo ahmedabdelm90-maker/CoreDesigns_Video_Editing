@@ -4,7 +4,7 @@ export const ar: Record<string, string> = {
   'nav.agency': 'الوكالة', 'nav.client': 'مساحة العميل',
   'nav.dashboard': 'لوحة التحكم', 'nav.clients': 'العملاء', 'nav.annualCalendar': 'التقويم السنوي', 'nav.globalCalendar': 'تقويم المحتوى',
   'nav.team': 'الفريق', 'nav.tasks': 'المهام', 'nav.approvals': 'الموافقات', 'nav.performance': 'الأداء', 'nav.reports': 'التقارير', 'nav.settings': 'الإعدادات', 'nav.ai': 'مساعد الذكاء الاصطناعي',
-  'nav.overview': 'نظرة عامة', 'nav.business': 'ذكاء البيزنس', 'nav.audience': 'ذكاء الجمهور', 'nav.competitors': 'المنافسين',
+  'nav.overview': 'نظرة عامة', 'nav.business': 'استراتيجية البيزنس', 'nav.audience': 'تحليل الجمهور وتحديد البرسونا', 'nav.competitors': 'المنافسين',
   'nav.strategy': 'خطط الاستراتيجية', 'nav.annual': 'سنوية', 'nav.quarterly': 'ربع سنوية', 'nav.monthly': 'شهرية',
   'nav.social': 'استراتيجية السوشيال ميديا', 'nav.creative': 'الاستراتيجية الإبداعية', 'nav.content': 'المحتوى', 'nav.calendar': 'تقويم المحتوى',
   'nav.production': 'الإنتاج', 'nav.campaigns': 'الحملات', 'nav.testing': 'اختبار الكرييتيف', 'nav.analytics': 'التحليلات', 'nav.learning': 'التعلّم والقرارات', 'nav.assets': 'مكتبة الأصول',
