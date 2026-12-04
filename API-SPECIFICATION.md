@@ -5,3 +5,28 @@ Response 200: `{ entities: [{id, entityType, name, kind?, categoryName?}], propo
 Errors: 400 bad_request, 401 unauthorized, 403 forbidden (client not visible to user via RLS), 429 rate_limited, 502 provider/analysis_failed. Secrets: `AI_PROVIDER`, `AI_MODEL`, `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`, `OPENAI_BASE_URL`, `ALLOWED_ORIGIN` (server only).
 ## Planned REST/Supabase resources
 `clients`, `business_profiles`, `offers`, `offer_categories`, `revenue_streams`, `audiences`, `competitors`, `brief_imports` (+ `brief_import_changes`), storage bucket `brief-documents` (private, per-org path, role-gated, retention job). All rows carry `org_id` + `client_id` with RLS.
+
+## Client Portal, approvals & communication (PREPARED — none of this is deployed or tested against live providers)
+
+The browser build implements the same rules in pure TypeScript (`src/features/portal/*`, `src/features/communication/*`) and keeps data in localStorage. Production moves enforcement to Supabase.
+
+### Database & RLS
+`supabase/migrations/0001_client_portal.sql` — tables: `portal_settings`, `portal_memberships`, `client_invitations` (token **hash** only), `approval_policies`, `content_versions`, `approval_requests`, `approval_decisions`, `content_feedback`, `revision_tasks`, `notification_prefs`, `notification_events`, `deliveries` (UNIQUE idempotency `key`), `client_activity_logs`. RLS is **deny by default**; staff policy via `is_staff(client_id)`; clients only via `portal_member / portal_can_see(client_id, section) / portal_can_approve`. Clients can never read invitations, activity logs, internal feedback, other clients' rows, or write content. Private storage bucket `portal-assets` with signed URLs.
+
+### Edge Functions (server-side secrets only)
+| Function | Purpose | Secrets |
+|---|---|---|
+| `dispatch-notifications` | Sends queued email via Resend / Postmark / SendGrid adapters; retry ≤ 5; idempotent; marks `sent` only on provider acceptance. `delivered/read` only from verified provider webhooks. | `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM`, service role key |
+| `whatsapp-webhook` | Official WhatsApp Cloud API webhook: verifies `X-Hub-Signature-256` (HMAC-SHA256, constant-time), updates statuses forward-only. | `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET` |
+| `run-reminders` | Scheduled reminders (skeleton: planning logic not ported yet). Never approves. | service role key |
+| `portal-decide` *(to write)* | The ONLY writer of `approval_decisions`: checks membership, `can_approve`, approver list, version binding, policy. | — |
+| `portal-invite` *(to write)* | Issues invitations / magic links through Supabase Auth; stores token hash; expiry 72 h; single use. | — |
+
+### Email domain setup (required before any real sending)
+1. Verify the sending domain in the provider. 2. **SPF**: `v=spf1 include:<provider-spf> ~all`. 3. **DKIM**: publish the provider's CNAME/TXT selector records. 4. **DMARC**: start with `v=DMARC1; p=none; rua=mailto:dmarc@<domain>`, move to `quarantine`/`reject` after reports are clean. 5. Use a dedicated sub-domain (e.g. `mail.<domain>`) for transactional mail.
+
+### WhatsApp Mode B (Cloud API) requirements
+Meta Business account + verified business, a WhatsApp Business phone number, **Meta-approved message templates** for anything outside the 24-hour customer-service window, recorded customer opt-in (the app stores `waConsent`), and a server-side access token. Click-to-Chat (Mode A) needs none of this.
+
+### Missing production dependencies (honest list)
+Supabase project + Auth (magic link) · applying and testing the migration/RLS · `portal-decide` and `portal-invite` functions · a verified email provider + domain · reminder scheduler · WhatsApp Business account + approved templates (optional) · storage bucket policies · automated RLS tests (cross-client access, revoked members, expired links).
