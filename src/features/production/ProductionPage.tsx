@@ -31,7 +31,7 @@ export function CardBody({ r, open }: { r: Rec; open: () => void }) {
       <div className="flex flex-wrap items-center gap-1.5 text-[11px]"><Badge tone="info">{opt('platform', r.platform)}</Badge><Badge>{opt('format', r.format)}</Badge></div>
       <div className="flex items-center gap-2 text-[11px] text-muted"><span className={cn('flex items-center gap-1 num', isOverdue(r) && 'font-semibold text-danger')}>{isOverdue(r) && <AlarmClock size={12} />}{fmtDate(r.dueDate, lang)}</span>
         <span className="flex items-center gap-0.5"><ListChecks size={12} />{done}/{(r.checklist ?? []).length}</span><span className="flex items-center gap-0.5"><MessageSquare size={12} />{(r.comments ?? []).length}</span><span className="ms-auto">{a && <Avatar name={a.name} size={20} />}</span></div>
-      <Select aria-label={t('pr.moveTo')} className="h-7 text-xs" value={r.stage} disabled={!can('production', 'edit')} onChange={(e) => { wf.move(r, e.target.value); toast.success(t('c.saved')); }}>{OPTIONS.stage.map((o) => <option key={o.value} value={o.value}>{opt('stage', o.value)}</option>)}</Select>
+      <Select aria-label={t('pr.moveTo')} className="h-7 text-xs" value={r.stage} disabled={!can('production', 'edit')} onChange={(e) => { if (wf.move(r, e.target.value)) toast.success(t('c.saved')); }}>{OPTIONS.stage.map((o) => <option key={o.value} value={o.value}>{opt('stage', o.value)}</option>)}</Select>
     </div>
   );
 }
@@ -54,7 +54,7 @@ export default function ProductionPage() {
           <Select aria-label={t('c.member')} className="w-auto" value={f.member ?? 'all'} onChange={(e) => set('member', e.target.value)}><option value="all">{t('c.member')}: {t('c.all')}</option>{team.filter((m) => m.role !== 'client').map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</Select>
           <Select aria-label={t('c.priority')} className="w-auto" value={f.priority ?? 'all'} onChange={(e) => set('priority', e.target.value)}><option value="all">{t('c.priority')}: {t('c.all')}</option>{OPTIONS.priority.map((o) => <option key={o.value} value={o.value}>{L(o.label)}</option>)}</Select>
           <label className="flex items-center gap-1.5 text-[13px] text-muted"><input type="checkbox" checked={f.overdue === 'yes'} onChange={(e) => set('overdue', e.target.checked ? 'yes' : 'no')} />{t('c.overdue')}</label></div>
-        {items.length === 0 ? <EmptyState title={t('c.empty')} /> : <Kanban columns={cols} items={filtered} getColumn={(r) => r.stage} onMove={(r, c) => { if (can('production', 'edit')) { wf.move(r, c); toast.success(t('c.saved')); } else toast.error('Permission (demo)'); }} renderCard={(r) => <CardBody r={r} open={() => setOpen(r.id)} />} />}</>}
+        {items.length === 0 ? <EmptyState title={t('c.empty')} /> : <Kanban columns={cols} items={filtered} getColumn={(r) => r.stage} onMove={(r, c) => { if (can('production', 'edit')) { if (wf.move(r, c)) toast.success(t('c.saved')); } else toast.error('Permission (demo)'); }} renderCard={(r) => <CardBody r={r} open={() => setOpen(r.id)} />} />}</>}
       {view === 'mine' && <TasksView items={items} onOpen={setOpen} />}
       {open && <TaskDrawer id={open} onClose={() => setOpen(null)} onEditFull={(r) => { setOpen(null); setEdit(r); }} />}
       {edit && <EntityForm col="content" open record={edit} clientId={cid} aside={(v) => <ContentPreview v={v} />} onOpenChange={(o) => !o && setEdit(null)} />}

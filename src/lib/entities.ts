@@ -169,7 +169,7 @@ export const ENTITIES: Partial<Record<CollectionName, EntityConfig>> = {
       f('angleId', 'Marketing angle', 'الزاوية', 'ref', { ref: 'angles', section: S('Strategy links', 'الربط الاستراتيجي') }), f('conceptId', 'Creative concept', 'الفكرة الإبداعية', 'ref', { ref: 'concepts', section: S('Strategy links', 'الربط الاستراتيجي') }),
       f('campaignId', 'Campaign', 'الحملة', 'ref', { ref: 'campaigns', section: S('Strategy links', 'الربط الاستراتيجي') }),
       f('hook', 'Hook', 'الهوك', 'textarea', { wide: true, section: S('Copy', 'الكتابة') }), f('caption', 'Caption', 'الكابشن', 'textarea', { wide: true, section: S('Copy', 'الكتابة') }),
-      f('script', 'Script', 'السكريبت', 'textarea', { wide: true, section: S('Copy', 'الكتابة') }), f('cta', 'CTA', 'الـ CTA', 'text', { section: S('Copy', 'الكتابة') }),
+      f('script', 'Script', 'السكريبت', 'textarea', { wide: true, section: S('Copy', 'الكتابة') }), f('cta', 'CTA', 'الـ CTA', 'text', { section: S('Copy', 'الكتابة') }), f('hashtags', 'Hashtags', 'الهاشتاجات', 'text', { section: S('Copy', 'الكتابة') }),
       f('brief', 'Creative brief', 'البريف الإبداعي', 'textarea', { wide: true, section: S('Brief & assets', 'البريف والأصول') }), f('visualRefs', 'Visual references (links)', 'مراجع بصرية (روابط)', 'list', { section: S('Brief & assets', 'البريف والأصول') }),
       f('attachments', 'Asset attachments (links)', 'مرفقات (روابط)', 'list', { section: S('Brief & assets', 'البريف والأصول') }),
       f('copywriterId', 'Copywriter', 'الكاتب', 'ref', { ref: 'team', section: S('Team & dates', 'الفريق والمواعيد') }), f('designerId', 'Designer', 'المصمم', 'ref', { ref: 'team', section: S('Team & dates', 'الفريق والمواعيد') }),

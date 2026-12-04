@@ -3,6 +3,7 @@ import { COLLECTIONS, type CollectionName, type Rec } from '@/types';
 import { repository, type DB } from '@/repositories';
 import { buildSeed, SEED_VERSION } from '@/mocks/seed';
 import { now, uid } from '@/lib/utils';
+import { gate, onContentEdited } from '@/features/portal/approval';
 import { treeOffers, applyTreeLinks, treeExtraCampaign } from '@/mocks/offers';
 
 const emptyDB = (): DB => Object.fromEntries(COLLECTIONS.map((c) => [c, []])) as unknown as DB;
@@ -78,7 +79,11 @@ export const useData = create<DataState>((set, get) => ({
     set({ db }); persist(db); return rec;
   },
   update: (col, id, patch) => {
-    const db = { ...get().db, [col]: get().db[col].map((r) => (r.id === id ? { ...r, ...patch, updatedAt: now() } : r)) } as DB;
+    const cur = get().db[col].find((r) => r.id === id);
+    // Approval gate enforced at the data layer (not only in the UI): no approved/scheduled/published without the required, current approval.
+    if (col === 'content' && cur && patch.stage && patch.stage !== cur.stage && !gate(get().db, { ...cur, ...patch }, patch.stage).ok) return;
+    let db = { ...get().db, [col]: get().db[col].map((r) => (r.id === id ? { ...r, ...patch, updatedAt: now() } : r)) } as DB;
+    if (col === 'content') db = onContentEdited(db, id); // an edit after submission supersedes open requests; approvals stay bound to their version
     set({ db }); persist(db);
   },
   remove: (col, id) => {
