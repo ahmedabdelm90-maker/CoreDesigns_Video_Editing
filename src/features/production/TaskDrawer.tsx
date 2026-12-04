@@ -12,12 +12,13 @@ import { OPTIONS, optTone } from '@/lib/options';
 import { fmtDate, tx } from '@/lib/utils';
 import { isOverdue } from '@/lib/workflow';
 import { useWorkflow } from './useWorkflow';
+import { ApprovalPanel, hasPolicy } from '@/features/portal/ui/ApprovalPanel';
 import type { Rec } from '@/types';
 
 export function TaskDrawer({ id, onClose, onEditFull }: { id: string; onClose: () => void; onEditFull?: (r: Rec) => void }) {
   const { t, L, lang, opt } = useT(); const { can } = useCan();
   const r = useData((s) => s.db.content.find((x) => x.id === id)); const team = useData((s) => s.db.team); const clients = useData((s) => s.db.clients);
-  const wf = useWorkflow();
+  const wf = useWorkflow(); const db = useData((s) => s.db);
   const [text, setText] = useState(''); const [check, setCheck] = useState(''); const [rev, setRev] = useState('');
   if (!r) return null;
   const who = (uid?: string) => team.find((m) => m.id === uid)?.name ?? uid ?? '—';
@@ -36,7 +37,8 @@ export function TaskDrawer({ id, onClose, onEditFull }: { id: string; onClose: (
           <Field label={L({ en: 'Publishing date', ar: 'موعد النشر' })}><Input type="date" value={r.publishDate ?? ''} disabled={!can('production', 'edit')} onChange={(e) => wf.patch(r, { publishDate: e.target.value })} /></Field>
           {member('copywriterId', L({ en: 'Copywriter', ar: 'الكاتب' }))}{member('designerId', L({ en: 'Designer', ar: 'المصمم' }))}{member('editorId', L({ en: 'Video editor', ar: 'المونتير' }))}{member('reviewerId', L({ en: 'Reviewer', ar: 'المراجع' }))}
         </div>
-        {can('production', 'approve') && ['internalReview', 'clientApproval', 'revision'].includes(r.stage) && (
+        <ApprovalPanel r={r} />
+        {can('production', 'approve') && !hasPolicy(db, r) && ['internalReview', 'clientApproval', 'revision'].includes(r.stage) && (
           <div className="space-y-2 rounded-card border border-line p-3"><div className="flex flex-wrap gap-2"><Button size="sm" onClick={() => { wf.approve(r); toast.success(t('pr.approve')); }}><Check size={14} />{t('pr.approve')}</Button></div>
             <div className="flex gap-2"><Input value={rev} onChange={(e) => setRev(e.target.value)} placeholder={L({ en: 'What should change?', ar: 'إيه المطلوب تعديله؟' })} aria-label={t('pr.requestRevision')} /><Button size="sm" variant="outline" disabled={!rev.trim()} onClick={() => { wf.revise(r, rev.trim()); setRev(''); toast.success(t('pr.requestRevision')); }}><RotateCcw size={14} />{t('pr.requestRevision')}</Button></div></div>)}
         <section><h3 className="mb-2 flex items-center justify-between text-xs font-semibold uppercase text-muted"><span>{t('c.checklist')}</span><span className="num">{done}/{total}</span></h3><Progress value={total ? (done / total) * 100 : 0} className="mb-2" />

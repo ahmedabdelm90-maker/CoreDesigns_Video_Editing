@@ -32,6 +32,8 @@ const Learning = L(() => import('@/features/learning/LearningPage'));
 const Assets = L(() => import('@/features/learning/AssetsPage'));
 const Team = L(() => import('@/features/team/TeamPage'));
 const Reports = L(() => import('@/features/reports/ReportsPage'));
+const PortalAdmin = L(() => import('@/features/portal/ui/PortalAdminPage'));
+const PortalApp = L(() => import('@/features/portal/app/PortalApp'));
 const Contracts = L(() => import('@/features/contracts/ui/ContractsPage'));
 const Settings = L(() => import('@/features/settings/SettingsPage'));
 const Offers = L(() => import('@/features/offers/OffersPage'));
@@ -60,6 +62,7 @@ export default function App() {
       <Boundary>
         <Suspense fallback={<Loading />}>
           <Routes>
+            <Route path="portal/:clientId/*" element={<PortalApp />} />
             <Route element={<AppLayout />}>
               <Route index element={<Dashboard />} />
               <Route path="clients" element={<Clients />} /><Route path="clients/new" element={<NewClient />} /><Route path="clients/new/classic" element={<Wizard />} />
@@ -68,7 +71,7 @@ export default function App() {
               <Route path="team" element={<Team />} /><Route path="reports" element={<Reports mode="global" />} /><Route path="settings" element={<Settings />} /><Route path="ai" element={<AI />} />
               <Route path="c/:clientId" element={<ClientGuard />}>
                 <Route index element={<Navigate to="overview" replace />} />
-                <Route path="overview" element={<Overview />} /><Route path="business" element={<Business />} /><Route path="business/import" element={<ImportWizard />} /><Route path="offers" element={<Offers />} /><Route path="offers/:offerId" element={<OfferDetail />} /><Route path="contracts" element={<Contracts />} /><Route path="catalog" element={<Catalog />} /><Route path="catalog/import" element={<CatalogImport />} /><Route path="audience" element={<Audience />} /><Route path="competitors" element={<Competitors />} />
+                <Route path="portal" element={<PortalAdmin />} /><Route path="overview" element={<Overview />} /><Route path="business" element={<Business />} /><Route path="business/import" element={<ImportWizard />} /><Route path="offers" element={<Offers />} /><Route path="offers/:offerId" element={<OfferDetail />} /><Route path="contracts" element={<Contracts />} /><Route path="catalog" element={<Catalog />} /><Route path="catalog/import" element={<CatalogImport />} /><Route path="audience" element={<Audience />} /><Route path="competitors" element={<Competitors />} />
                 <Route path="plans/:level" element={<Plans />} /><Route path="social" element={<Social />} /><Route path="creative" element={<Creative />} /><Route path="content" element={<Content />} />
                 <Route path="calendar" element={<Calendar />} /><Route path="production" element={<Production />} /><Route path="campaigns" element={<Campaigns />} /><Route path="testing" element={<Testing />} />
                 <Route path="analytics" element={<Analytics />} /><Route path="learning" element={<Learning />} /><Route path="assets" element={<Assets />} /><Route path="reports" element={<Reports />} /><Route path="ai" element={<AI />} />

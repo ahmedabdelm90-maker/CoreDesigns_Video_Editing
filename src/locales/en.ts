@@ -9,7 +9,7 @@ export const en: Record<string, string> = {
   'nav.strategy': 'Strategy Plans', 'nav.annual': 'Annual', 'nav.quarterly': 'Quarterly', 'nav.monthly': 'Monthly',
   'nav.social': 'Social Media Strategy', 'nav.creative': 'Creative Strategy', 'nav.content': 'Content', 'nav.calendar': 'Content Calendar',
   'nav.production': 'Production', 'nav.campaigns': 'Campaigns', 'nav.testing': 'Creative Testing', 'nav.analytics': 'Analytics', 'nav.learning': 'Learning & Decisions', 'nav.assets': 'Asset Library',
-  'nav.group.agreements': 'Agreements', 'nav.contracts': 'Contracts', 'nav.group.plan': 'Plan', 'nav.group.create': 'Create', 'nav.group.measure': 'Measure',
+  'nav.group.agreements': 'Agreements', 'nav.contracts': 'Contracts', 'nav.portal': 'Client Portal', 'nav.group.plan': 'Plan', 'nav.group.create': 'Create', 'nav.group.measure': 'Measure',
   // common
   'c.search': 'Search…', 'c.add': 'Add', 'c.new': 'New', 'c.edit': 'Edit', 'c.delete': 'Delete', 'c.duplicate': 'Duplicate', 'c.save': 'Save', 'c.cancel': 'Cancel', 'c.close': 'Close',
   'c.confirm': 'Confirm', 'c.archive': 'Archive', 'c.restore': 'Restore', 'c.open': 'Open', 'c.all': 'All', 'c.none': 'None', 'c.actions': 'Actions', 'c.back': 'Back', 'c.next': 'Next', 'c.finish': 'Finish',

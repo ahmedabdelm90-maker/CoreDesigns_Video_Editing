@@ -8,7 +8,7 @@ export const ar: Record<string, string> = {
   'nav.strategy': 'خطط الاستراتيجية', 'nav.annual': 'سنوية', 'nav.quarterly': 'ربع سنوية', 'nav.monthly': 'شهرية',
   'nav.social': 'استراتيجية السوشيال ميديا', 'nav.creative': 'الاستراتيجية الإبداعية', 'nav.content': 'المحتوى', 'nav.calendar': 'تقويم المحتوى',
   'nav.production': 'الإنتاج', 'nav.campaigns': 'الحملات', 'nav.testing': 'اختبار الكرييتيف', 'nav.analytics': 'التحليلات', 'nav.learning': 'التعلّم والقرارات', 'nav.assets': 'مكتبة الأصول',
-  'nav.group.agreements': 'الاتفاقات', 'nav.contracts': 'العقود', 'nav.group.plan': 'التخطيط', 'nav.group.create': 'الإنتاج الإبداعي', 'nav.group.measure': 'القياس',
+  'nav.group.agreements': 'الاتفاقات', 'nav.contracts': 'العقود', 'nav.portal': 'مساحة العميل', 'nav.group.plan': 'التخطيط', 'nav.group.create': 'الإنتاج الإبداعي', 'nav.group.measure': 'القياس',
   'c.search': 'بحث…', 'c.add': 'إضافة', 'c.new': 'جديد', 'c.edit': 'تعديل', 'c.delete': 'حذف', 'c.duplicate': 'تكرار', 'c.save': 'حفظ', 'c.cancel': 'إلغاء', 'c.close': 'إغلاق',
   'c.confirm': 'تأكيد', 'c.archive': 'أرشفة', 'c.restore': 'استعادة', 'c.open': 'فتح', 'c.all': 'الكل', 'c.none': 'لا شيء', 'c.actions': 'إجراءات', 'c.back': 'رجوع', 'c.next': 'التالي', 'c.finish': 'إنهاء',
   'c.table': 'جدول', 'c.grid': 'شبكة', 'c.board': 'لوحة', 'c.tree': 'شجرة', 'c.gallery': 'معرض', 'c.list': 'قائمة', 'c.week': 'أسبوع', 'c.month': 'شهر', 'c.year': 'سنة', 'c.quarter': 'ربع',
