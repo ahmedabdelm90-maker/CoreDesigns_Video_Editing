@@ -11,6 +11,7 @@ import { StatCard } from '@/components/charts';
 import { EntityForm } from '@/components/forms/EntityForm';
 import { useT, useClient, useClientData, useCan } from '@/hooks';
 import { fmtDate, fmtMoney, tx } from '@/lib/utils';
+import { LifecycleBadge } from '@/features/agreements/LifecycleBadge';
 import { isOverdue } from '@/lib/workflow';
 import { optTone } from '@/lib/options';
 
@@ -30,7 +31,7 @@ export default function ClientOverview() {
   const recent = [...d.learnings].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
   return (
     <div className="space-y-5">
-      <PageHeader title={<span className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-full" style={{ background: c.color }} />{c.name}</span>} sub={tx(c.industry, lang)}
+      <PageHeader title={<span className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-full" style={{ background: c.color }} />{c.name}</span>} sub={<span className="flex flex-wrap items-center gap-2">{tx(c.industry, lang)}<LifecycleBadge clientId={c.id} editable /></span>}
         actions={<><Badge tone={optTone('clientStatus', c.status)}>{opt('clientStatus', c.status)}</Badge>{can('clients', 'edit') && <Button variant="outline" size="sm" onClick={() => setEdit(true)}><Pencil size={14} />{t('c.edit')}</Button>}</>} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatCard label={t('cl.objective')} value={<span className="text-sm font-medium leading-snug">{c.objective}</span>} />

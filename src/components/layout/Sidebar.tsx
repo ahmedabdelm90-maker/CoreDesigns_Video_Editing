@@ -1,11 +1,13 @@
 import { NavLink, Link } from 'react-router-dom';
 import { ChevronsLeft, ChevronsRight, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useT, useClientId } from '@/hooks';
+import { useT, useClientId, useClient } from '@/hooks';
 import { useUI } from '@/stores/uiStore';
 import { agencyNav, clientNav, type NavItem } from './nav';
 import { Button } from '@/components/ui/button';
 
+/** Client modules are only hidden when the client defines `modules` (set at onboarding); Overview and AI are always shown. */
+const MODULE_OF = (i: NavItem): string | null => { const seg = i.to.split('/').slice(3); const k = seg[0]; return !k || k === 'overview' || k === 'ai' ? null : k; };
 function Item({ i, collapsed, onNavigate }: { i: NavItem; collapsed: boolean; onNavigate?: () => void }) {
   const { t } = useT();
   return (
@@ -19,9 +21,9 @@ function Item({ i, collapsed, onNavigate }: { i: NavItem; collapsed: boolean; on
 
 export function SidebarContent({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const { t } = useT();
-  const cid = useClientId();
+  const cid = useClientId(); const client = useClient(); const mods = client?.modules as string[] | undefined;
   const groups: Record<string, NavItem[]> = {};
-  if (cid) for (const i of clientNav(cid)) (groups[i.group ?? ''] ??= []).push(i);
+  if (cid) for (const i of clientNav(cid)) if (!mods || !MODULE_OF(i) || mods.includes(MODULE_OF(i)!)) (groups[i.group ?? ''] ??= []).push(i);
   return (
     <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-3" aria-label="Main">
       <div>

@@ -76,3 +76,24 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | Live API sync with stores | ❌ / 🔜 | Not built, no fake connection |
 | Web Worker parsing | ❌ | Chunked + fast; fine up to the limits above |
 | Real multi-user attribution (`user`) | 🧪 | Uses the demo "viewing as" user
+
+## Advanced Client Onboarding, Brief Builder & Contract Generator
+| Feature | Status | Notes |
+|---|---|---|
+| 8-step onboarding wizard (autosave draft, previous/next, step indicators, edit completed steps, resume from Clients, save & exit) | ✅ | Classic wizard kept at `/clients/new/classic` |
+| Multiple contacts with roles; primary and signatory chosen independently; legal profile separate from brand | ✅ | |
+| Service catalog (44 default services / 6 categories) + custom services; admin manager in Settings (add / edit / archive / reorder / re-categorise / restore defaults) | ✅ | Edits never change existing clients' agreements |
+| Business Brief: A manual, B import (reuses brief-import), C generated questionnaire | ✅ | B in onboarding reuses the existing extraction/analysis; AI mode needs the (not deployed) Edge Function |
+| Questionnaire: 22 sections, service-specific de-duplicated questions, builder (add/edit/delete/duplicate/reorder/hide/required/help/example/custom/templates/preview) | ✅ | Every question has a stable id and a target field |
+| Questionnaire export DOCX / PDF (fillable) / XLSX, AR + EN; deterministic re-import with apply-empty / overwrite and issue report | ✅ | Re-import is rule-based (no AI). A heavily re-formatted Word file can be read incompletely — it reports this |
+| Scope of Work builder, templates, export alone or as contract appendix | ✅ | |
+| Financial agreement: 7 pricing models, fixed vs estimated separated, ad budget separate, expenses, payment schedule, N/A for missing | ✅ | Commissions never shown as guaranteed |
+| Contract generator: 7 types, AR/EN, 28 editable clauses, rich-text editor, split preview, DOCX + PDF export | ✅ | Template text, not legal advice; missing data shown as `________` |
+| Provider profile (Settings) | ✅ | |
+| Contracts section per client: list, statuses, approval snapshot, versions, signed-file upload (IndexedDB), explicit "signed" confirmation, termination note, renewal draft, activity log | ✅ | Files live in the browser, not a server |
+| Expiry / renewal reminders | 🧪 | In-app banners only; no email/push |
+| 13-stage client lifecycle (derived + manual stages), separate from marketing status | ✅ | Shown on the client overview |
+| Module recommendation from services; activation requirements configurable; hidden sidebar modules | ✅ | Admin UI to change modules after activation: 🔜 |
+| Proposed recurring tasks generated from the scope (with confirmation for large counts) | ❌ not built | |
+| Reusable scope/contract/questionnaire templates list in Settings | ✅ | Rename/edit of saved templates: 🔜 (delete only) |
+| E-signature, contract emailing, server-side storage | ❌ / 🔜 | Not built |

@@ -125,7 +125,8 @@ export function renderContract(c: ContractContent, s: ContractSnapshot): Rendere
 const plainOf = (bs: Block[]) => bs.map((b) => ('runs' in b ? b.runs.map((r) => r.t).join('') : '')).join(' ').trim();
 function partiesBlocks(s: ContractSnapshot, ar: boolean): Block[] {
   const p = s.provider; const l = s.legal; const prim = s.contacts.find((x) => x.isPrimary) ?? s.contacts[0];
-  const lines = (pairs: [string, string | undefined][]) => pairs.filter(([, v]) => v && v.trim()).map(([k, v]) => `${k}: ${v}`);
+  /** In Arabic text a leading '+' or digit would be reordered by the bidi algorithm ("+20 100…" → "100… 20+"), so such values get a left-to-right mark. */
+  const lines = (pairs: [string, string | undefined][]) => pairs.filter(([, v]) => v && v.trim()).map(([k, v]) => `${k}: ${ar && /^[+\d]/.test(v!.trim()) ? '\u200E' : ''}${v}`);
   const A = lines([[ar ? 'الاسم القانوني' : 'Legal name', p.legalName], [ar ? 'السجل التجاري' : 'Commercial reg.', p.commercialReg], [ar ? 'الرقم الضريبي' : 'Tax no.', p.taxReg], [ar ? 'العنوان' : 'Address', p.address], [ar ? 'الهاتف' : 'Phone', p.phone], [ar ? 'البريد' : 'Email', p.email]]);
   const B = lines([[ar ? 'الاسم القانوني' : 'Legal name', l?.legalName], [ar ? 'العلامة التجارية' : 'Brand', s.brandName], [ar ? 'السجل التجاري' : 'Commercial reg.', l?.commercialReg], [ar ? 'الرقم الضريبي' : 'Tax no.', l?.taxReg], [ar ? 'العنوان' : 'Address', [l?.address, l?.city, l?.country].filter(Boolean).join('، ')], [ar ? 'الهاتف' : 'Phone', prim?.phone], [ar ? 'البريد' : 'Email', prim?.email]]);
   const col = (ls: string[]): Block[] => (ls.length ? ls : [BLANK]).map((x) => ({ k: 'p' as const, runs: T(x) }));

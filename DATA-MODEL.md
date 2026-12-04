@@ -21,3 +21,15 @@ On approval: `clients`, `businessProfiles`, `audiences`, `socialPlans`, `plans` 
 - `catalogMappings` `{clientId, name, platform, map {normalizedHeader: fieldId | 'attr:<name>'}}` — saved column-mapping templates.
 - Strategy-like collections already carry `targetType` (brand/category/offers/group) + `offerCategoryId` / `productGroupId` / `offerIds`; `matchesScope` resolves category descendants and group members. Scope strings: `cat:<id>`, `grp:<id>`.
 - Repository interface unchanged (Supabase-ready); `persistNow()` is local-only and flushes the debounced write.
+
+## Advanced onboarding, agreements and contracts (added)
+All collections below carry `clientId` except the catalog/templates/provider ones (agency level).
+- `onboardings` `{ id, step, visited[], data: OnboardingData, clientId? , status }` — the draft. `data` = contacts, business (+legal), services, brief (method + `answers` by question id), financial, contract draft, activation settings. Autosaved; the client is created only by `activateOnboarding`.
+- `clientContacts` `{ clientId, fullName, jobTitle, phone, whatsapp, email, roles[], isPrimary, isSignatory, … }` — many per client; primary and signatory are independent.
+- `businessLegal` `{ clientId, legalName, country, city, address, website, social, commercialReg, taxReg }` — separate from the brand name (`clients.name`).
+- `providerProfiles` (agency) — your legal identity, representative, payment info, default terms/footer, `remindDays`.
+- `serviceCategories`, `serviceCatalog` (agency; empty = built-in defaults of 44 services in 6 categories; first edit copies them), `clientServices` `{ clientId, serviceId, custom, name, categoryId, scope, pricing }`.
+- `scopeTemplates`, `questionnaireTemplates`, `contractTemplates` (agency), `questionnaireResponses`.
+- `financialAgreements` `{ clientId, input, result, schedule, currency, startDate, endDate }` — `result` separates fixed/contractual from estimated; missing values are `null`.
+- `contracts` `{ clientId, ref, type, lang, status, version, currentVersionId, approvedVersionId, startDate, endDate, value|null, remindDays, renewOfId }`, `contractVersions` `{ contractId, version, content (ProseMirror clauses), snapshot (frozen on approval), approved }`, `contractAttachments` (metadata; the file is in IndexedDB under `blobKey`), `contractStatusHistory` (activity log).
+- `clients` gain: `modules[]` (workspace modules; the sidebar hides unlisted ones only when defined), `lifecycle` (manual stage), `onboardingId`.

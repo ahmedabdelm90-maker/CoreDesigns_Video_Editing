@@ -95,7 +95,7 @@ export function calcFinancials(inp: FinancialInput): FinancialResult {
   const exp = (paidBy: 'provider' | 'client') => { let t = 0; let miss = false; for (const e of inp.expenses.filter((x) => x.paidBy === paidBy)) { const a = nz(e.amount); if (a == null) continue; const per = e.frequency === 'oneTime' ? 1 : months; if (per == null) { miss = true; continue; } t += a * per * (1 + (nz(e.taxPct) ?? 0) / 100); } return miss ? null : r2(t); };
   const ad = nz(inp.adBudgetMonthly) != null && months != null ? r2((inp.adBudgetMonthly as number) * months) : null;
   const incomplete = lines.filter((l) => l.incomplete).map((l) => l.serviceId);
-  const cv = durationMissing ? null : fixedNet; const cvt = cv != null ? r2(cv + taxF) : null;
+  const cv = durationMissing || !lines.some((l) => !l.incomplete) ? null : fixedNet; const cvt = cv != null ? r2(cv + taxF) : null;
   const eP = exp('provider'); const eC = exp('client');
   const parts = [cvt, varTotal != null ? r2(varTotal + taxE) : null, eP, eC, ad];
   const total = months == null || parts.some((p, i) => p == null && !(i === 4 && nz(inp.adBudgetMonthly) == null) && !(i === 1 && varMonthly === 0)) ? null : r2(parts.reduce((n: number, p) => n + (p ?? 0), 0));
