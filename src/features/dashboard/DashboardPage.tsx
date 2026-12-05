@@ -72,8 +72,8 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-4">
-        <StatCard label={t('d.activeClients')} value={fmtNum(scopedClients.filter((c) => c.status === 'active').length, lang)} icon={<Users size={16} />} onClick={() => nav('/clients')} />
-        <StatCard label={t('d.budget')} value={fmtMoney(budget, lang)} icon={<Wallet size={16} />} onClick={() => nav('/performance')} />
+        <StatCard label={t('d.activeClients')} value={fmtNum(scopedClients.filter((c) => c.status === 'active').length, lang)} icon={<Users size={16} />} feature="primary" onClick={() => nav('/clients')} />
+        <StatCard label={t('d.budget')} value={fmtMoney(budget, lang)} icon={<Wallet size={16} />} feature="dark" onClick={() => nav('/performance')} />
         <StatCard label={t('d.planned')} value={fmtNum(counts.planned, lang)} icon={<CalendarCheck2 size={16} />} onClick={() => nav('/content-calendar')} />
         <StatCard label={t('d.published')} value={fmtNum(counts.published, lang)} icon={<Send size={16} />} tone="success" onClick={() => go('/tasks', { stage: 'published' })} />
         <StatCard label={t('d.inProduction')} value={fmtNum(counts.inProd, lang)} icon={<Hammer size={16} />} onClick={() => go('/tasks', { stage: 'production' })} />

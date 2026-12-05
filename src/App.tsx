@@ -4,7 +4,7 @@ import { Toaster } from 'sonner';
 import { AppLayout } from '@/components/layout/AppLayout';
 import ClientGuard from '@/pages/ClientGuard';
 import NotFound from '@/pages/NotFound';
-import { Skeleton, ErrorState } from '@/components/ui/misc';
+import { ErrorState } from '@/components/ui/misc';
 import { useDocumentDir } from '@/hooks/useDocumentDir';
 import { useUI } from '@/stores/uiStore';
 import { translate } from '@/locales';
@@ -51,7 +51,7 @@ class Boundary extends Component<{ children: ReactNode }, { err?: Error }> {
   static getDerivedStateFromError(err: Error) { return { err }; }
   render() { const lang = useUI.getState().lang; return this.state.err ? <ErrorState title={`${translate(lang, 'c.error')}: ${this.state.err.message}`} retry={translate(lang, 'c.retry')} onRetry={() => this.setState({ err: undefined })} /> : this.props.children; }
 }
-const Loading = () => <div className="space-y-3" aria-busy="true"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-28 w-full" /><Skeleton className="h-64 w-full" /></div>;
+import { FullScreenLoader } from '@/components/brand/BrandLogo';
 
 // Preview builds (sandboxed iframe, no real URL paths) use an in-memory router.
 const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter;
@@ -61,7 +61,7 @@ export default function App() {
   return (
     <Router>
       <Boundary>
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<FullScreenLoader />}>
           <Routes>
             <Route path="portal/:clientId/*" element={<PortalApp />} />
             <Route element={<AppLayout />}>

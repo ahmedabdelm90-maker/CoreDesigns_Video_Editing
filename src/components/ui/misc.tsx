@@ -10,7 +10,7 @@ export const Progress = ({ value, className, tone = 'brand' }: { value: number; 
 );
 export const Skeleton = ({ className }: { className?: string }) => <div className={cn('skeleton h-4', className)} aria-hidden />;
 export const Avatar = ({ name, size = 28, color }: { name: string; size?: number; color?: string }) => (
-  <span className="inline-flex shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white" style={{ width: size, height: size, background: color ?? '#743F53' }} title={name}>{initials(name)}</span>
+  <span className="inline-flex shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white" style={{ width: size, height: size, background: color ?? 'rgb(var(--brand-secondary))' }} title={name}>{initials(name)}</span>
 );
 export function EmptyState({ title, hint, action, onAction, icon }: { title: string; hint?: string; action?: string; onAction?: () => void; icon?: ReactNode }) {
   return (
@@ -23,7 +23,7 @@ export function EmptyState({ title, hint, action, onAction, icon }: { title: str
 }
 export function ErrorState({ title, onRetry, retry }: { title: string; onRetry?: () => void; retry?: string }) {
   return (
-    <div role="alert" className="flex flex-col items-center gap-2 rounded-card border border-red-200 bg-red-50 px-6 py-10 text-center text-red-900 dark:border-red-900 dark:bg-red-950/30 dark:text-red-200">
+    <div role="alert" className="flex flex-col items-center gap-2 rounded-card border border-danger/40 bg-danger-soft px-6 py-10 text-center text-danger-ink">
       <p className="font-medium">{title}</p>{onRetry && <Button size="sm" variant="outline" onClick={onRetry}>{retry}</Button>}
     </div>
   );

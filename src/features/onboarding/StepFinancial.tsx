@@ -26,7 +26,7 @@ function PricingCard({ name, p, set, cur, months, ar }: { name: string; p: Servi
           {hasBase && <Num id={id('base')} label={p.model === 'project' ? (ar ? 'سعر المشروع' : 'Project fee') : (ar ? 'الرسوم الأساسية' : 'Base fee')} value={p.baseFee} onChange={(v) => set({ baseFee: v })} suffix={cur} />}
           {hasBase && p.model !== 'project' && <Field label={ar ? 'دورية الرسوم' : 'Pricing frequency'} htmlFor={id('f')}><Select id={id('f')} value={p.frequency} onChange={(e) => set({ frequency: e.target.value as ServicePricing['frequency'] })}><option value="monthly">{ar ? 'شهري' : 'Monthly'}</option><option value="quarterly">{ar ? 'ربع سنوي' : 'Quarterly'}</option><option value="yearly">{ar ? 'سنوي' : 'Yearly'}</option></Select></Field>}
         </div>
-        {COMMISSIONY.has(p.model) && <div className="grid gap-3 rounded-btn bg-amber-50/60 p-2.5 dark:bg-amber-950/20 sm:grid-cols-3"><Num id={id('cp')} label={ar ? 'نسبة العمولة %' : 'Commission %'} value={p.commissionPct} onChange={(v) => set({ commissionPct: v })} suffix="%" />
+        {COMMISSIONY.has(p.model) && <div className="grid gap-3 rounded-btn bg-warning-soft/60 p-2.5 sm:grid-cols-3"><Num id={id('cp')} label={ar ? 'نسبة العمولة %' : 'Commission %'} value={p.commissionPct} onChange={(v) => set({ commissionPct: v })} suffix="%" />
           <Field label={ar ? 'أساس احتساب العمولة' : 'Calculation basis'} htmlFor={id('b')}><Select id={id('b')} value={p.commissionBasis} onChange={(e) => set({ commissionBasis: e.target.value as Basis })}>{BASES.map((b) => <option key={b.value} value={b.value}>{ar ? b.ar : b.en}</option>)}</Select></Field>
           <Num id={id('eb')} label={ar ? 'تقدير الأساس شهريًا (للتوقع فقط)' : 'Estimated basis / month (forecast only)'} value={p.estimatedBasisMonthly} onChange={(v) => set({ estimatedBasisMonthly: v })} suffix={cur} />
           <p className="flex items-start gap-1.5 text-xs text-muted sm:col-span-3"><Info size={13} className="mt-0.5 shrink-0" />{ar ? 'العمولة بتتحسب فعليًا على الأساس المتفق عليه — الرقم التقديري تقدير مش رسوم مضمونة.' : 'Commission is calculated on the actual basis — the estimate is a forecast, not a guaranteed fee.'}</p></div>}
@@ -38,7 +38,7 @@ function PricingCard({ name, p, set, cur, months, ar }: { name: string; p: Servi
       </CardBody></Card>);
 }
 function Stat({ label, value, tone, sub, testid }: { label: string; value: string; tone: 'fixed' | 'est' | 'neutral'; sub?: string; testid?: string }) {
-  return <div data-testid={testid} className={cn('rounded-card border p-3', tone === 'fixed' ? 'border-green-200 bg-green-50/60 dark:border-green-900 dark:bg-green-950/20' : tone === 'est' ? 'border-dashed border-amber-300 bg-amber-50/60 dark:border-amber-800 dark:bg-amber-950/20' : 'border-line')}><div className="text-xs text-muted">{label}</div><div className="num text-lg font-semibold">{value}</div>{sub && <div className="text-[11px] text-muted">{sub}</div>}</div>;
+  return <div data-testid={testid} className={cn('rounded-card border p-3', tone === 'fixed' ? 'border-success/40 bg-success-soft/60' : tone === 'est' ? 'border-dashed border-warning/40 bg-warning-soft/60' : 'border-line')}><div className="text-xs text-muted">{label}</div><div className="num text-lg font-semibold">{value}</div>{sub && <div className="text-[11px] text-muted">{sub}</div>}</div>;
 }
 export function FinancialSummary({ data, ar }: { data: StepProps['data']; ar: boolean }) {
   const inp = financialInput(data); const r = useMemo(() => calcFinancials(inp), [inp]); const cur = inp.currency;

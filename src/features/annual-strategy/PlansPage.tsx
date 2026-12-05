@@ -22,7 +22,7 @@ import type { Rec } from '@/types';
 function Timeline({ plans, year, onOpen }: { plans: Rec[]; year: number; onOpen: (r: Rec) => void }) {
   const { lang, L, t } = useT();
   const of = (lv: string) => plans.filter((p) => p.level === lv && p.year === year);
-  const tone = (s: string) => ({ success: 'bg-green-100 border-green-300 text-green-900', info: 'bg-blue-100 border-blue-300 text-blue-900', warning: 'bg-amber-100 border-amber-300', brand: 'bg-primary-soft border-brand/40 text-primary', neutral: 'bg-surface2' } as any)[optTone('planStatus', s)];
+  const tone = (s: string) => ({ success: 'bg-success-soft border-success/40 text-success-ink', info: 'bg-info-soft border-info/40 text-info-ink', warning: 'bg-warning-soft border-warning/40', brand: 'bg-primary-soft border-brand/40 text-primary', neutral: 'bg-surface2' } as any)[optTone('planStatus', s)];
   return (
     <div className="overflow-x-auto rounded-card border border-line bg-surface p-3"><div className="min-w-[880px] space-y-2" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="grid grid-cols-12 gap-1 text-center text-xs text-muted">{Array.from({ length: 12 }, (_, i) => <div key={i}>{monthName(i, lang, year)}</div>)}</div>

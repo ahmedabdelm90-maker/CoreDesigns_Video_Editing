@@ -5,6 +5,7 @@ import { useT, useClientId, useClient } from '@/hooks';
 import { useUI } from '@/stores/uiStore';
 import { agencyNav, clientNav, type NavItem } from './nav';
 import { Button } from '@/components/ui/button';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 
 /** Client modules are only hidden when the client defines `modules` (set at onboarding); Overview and AI are always shown. */
 const MODULE_OF = (i: NavItem): string | null => { const seg = i.to.split('/').slice(3); const k = seg[0]; return !k || k === 'overview' || k === 'ai' ? null : k; };
@@ -13,7 +14,7 @@ function Item({ i, collapsed, onNavigate }: { i: NavItem; collapsed: boolean; on
   return (
     <NavLink to={i.to} end={i.end} onClick={onNavigate} title={collapsed ? t(i.key) : undefined}
       className={({ isActive }) => cn('flex items-center gap-3 rounded-btn px-3 py-2 text-[13.5px] font-medium transition-colors', collapsed && 'justify-center px-0',
-        isActive ? 'bg-primary text-white dark:bg-[#7b3c8e]' : 'text-ink/80 hover:bg-surface2')}>
+        isActive ? 'bg-primary text-white dark:bg-primary-hover' : 'text-ink/80 hover:bg-primary-soft')}>
       <i.icon size={17} className="shrink-0" />{!collapsed && <span className="min-w-0 whitespace-normal break-words leading-snug">{t(i.key)}</span>}
     </NavLink>
   );
@@ -48,9 +49,9 @@ export function SidebarContent({ collapsed, onNavigate }: { collapsed: boolean; 
 export function Logo({ collapsed }: { collapsed?: boolean }) {
   const { t } = useT();
   return (
-    <Link to="/" className="flex items-center gap-2.5">
-      <img src={`${import.meta.env.BASE_URL}logos/strategy-os.svg`} alt="" width={32} height={32} className="rounded-lg" />
-      {!collapsed && <div className="leading-tight"><div className="text-[15px] font-bold tracking-wide text-primary dark:text-brand">STRATEGY OS</div><div className="text-[10.5px] text-muted">{t('app.tagline')}</div></div>}
+    <Link to="/" className="flex items-center gap-2.5" aria-label={t('app.name')}>
+      <BrandLogo variant={collapsed ? 'mark' : 'full'} size={collapsed ? 'md' : 'md'} />
+      {!collapsed && <div className="min-w-0 leading-tight"><div className="text-[13px] font-bold tracking-wide text-primary dark:text-brand">{t('app.name')}</div><div className="truncate text-[10.5px] text-muted">{t('app.tagline')}</div></div>}
     </Link>
   );
 }

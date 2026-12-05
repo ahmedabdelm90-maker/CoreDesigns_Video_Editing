@@ -25,7 +25,7 @@ function BlockView({ b, lang }: { b: Block; lang: 'ar' | 'en' }) {
 /** Same DocModel the DOCX / PDF are built from — so the preview is the document, not a lookalike. */
 export function DocPreview({ doc, className }: { doc: DocModel; className?: string }) {
   return (
-    <div dir={doc.lang === 'ar' ? 'rtl' : 'ltr'} className={cn('mx-auto w-full max-w-[794px] rounded border border-neutral-300 bg-white p-8 text-neutral-900 shadow-sm', className)} style={{ fontFamily: doc.lang === 'ar' ? "'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, sans-serif" : 'inherit' }} data-testid="doc-preview">
+    <div dir={doc.lang === 'ar' ? 'rtl' : 'ltr'} className={cn('mx-auto w-full max-w-[794px] rounded border border-neutral-300 bg-white p-8 text-neutral-900 shadow-sm', className)} style={{ fontFamily: 'var(--font-family)' }} data-testid="doc-preview">
       {(doc.header?.text || doc.header?.logo) && <div className="mb-3 flex items-center justify-between gap-3 border-b border-neutral-300 pb-2 text-[11px] font-bold text-[#451851]">{doc.header.logo ? <img src={doc.header.logo} alt="" className="h-9 max-w-[140px] object-contain" /> : <span />}<span>{doc.header.text}{doc.header.sub && <span className="ms-2 font-normal text-neutral-500">{doc.header.sub}</span>}</span></div>}
       {doc.blocks.map((b, i) => <Fragment key={i}><BlockView b={b} lang={doc.lang} /></Fragment>)}
       {(doc.footer?.text || doc.footer?.pageNumbers) && <div className="mt-6 flex justify-between border-t border-neutral-300 pt-1 text-[10px] text-neutral-500"><span>{doc.footer.text}</span><span>{doc.lang === 'ar' ? 'صفحة 1 من …' : 'Page 1 of …'}</span></div>}

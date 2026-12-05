@@ -68,17 +68,19 @@ interface DataState {
   reset: () => void;
 }
 
+import { stripPlatformBrandKeys } from '@/lib/brand';
 const persist = (db: DB) => { (db as any).__v = SEED_VERSION; repository.save(db); };
 
 export const useData = create<DataState>((set, get) => ({
   db: init(),
   applyDb: (db) => { set({ db }); persist(db); },
   create: (col, data) => {
-    const rec = { ...data, id: data.id ?? uid(col.slice(0, 2)), createdAt: now(), updatedAt: now() } as Rec;
+    const rec = { ...stripPlatformBrandKeys(data), id: data.id ?? uid(col.slice(0, 2)), createdAt: now(), updatedAt: now() } as Rec;
     const db = { ...get().db, [col]: [...get().db[col], rec] } as DB;
     set({ db }); persist(db); return rec;
   },
-  update: (col, id, patch) => {
+  update: (col, id, rawPatch) => {
+    const patch = stripPlatformBrandKeys(rawPatch) as Partial<Rec>; // platform identity can never be overridden through workspace data
     const cur = get().db[col].find((r) => r.id === id);
     // Approval gate enforced at the data layer (not only in the UI): no approved/scheduled/published without the required, current approval.
     if (col === 'content' && cur && patch.stage && patch.stage !== cur.stage && !gate(get().db, { ...cur, ...patch }, patch.stage).ok) return;

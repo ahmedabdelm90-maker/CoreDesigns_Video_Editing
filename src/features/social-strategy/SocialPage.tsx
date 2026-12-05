@@ -35,7 +35,7 @@ function MixEditor({ plan }: { plan: Rec }) {
             <label htmlFor={`mix-${k}`} className="flex-1 text-sm">{L(OPTIONS.mixKey[i].label)}</label>
             <input type="range" min={0} max={100} value={mix[k]} onChange={(e) => setMix({ ...mix, [k]: +e.target.value })} className="w-28 accent-[#451851]" aria-label={opt('mixKey', k)} disabled={!can('strategy', 'edit')} />
             <Input id={`mix-${k}`} type="number" min={0} max={100} className="w-20 num" value={mix[k]} disabled={!can('strategy', 'edit')} onChange={(e) => setMix({ ...mix, [k]: Math.max(0, Math.min(100, +e.target.value || 0)) })} /><span className="text-xs text-muted">%</span></div>))}
-        <div className={cn('flex items-center justify-between rounded-btn border px-3 py-2 text-sm font-semibold', valid ? 'border-green-300 bg-green-50 text-green-800 dark:bg-green-950/40 dark:text-green-300' : 'border-red-300 bg-red-50 text-red-800 dark:bg-red-950/40 dark:text-red-300')} role="status">
+        <div className={cn('flex items-center justify-between rounded-btn border px-3 py-2 text-sm font-semibold', valid ? 'border-success/40 bg-success-soft text-success-ink' : 'border-danger/40 bg-danger-soft text-danger-ink')} role="status">
           <span>{t('c.total')}: <span className="num">{total}%</span></span>{!valid && <span className="text-xs font-normal">{t('so.mixTotal')}</span>}</div>
         <div className="flex gap-2"><Button size="sm" disabled={!valid || !dirty} onClick={() => { update('socialPlans', plan.id, { mix }); toast.success(t('c.saved')); }}>{t('so.saveMix')}</Button>{dirty && <Button size="sm" variant="ghost" onClick={() => setMix({ ...Object.fromEntries(KEYS.map((k) => [k, 0])), ...(plan.mix ?? {}) })}>{t('c.cancel')}</Button>}</div>
       </div>

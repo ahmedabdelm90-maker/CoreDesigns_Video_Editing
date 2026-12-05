@@ -3,16 +3,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const variants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-btn text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none select-none',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-btn text-sm font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none select-none',
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-white hover:bg-[#5a2368] dark:bg-[#7b3c8e] dark:hover:bg-[#8e49a2]',
-        secondary: 'bg-surface2 text-ink hover:bg-line/60 border border-line',
-        outline: 'border border-line bg-surface hover:bg-surface2 text-ink',
+        primary: 'bg-primary text-white hover:bg-primary-hover dark:bg-primary-hover dark:hover:bg-primary-hover/90',
+        secondary: 'bg-cream text-primary hover:bg-cream/80 dark:bg-primary-soft dark:text-brand',
+        outline: 'border border-primary bg-transparent text-primary hover:bg-primary-soft dark:border-brand dark:text-brand',
         ghost: 'hover:bg-surface2 text-ink',
-        danger: 'bg-danger text-white hover:bg-red-800',
-        accent: 'bg-accent text-white hover:bg-[#9c5b52]',
+        danger: 'bg-danger text-white hover:bg-danger/90',
+        accent: 'bg-accent text-ink hover:bg-accent/85',
       },
       size: { sm: 'h-8 px-3 text-[13px]', md: 'h-9 px-4', lg: 'h-10 px-5', icon: 'h-9 w-9' },
     },

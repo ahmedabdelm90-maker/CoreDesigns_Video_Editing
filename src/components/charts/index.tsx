@@ -4,7 +4,7 @@ import { useT } from '@/hooks';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
-export const PALETTE = ['#451851', '#AE6B61', '#743F53', '#2B7A78', '#C99A2E', '#4C6EF5', '#8A8AA3', '#3F6B4F'];
+export const PALETTE = ['#451851', '#743F53', '#AE6B61', '#9365A1', '#C98F85', '#C9B08F', '#716971', '#3D8057'];
 
 /** Axis props that mirror charts for RTL (reversed X axis, Y axis on the right). */
 export function useAxis() {
@@ -20,13 +20,13 @@ export const GridLines = () => <CartesianGrid strokeDasharray="3 3" stroke="rgba
 export const tipStyle = { contentStyle: { borderRadius: 8, border: '1px solid rgb(229,231,235)', fontSize: 12, direction: 'inherit' as const } };
 export { XAxis, YAxis, Tooltip, Legend };
 
-export function StatCard({ label, value, sub, onClick, tone, icon }: { label: string; value: ReactNode; sub?: ReactNode; onClick?: () => void; tone?: 'danger' | 'success' | 'warning'; icon?: ReactNode }) {
+export function StatCard({ label, value, sub, onClick, tone, icon, feature }: { label: string; value: ReactNode; sub?: ReactNode; onClick?: () => void; tone?: 'danger' | 'success' | 'warning'; icon?: ReactNode; feature?: 'primary' | 'dark' }) {
   const Comp: any = onClick ? 'button' : 'div';
   return (
-    <Comp onClick={onClick} className={cn('rounded-card border border-line bg-surface p-4 text-start transition-colors', onClick && 'hover:border-brand/50 hover:bg-surface2/50 focus-visible:ring-2')}>
-      <div className="flex items-center justify-between text-xs text-muted"><span>{label}</span>{icon}</div>
+    <Comp onClick={onClick} className={cn('rounded-card border p-4 text-start shadow-card transition-colors', feature ? 'border-transparent text-white' : 'border-line bg-surface', feature === 'primary' && 'bg-gradient-signature', feature === 'dark' && 'bg-gradient-dark', onClick && (feature ? 'hover:opacity-95 focus-visible:ring-2' : 'hover:border-brand/50 hover:bg-surface2/50 focus-visible:ring-2'))}>
+      <div className={cn('flex items-center justify-between text-xs', feature ? 'text-white/80' : 'text-muted')}><span>{label}</span>{icon}</div>
       <div className={cn('mt-1.5 text-2xl font-semibold num', tone === 'danger' && 'text-danger', tone === 'success' && 'text-success', tone === 'warning' && 'text-warning')}>{value}</div>
-      {sub && <div className="mt-1 text-xs text-muted">{sub}</div>}
+      {sub && <div className={cn("mt-1 text-xs", feature ? "text-white/75" : "text-muted")}>{sub}</div>}
     </Comp>
   );
 }

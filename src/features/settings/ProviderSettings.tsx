@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input, Textarea, Field } from '@/components/ui/input';
 import { useT } from '@/hooks';
 import { useProvider, saveProvider } from '../agreements/store';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { fileToLogo } from '../onboarding/StepBusiness';
 import type { ProviderProfile } from '../agreements/types';
 
@@ -23,6 +24,7 @@ export default function ProviderSettings() {
           <Field label={ar ? 'الشروط الافتراضية للعقود' : 'Default contract terms'} htmlFor="pv-terms" hint={ar ? 'بتظهر في بند "شروط إضافية".' : 'Appears in the "Additional conditions" clause.'}><Textarea id="pv-terms" dir="auto" value={d.defaultTerms} onChange={(e) => set({ defaultTerms: e.target.value })} /></Field>
           <Field label={ar ? 'تذييل العقود (Footer)' : 'Default contract footer'} htmlFor="pv-footer"><Input id="pv-footer" dir="auto" value={d.footer} onChange={(e) => set({ footer: e.target.value })} /></Field>
           <Field label={ar ? 'تنبيه التجديد / الانتهاء قبل (يوم)' : 'Renewal / expiry reminder (days before end)'} htmlFor="pv-rem"><Input id="pv-rem" type="number" min={1} className="num max-w-[140px]" value={d.remindDays ?? 30} onChange={(e) => set({ remindDays: Math.max(1, Number(e.target.value) || 30) })} /></Field>
+          <div className="flex flex-wrap items-center gap-3 rounded-btn border border-line bg-surface2 p-2.5 text-xs text-muted" data-testid="platform-logo-locked"><BrandLogo size="sm" /><span>{ar ? 'شعار SMART TOOLS ثابت وجزء من هوية المنصة — مش قابل للإخفاء أو الاستبدال. لوجو شركتك أدناه بيتضاف جنبه ومش بيحل مكانه.' : 'The SMART TOOLS logo is a fixed part of the platform identity and cannot be hidden or replaced. Your company logo below is added alongside it, never instead of it.'}</span></div>
           <div className="flex items-center gap-3"><div className="grid h-14 w-24 place-items-center overflow-hidden rounded-btn border border-dashed border-line bg-surface2">{d.logo ? <img src={d.logo} alt="" className="max-h-full max-w-full object-contain" /> : <span className="text-[11px] text-muted">{ar ? 'بدون لوجو' : 'No logo'}</span>}</div>
             <input ref={file} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" data-testid="provider-logo" onChange={async (e) => { const f = e.target.files?.[0]; if (f) try { set({ logo: await fileToLogo(f) }); } catch { /* not an image */ } }} /><Button size="sm" variant="outline" onClick={() => file.current?.click()}>{ar ? 'رفع اللوجو' : 'Upload logo'}</Button>{d.logo && <Button size="sm" variant="ghost" onClick={() => set({ logo: undefined })}>{ar ? 'إزالة' : 'Remove'}</Button>}</div>
           <Button onClick={() => { saveProvider({ ...d, updatedAt: new Date().toISOString() }); toast.success(ar ? 'اتحفظ الملف التعريفي' : 'Provider profile saved'); }} data-testid="save-provider"><Save size={14} />{ar ? 'حفظ' : 'Save'}</Button>

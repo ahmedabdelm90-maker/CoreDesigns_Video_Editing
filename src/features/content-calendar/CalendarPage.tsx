@@ -21,7 +21,7 @@ import { cn, iso, monthName, tx, today, fmtDate } from '@/lib/utils';
 import { involves } from '@/lib/workflow';
 import type { Rec } from '@/types';
 
-const PCOL: Record<string, string> = { facebook: '#1D4ED8', instagram: '#AE6B61', tiktok: '#202124', linkedin: '#2B7A78', youtube: '#B91C1C', snapchat: '#C99A2E', other: '#8A8AA3' };
+const PCOL: Record<string, string> = { facebook: '#5876A3', instagram: '#AE6B61', tiktok: '#211C23', linkedin: '#9365A1', youtube: '#B94A48', snapchat: '#B88736', other: '#716971' };
 
 export default function CalendarPage({ mode = 'client', defaultView = 'month' }: { mode?: 'client' | 'global'; defaultView?: string }) {
   const { t, L, lang, opt } = useT(); const { can } = useCan();
@@ -47,7 +47,7 @@ export default function CalendarPage({ mode = 'client', defaultView = 'month' }:
   const byDate = (d: string) => items.filter((i) => i.publishDate === d);
   const evOn = (d: string) => events.filter((e) => e.date <= d && (e.endDate || e.date) >= d);
   const campMarks = (d: string) => campaigns.filter((c) => c.startDate === d || c.endDate === d);
-  const colorOf = (c: Rec) => PCOL[c.platform] ?? '#8A8AA3';
+  const colorOf = (c: Rec) => PCOL[c.platform] ?? '#716971';
   const weekStart = lang === 'ar' ? 6 : 1;
 
   const monthCells = useMemo(() => {

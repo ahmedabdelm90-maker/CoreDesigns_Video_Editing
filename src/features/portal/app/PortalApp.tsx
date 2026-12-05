@@ -8,6 +8,7 @@ import { useUI } from '@/stores/uiStore';
 import { authorize, portalView, redeem } from '../access';
 import { getSession, setSession, useSession } from '../session';
 import { unreadFor } from '../notify';
+import { PoweredBy, BrandLogo } from '@/components/brand/BrandLogo';
 import type { PortalNav } from '../sections';
 import { OverviewPage, PlanPage, CalendarPage, ProgressPage, ReportsPage, DocumentsPage, NotificationsPage } from './pages';
 import { ApprovalsPage } from './Review';
@@ -29,7 +30,7 @@ function Join() {
 }
 function Gate({ title, tone = 'bad', body }: { title: string; tone?: 'ok' | 'bad'; body?: string }) {
   const ar = useUI((s) => s.lang) === 'ar';
-  return (<div className="grid min-h-screen place-items-center bg-bg p-6 text-ink"><div className="w-full max-w-md space-y-3 rounded-card border border-line bg-surface p-6 text-center"><Globe className="mx-auto text-brand" size={28} /><h1 className="text-lg font-semibold" data-testid="portal-gate">{title}</h1>{body && <p className="text-sm text-muted">{body}</p>}
+  return (<div className="grid min-h-screen place-items-center bg-bg p-6 text-ink"><div className="w-full max-w-md space-y-3 rounded-card border border-line bg-surface p-6 text-center"><div className="flex justify-center"><BrandLogo size="lg" /></div><h1 className="text-lg font-semibold" data-testid="portal-gate">{title}</h1>{body && <p className="text-sm text-muted">{body}</p>}
     {tone === 'bad' && <p className="rounded-btn bg-warning/10 p-2 text-xs">{ar ? 'نسخة تجريبية: الدخول بدعوة من مدير الحساب. في الإنتاج هيوصلك رابط دخول على الإيميل (Supabase Auth).' : 'Demo build: sign in with an invitation from your account manager. In production a sign-in link is emailed (Supabase Auth).'}</p>}</div></div>);
 }
 
@@ -47,7 +48,7 @@ export default function PortalApp() {
             {preview && <div className="flex items-center justify-between gap-2 bg-brand px-4 py-1.5 text-xs font-medium text-white"><span className="flex items-center gap-1.5"><Eye size={13} />{ar ? 'معاينة كعميل — للعرض فقط، مفيش موافقات' : 'Previewing as client — view only, no approvals'}</span><Link to={`/c/${clientId}/portal`} onClick={() => setSession(null)} className="underline">{ar ? 'خروج من المعاينة' : 'Exit preview'}</Link></div>}
             <div className="bg-warning/10 px-4 py-1 text-center text-[11px]" data-testid="portal-demo">{ar ? 'نسخة تجريبية — بيانات محلية، والدخول مش أمان إنتاجي' : 'Demo build — local data; sign-in is not production security'}</div>
             <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5">
-              <div className="flex items-center gap-2"><Globe size={18} className="text-brand" /><span className="font-semibold">{String(client?.name ?? '')}</span><span className="text-xs text-muted">{ar ? 'مساحة العميل' : 'Client workspace'}</span></div>
+              <div className="flex items-center gap-2">{typeof client?.logo === 'string' && client.logo.startsWith('data:image/') ? <img src={client.logo} alt="" className="h-8 max-w-[120px] object-contain" data-testid="portal-client-logo" /> : <Globe size={18} className="text-brand" />}<span className="font-semibold">{String(client?.name ?? '')}</span><span className="text-xs text-muted">{ar ? 'مساحة العميل' : 'Client workspace'}</span></div>
               <div className="flex items-center gap-1"><Button variant="ghost" size="icon" aria-label="language" onClick={() => setLang(ar ? 'en' : 'ar')}><Languages size={16} /></Button><Button variant="ghost" size="icon" aria-label="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</Button>
                 <Button variant="ghost" size="sm" onClick={() => { setSession(null); nav(`/portal/${clientId}`); }}><LogOut size={14} />{ar ? 'خروج' : 'Sign out'}</Button></div>
             </header>
@@ -66,6 +67,7 @@ export default function PortalApp() {
                   <Route path="*" element={<Navigate to={`/portal/${clientId}`} replace />} />
                 </Routes></Suspense></main>
             </div>
+            <footer className="border-t border-line bg-surface px-4 py-3 text-center" data-testid="portal-footer"><PoweredBy /></footer>
           </div>);
       })()} />
     </Routes>

@@ -21,7 +21,7 @@ export default function AIPage() {
   return (
     <div className="space-y-4">
       <PageHeader icon={<Sparkles size={20} />} title={t('ai.title')} actions={<><Badge tone="warning">{t('c.demo')}</Badge><Badge tone="info">{t('c.integrationReady')}</Badge></>} />
-      <div role="note" className="rounded-card border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">{t('ai.demo')} {!configured && <b>{t('ai.config')}</b>}</div>
+      <div role="note" className="rounded-card border border-warning/40 bg-warning-soft p-3 text-sm text-warning-ink">{t('ai.demo')} {!configured && <b>{t('ai.config')}</b>}</div>
       <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
         <div className="space-y-4">
           <Card><CardHeader title={t('ai.context')} /><CardBody className="space-y-2 text-sm">

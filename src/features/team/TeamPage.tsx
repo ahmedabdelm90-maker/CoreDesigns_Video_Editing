@@ -30,7 +30,7 @@ export default function TeamPage() {
   return (
     <div className="space-y-4">
       <PageHeader icon={<UsersRound size={20} />} title={t('nav.team')} />
-      <div role="note" className="flex items-start gap-2 rounded-card border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"><ShieldAlert size={18} className="mt-0.5 shrink-0" />{t('tm.warn')}</div>
+      <div role="note" className="flex items-start gap-2 rounded-card border border-warning/40 bg-warning-soft p-3 text-sm text-warning-ink"><ShieldAlert size={18} className="mt-0.5 shrink-0" />{t('tm.warn')}</div>
       <Tabs value={tab} onChange={setTab} items={[{ value: 'members', label: t('tm.members') }, { value: 'workload', label: t('tm.workload') }, { value: 'matrix', label: t('tm.matrix') }]} />
       {tab === 'members' && <CollectionView col="team" module="team" scope="team" />}
       {tab === 'workload' && <div className="space-y-4">
