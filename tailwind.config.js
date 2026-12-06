@@ -32,7 +32,7 @@ export default {
         'gradient-soft': 'var(--gradient-soft)',
         'gradient-dark': 'var(--gradient-dark)',
       },
-      boxShadow: { card: 'var(--shadow-card)' },
+      boxShadow: { card: 'var(--shadow-card)', sm: 'var(--shadow-sm)', md: 'var(--shadow-md)', lg: 'var(--shadow-lg)' },
       borderRadius: { card: '16px', btn: '10px' },
       width: { sidebar: '248px', 'sidebar-collapsed': '72px' },
       height: { header: '64px' },

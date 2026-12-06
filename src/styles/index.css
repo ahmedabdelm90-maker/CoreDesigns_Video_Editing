@@ -38,7 +38,10 @@
   --gradient-primary: linear-gradient(135deg, #743F53 0%, #451851 100%);
   --gradient-soft: linear-gradient(135deg, #FBF8F4 0%, #EFE0CB 70%, #E4C1B3 100%);
   --gradient-dark: linear-gradient(145deg, #211C23 0%, #321D2E 65%, #451851 100%);
-  --shadow-card: 0 1px 2px rgb(33 28 35 / 0.04), 0 4px 16px rgb(33 28 35 / 0.04);
+  --shadow-sm: 0 2px 8px rgba(69, 24, 81, 0.04);
+  --shadow-md: 0 8px 24px rgba(69, 24, 81, 0.07);
+  --shadow-lg: 0 16px 48px rgba(69, 24, 81, 0.10);
+  --shadow-card: var(--shadow-sm);
   /* chart palette */
   --chart-1: #451851; --chart-2: #743F53; --chart-3: #AE6B61; --chart-4: #EFE0CB; --chart-5: #9365A1; --chart-6: #C98F85;
 }
@@ -56,7 +59,9 @@
   --warning: 222 178 96;  --warning-soft: 56 44 22;  --warning-ink: 240 208 148;
   --error: 226 124 122;   --error-soft: 62 30 30;    --error-ink: 245 178 176;
   --info: 140 168 212;    --info-soft: 30 40 58;     --info-ink: 190 208 238;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
 }
 html body, html[dir='rtl'] body, html[dir='ltr'] body { font-family: var(--font-family); }
 button, input, select, textarea { font-family: inherit; }
