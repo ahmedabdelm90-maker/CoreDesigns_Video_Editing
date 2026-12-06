@@ -21,7 +21,8 @@ try:
     if not model:
         sys.exit("مفيش موديل صغير مناسب للتجربة.")
     print("الموديل المجرَّب:", model)
-    kw = {"max_completion_tokens": 200} if model.startswith(("gpt-5", "o")) else {"max_tokens": 30}
+    # gpt-5 models "think" first; minimal reasoning keeps the small token budget for the visible answer
+    kw = {"max_completion_tokens": 100, "reasoning_effort": "minimal"} if model.startswith("gpt-5") else {"max_tokens": 30}
     r = client.chat.completions.create(model=model, messages=[{"role": "user", "content": "قول أهلاً في جملة واحدة"}], **kw)
     print("الرد:", (r.choices[0].message.content or "").strip())
     print("التوكنز — input:", r.usage.prompt_tokens, "| output:", r.usage.completion_tokens)
