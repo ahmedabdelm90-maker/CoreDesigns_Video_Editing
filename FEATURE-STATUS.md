@@ -112,3 +112,12 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | WhatsApp Click-to-Chat (wa.me), preview/edit, templates manager, consent, per-event switches | ✅ | Opening ≠ sent. Cloud API (Mode B): interfaces + signed webhook skeleton only 🔜 |
 | Notification center (email/WhatsApp/in-app), communication history, retry | ✅ | Retry cannot succeed without a provider |
 | Supabase migration + RLS, Edge Functions, SPF/DKIM/DMARC doc | 🧪 prepared, **not applied/deployed/tested** | See API-SPECIFICATION.md for the missing-dependencies list |
+
+## SMART AI Marketing Assistant — Phase 1 (see AI-INTEGRATION.md)
+| Capability | Status |
+|---|---|
+| Supabase Auth (sign up / sign in), `profiles` table + trigger | Implemented (migration 0003 + UI); not yet applied to a live project |
+| `ai-chat` Edge Function (JWT, Claude streaming, limit, usage log) | Implemented; **not deployed / not verified live** |
+| Chat UI: client selector, history, search, streaming, stop, copy, Markdown + tables, source refs | Implemented |
+| Marketing Consultant mode, Egyptian Arabic default | Implemented |
+| Other 5 modes, AI Actions, regenerate, attachments, panel, RAG, memory, credits, admin dashboard | Planned (Phases 2–4) |

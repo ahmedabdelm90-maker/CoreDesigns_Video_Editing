@@ -36,3 +36,7 @@ Browser (Playwright, AR + EN, 0 console errors): full 8-step run (two contacts, 
 **Browser (Playwright, AR; EN + dark + 390px spot checks, 0 console errors):** full scenario — add contact, enable, sections, policy, comm settings, invite link → join → review → feedback → request changes → staff edit → v2 → compare → notification center → templates; staff gate toast when moving to published without approval; bulk approval; direct URL to another client and to a missing content id denied; no horizontal overflow on mobile.
 **Found and fixed during QA:** content titles are bilingual objects (rendered "[object Object]"); published content could be sent for approval; legacy "client approval" stage showed as awaiting the client when no request existed.
 **Not verified:** real email delivery, real WhatsApp opening on a phone, Supabase Auth/RLS (not deployed), scheduler, large-volume performance, screen-reader pass.
+
+## AI assistant — Phase 1
+- Unit tests: `tests/ai-chat.test.ts` (validation, prompt rules, SSE, usage/cost, daily window, message alternation, per-client context isolation) — passing.
+- **Not run:** live deployment, real provider request, RLS check against a live project. Pending the steps in AI-INTEGRATION.md "Phase 1 verification"; results to be pasted here.

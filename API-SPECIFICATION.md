@@ -30,3 +30,8 @@ Meta Business account + verified business, a WhatsApp Business phone number, **M
 
 ### Missing production dependencies (honest list)
 Supabase project + Auth (magic link) · applying and testing the migration/RLS · `portal-decide` and `portal-invite` functions · a verified email provider + domain · reminder scheduler · WhatsApp Business account + approved templates (optional) · storage bucket policies · automated RLS tests (cross-client access, revoked members, expired links).
+
+## POST /functions/v1/ai-chat (Phase 1)
+Headers: `Authorization: Bearer <user JWT>`. Body: `{ conversationId?, clientId, clientName?, message (≤8000), context: { sources: [{id,label,kind}], text (≤24000) }, lang: 'ar'|'en' }`.
+Response: `text/event-stream` — `meta {conversationId, sources}` · `delta {text}`* · `done {status, usage, estCostUsd}` | `error {error}`.
+Errors (JSON): 401 `unauthorized` · 400 `empty_message|message_too_long|context_too_long|client_required|invalid_json` · 404 `conversation_not_found` · 429 `daily_limit_reached {limit, used}` · 502 `provider_error|timeout` · 503 `provider_not_configured`.

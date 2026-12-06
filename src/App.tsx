@@ -51,6 +51,7 @@ class Boundary extends Component<{ children: ReactNode }, { err?: Error }> {
   static getDerivedStateFromError(err: Error) { return { err }; }
   render() { const lang = useUI.getState().lang; return this.state.err ? <ErrorState title={`${translate(lang, 'c.error')}: ${this.state.err.message}`} retry={translate(lang, 'c.retry')} onRetry={() => this.setState({ err: undefined })} /> : this.props.children; }
 }
+import { LoginPage, SignupPage } from '@/features/auth/AuthPages';
 import { FullScreenLoader } from '@/components/brand/BrandLogo';
 
 // Preview builds (sandboxed iframe, no real URL paths) use an in-memory router.
@@ -64,6 +65,7 @@ export default function App() {
         <Suspense fallback={<FullScreenLoader />}>
           <Routes>
             <Route path="portal/:clientId/*" element={<PortalApp />} />
+            <Route path="login" element={<LoginPage />} /><Route path="signup" element={<SignupPage />} />
             <Route element={<AppLayout />}>
               <Route index element={<Dashboard />} />
               <Route path="clients" element={<Clients />} /><Route path="clients/new" element={<NewClient />} /><Route path="clients/new/classic" element={<Wizard />} />
