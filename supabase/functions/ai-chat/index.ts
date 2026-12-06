@@ -118,10 +118,15 @@ Deno.serve(async (req) => {
         }
       } catch (e) { if (ac.signal.aborted && ac.signal.reason === 'client_aborted') status = 'stopped'; else { status = 'error'; errMsg = ac.signal.reason === 'timeout' ? 'timeout' : 'stream_failed'; } }
       clearTimeout(timeout);
+      // Finalize even if the client already disconnected (Stop): keep the runtime alive until usage + answer are saved.
       const cost = estimateCost(usage, price ?? null);
-      if (answer.trim()) await db.from('ai_messages').insert({ conversation_id: conversationId, user_id: userId, role: 'assistant', content: answer, sources, status });
-      await db.from('ai_conversations').update({ updated_at: new Date().toISOString() }).eq('id', conversationId!);
-      await finishUsage({ status: status === 'complete' ? 'ok' : status === 'stopped' ? 'stopped' : 'error', error: errMsg || null, input_tokens: usage.input, output_tokens: usage.output, est_cost_usd: cost });
+      const finalize = (async () => {
+        if (answer.trim()) await db.from('ai_messages').insert({ conversation_id: conversationId, user_id: userId, role: 'assistant', content: answer, sources, status });
+        await db.from('ai_conversations').update({ updated_at: new Date().toISOString() }).eq('id', conversationId!);
+        await finishUsage({ status: status === 'complete' ? 'ok' : status === 'stopped' ? 'stopped' : 'error', error: errMsg || null, input_tokens: usage.input, output_tokens: usage.output, est_cost_usd: cost });
+      })();
+      try { (globalThis as any).EdgeRuntime?.waitUntil(finalize); } catch { /* not on Supabase runtime */ }
+      await finalize;
       try { ctrl.enqueue(enc.encode(status === 'error' ? sse('error', { error: errMsg }) : sse('done', { status, usage, estCostUsd: cost }))); ctrl.close(); } catch { /* client gone */ }
     },
     cancel() { ac.abort('client_aborted'); },

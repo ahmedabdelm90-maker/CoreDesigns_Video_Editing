@@ -39,4 +39,9 @@ Browser (Playwright, AR + EN, 0 console errors): full 8-step run (two contacts, 
 
 ## AI assistant — Phase 1
 - Unit tests: `tests/ai-chat.test.ts` (validation, prompt rules, SSE, usage/cost, daily window, message alternation, per-client context isolation) — passing.
-- **Not run:** live deployment, real provider request, RLS check against a live project. Pending the steps in AI-INTEGRATION.md "Phase 1 verification"; results to be pasted here.
+- **Live verification (2026-12-06, project NASAQ by SMART TOOLS, function `ai-chat` v3, model gpt-5-mini via OpenAI):**
+  - No token → 401; invalid JWT → 401 (gateway). Real user sign-in (Supabase Auth) → AI page.
+  - Real question from the UI with the ELEVEN client context: HTTP 200, streamed answer (first text ≈ 3.9–4.9 s, total ≈ 19–24 s, ≈5.5k chars) citing `[S#]` and listing missing data. Stop button returns control and the row ends as `stopped`.
+  - `ai_usage_log` rows (read as the user via RLS): ok → 8,344 in / 1,564–1,721 out tokens, latency 17–22 s; stopped → tokens null (provider reports usage only at the end). `est_cost_usd` is null because `ai_model_pricing` is empty.
+  - Bugs found and fixed during verification: (1) 42501 permission denied for `service_role` on new tables → `0004_ai_chat_grants.sql`; (2) usage row stayed `pending` after Stop → finalization now runs under `EdgeRuntime.waitUntil`.
+  - Not yet verified: the 30-message daily limit (needs 30 requests), a second user's isolation, `AI_PROVIDER=anthropic`.
