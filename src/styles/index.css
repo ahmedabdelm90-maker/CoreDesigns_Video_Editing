@@ -7,78 +7,96 @@
 @tailwind components;
 @tailwind utilities;
 
-/* SMART TOOLS design tokens — single source of truth (change the identity here).
-   RGB triplets so Tailwind can apply alpha: rgb(var(--x) / <alpha>). */
+/* SMART TOOLS design tokens — single source of truth (change the identity here, nothing else).
+   Plain hex values; Tailwind maps them with color-mix so opacity utilities (bg-primary/10) keep working. */
 :root {
-  --font-family: 'Noto Kufi Arabic', sans-serif;
-  /* named brand tokens */
-  --brand-primary: 69 24 81;      /* #451851 */
-  --brand-secondary: 116 63 83;   /* #743F53 */
-  --brand-accent: 174 107 97;     /* #AE6B61 */
-  --brand-cream: 239 224 203;     /* #EFE0CB */
-  --surface-dark: 33 28 35;       /* #211C23 */
-  --surface-muted: 234 221 237;   /* #EADDED soft purple */
-  /* semantic tokens */
-  --bg: 251 248 244;              /* #FBF8F4 */
-  --surface: 255 255 255;
-  --surface2: 247 242 236;        /* cream-tinted muted surface (table header / hover) */
-  --ink: 33 28 35;                /* #211C23 */
-  --muted: 113 105 113;           /* #716971 */
-  --line: 231 223 216;            /* #E7DFD8 */
-  --brand: 69 24 81;
-  --primary-soft: 234 221 237;
-  --on-primary: 255 255 255;
-  --primary-hover: 88 36 101;
-  /* status (solid / light bg / dark text) */
-  --success: 61 128 87;  --success-soft: 232 242 235; --success-ink: 30 79 51;
-  --warning: 184 135 54; --warning-soft: 250 242 225; --warning-ink: 110 77 20;
-  --error: 185 74 72;    --error-soft: 251 234 233;   --error-ink: 133 40 38;
-  --info: 88 118 163;    --info-soft: 233 239 248;    --info-ink: 47 71 110;
-  /* gradients (selective use only) */
-  --gradient-primary: linear-gradient(135deg, #743F53 0%, #451851 100%);
-  --gradient-soft: linear-gradient(135deg, #FBF8F4 0%, #EFE0CB 70%, #E4C1B3 100%);
+  /* Brand */
+  --brand-primary: #451851;
+  --brand-secondary: #743F53;
+  --brand-accent: #AE6B61;
+  --brand-cream: #EFE0CB;
+  --brand-soft: #EADDED;          /* soft purple: hover / active-tint */
+  --brand-text: #451851;          /* brand colour when used as text/icon on surfaces (lightens in dark mode) */
+  --primary-hover: #582465;
+
+  /* Surfaces */
+  --background: #F8F3EC;
+  --surface: #FFFFFF;
+  --surface-muted: #F0EBE8;
+  --surface-dark: #211C23;
+  --border: #E5DCD4;
+
+  /* Typography */
+  --text-primary: #302630;
+  --text-secondary: #716671;
+  --font-family: "Noto Kufi Arabic", sans-serif;
+
+  /* Semantic: solid / light background / dark text */
+  --success: #26734D;  --success-soft: #E6F1EB;  --success-ink: #164630;
+  --warning: #95621C;  --warning-soft: #F9F0E0;  --warning-ink: #634112;
+  --danger:  #B43A43;  --danger-soft:  #F9E8E9;  --danger-ink:  #7C2128;
+  --info:    #315C92;  --info-soft:    #E6EEF7;  --info-ink:    #213E64;
+
+  /* Gradients (selective use only) */
+  --gradient-brand: linear-gradient(135deg, #451851, #743F53);
+  --gradient-warm: linear-gradient(135deg, #F8F3EC, #EFE0CB);
   --gradient-dark: linear-gradient(145deg, #211C23 0%, #321D2E 65%, #451851 100%);
+
+  /* Radius */
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px;
+
+  /* Spacing */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+
+  /* Layout */
+  --sidebar-width: 260px; --sidebar-collapsed: 72px; --header-height: 72px;
+
+  /* Motion */
+  --transition-fast: 150ms; --transition-normal: 220ms;
+
+  /* Shadows */
   --shadow-sm: 0 2px 8px rgba(69, 24, 81, 0.04);
   --shadow-md: 0 8px 24px rgba(69, 24, 81, 0.07);
   --shadow-lg: 0 16px 48px rgba(69, 24, 81, 0.10);
   --shadow-card: var(--shadow-sm);
-  /* chart palette */
+
+  /* Chart palette */
   --chart-1: #451851; --chart-2: #743F53; --chart-3: #AE6B61; --chart-4: #EFE0CB; --chart-5: #9365A1; --chart-6: #C98F85;
 }
 .dark {
-  --bg: 22 18 24;
-  --surface: 33 28 35;            /* #211C23 */
-  --surface2: 44 36 47;
-  --ink: 245 238 232;
-  --muted: 176 168 176;
-  --line: 62 52 65;
-  --brand: 203 164 214;
-  --primary-soft: 58 36 68;
-  --primary-hover: 130 70 146;
-  --success: 108 189 138; --success-soft: 28 48 37;  --success-ink: 170 224 190;
-  --warning: 222 178 96;  --warning-soft: 56 44 22;  --warning-ink: 240 208 148;
-  --error: 226 124 122;   --error-soft: 62 30 30;    --error-ink: 245 178 176;
-  --info: 140 168 212;    --info-soft: 30 40 58;     --info-ink: 190 208 238;
+  --background: #161218;
+  --surface: #211C23;
+  --surface-muted: #2C242F;
+  --border: #3E3441;
+  --text-primary: #F5EEE8;
+  --text-secondary: #B0A8B0;
+  --brand-text: #CBA4D6;
+  --brand-soft: #3A2444;
+  --primary-hover: #824692;
+  --success: #6CBD8A;  --success-soft: #1C3025;  --success-ink: #AAE0BE;
+  --warning: #DEB260;  --warning-soft: #382C16;  --warning-ink: #F0D094;
+  --danger:  #E27C7A;  --danger-soft:  #3E1E1E;  --danger-ink:  #F5B2B0;
+  --info:    #8CA8D4;  --info-soft:    #1E283A;  --info-ink:    #BED0EE;
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
 }
 html body, html[dir='rtl'] body, html[dir='ltr'] body { font-family: var(--font-family); }
 button, input, select, textarea { font-family: inherit; }
-body { background: rgb(var(--bg)); color: rgb(var(--ink)); font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+body { background: var(--background); color: var(--text-primary); font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4 { line-height: 1.45; }
-.bg-gradient-signature { background: var(--gradient-primary); }
-.bg-gradient-soft { background: var(--gradient-soft); }
+.bg-gradient-signature { background: var(--gradient-brand); }
+.bg-gradient-soft { background: var(--gradient-warm); }
 .bg-gradient-dark { background: var(--gradient-dark); }
-* { border-color: rgb(var(--line)); }
+* { border-color: var(--border); }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 8px; }
-:focus-visible { outline: 2px solid rgb(var(--brand-accent)); outline-offset: 2px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .fade-in { animation: fadeIn .18s ease-out; }
 @keyframes shimmer { 0% { opacity: .5 } 50% { opacity: 1 } 100% { opacity: .5 } }
-.skeleton { background: rgb(var(--line)); animation: shimmer 1.2s infinite; border-radius: 8px; }
+.skeleton { background: var(--border); animation: shimmer 1.2s infinite; border-radius: 8px; }
 
 @media print {
   aside, header, .no-print { display: none !important; }

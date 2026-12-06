@@ -10,7 +10,7 @@ export const Progress = ({ value, className, tone = 'brand' }: { value: number; 
 );
 export const Skeleton = ({ className }: { className?: string }) => <div className={cn('skeleton h-4', className)} aria-hidden />;
 export const Avatar = ({ name, size = 28, color }: { name: string; size?: number; color?: string }) => (
-  <span className="inline-flex shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white" style={{ width: size, height: size, background: color ?? 'rgb(var(--brand-secondary))' }} title={name}>{initials(name)}</span>
+  <span className="inline-flex shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white" style={{ width: size, height: size, background: color ?? 'var(--brand-secondary)' }} title={name}>{initials(name)}</span>
 );
 export function EmptyState({ title, hint, action, onAction, icon }: { title: string; hint?: string; action?: string; onAction?: () => void; icon?: ReactNode }) {
   return (
