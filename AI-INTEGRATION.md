@@ -6,7 +6,7 @@ Status legend: **Implemented** = code + unit tests in the repo · **Deployed/ver
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Real AI chat: Supabase Auth, `ai-chat` Edge Function (JWT-verified, OpenAI by default, streaming), Marketing Consultant only, structured client context (no RAG), conversation history, stop/copy, usage log + hard daily limit | Implemented. **Not yet deployed / not verified against the live provider** (see "Phase 1 verification") |
+| 1 | Real AI chat: Supabase Auth, `ai-chat` Edge Function (JWT-verified, OpenAI by default, streaming), Marketing Consultant only, structured client context (no RAG), conversation history, stop/copy, usage log + hard daily limit | Implemented, **deployed and verified live** on the project (see QA-REPORT.md). Daily limit and second-user isolation still to exercise |
 | 2 | Remaining 5 modes (Business Strategist, Audience Researcher, Creative Strategist, Content Strategist, Performance Analyst), per-mode system prompts/tools/output schemas, OpenAI adapter, AI Actions: structured proposals with preview + per-record edit/reject/approve, server-side authorization, regenerate, attachments, collapsible workspace panel | Planned |
 | 3 | Knowledge base per client, RAG with pgvector (chunking, embeddings, metadata filters, RLS by org/client), AI Memory (verified / user-provided / AI hypothesis / recommendation, review-edit-delete), uploaded documents as untrusted data | Planned |
 | 4 | Credits & subscriptions: monthly/trial allocation, per-user/client/feature usage, provider cost tracking, configurable consumption rules, extra credit purchases, low-balance notifications, plan-based feature access, admin cost dashboard (all limits enforced server-side; no hardcoded prices) | Planned |

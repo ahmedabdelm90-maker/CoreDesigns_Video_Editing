@@ -117,7 +117,7 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | Capability | Status |
 |---|---|
 | Supabase Auth (sign up / sign in), `profiles` table + trigger | Implemented (migration 0003 + UI); not yet applied to a live project |
-| `ai-chat` Edge Function (JWT, OpenAI (gpt-5-mini) streaming, limit, usage log) | Implemented; **not deployed / not verified live** |
+| `ai-chat` Edge Function (JWT, OpenAI (gpt-5-mini) streaming, limit, usage log) | **Deployed and verified live** (real request, stop, usage log); daily limit and cross-user isolation not yet exercised |
 | Chat UI: client selector, history, search, streaming, stop, copy, Markdown + tables, source refs | Implemented |
 | Marketing Consultant mode, Egyptian Arabic default | Implemented |
 | Other 5 modes, AI Actions, regenerate, attachments, panel, RAG, memory, credits, admin dashboard | Planned (Phases 2–4) |
