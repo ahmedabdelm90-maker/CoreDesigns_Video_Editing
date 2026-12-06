@@ -43,6 +43,7 @@ const CatalogImport = L(() => import('@/features/catalog/ui/CatalogImport'));
 const ImportWizard = L(() => import('@/features/brief-import/ImportWizard'));
 const OfferDetail = L(() => import('@/features/offers/OfferDetail'));
 const AI = L(() => import('@/features/ai/AIPage'));
+const Knowledge = L(() => import('@/features/knowledge/KnowledgePage'));
 const Tasks = L(() => import('@/features/production/AgencyTasksPage').then((m) => ({ default: m.AgencyTasksPage })));
 const Approvals = L(() => import('@/features/production/AgencyTasksPage').then((m) => ({ default: m.ApprovalsPage })));
 
@@ -71,7 +72,7 @@ export default function App() {
               <Route path="clients" element={<Clients />} /><Route path="clients/new" element={<NewClient />} /><Route path="clients/new/classic" element={<Wizard />} />
               <Route path="annual-calendar" element={<Calendar mode="global" defaultView="year" />} /><Route path="content-calendar" element={<Calendar mode="global" defaultView="month" />} />
               <Route path="notifications" element={<NotifCenter />} /><Route path="tasks" element={<Tasks />} /><Route path="approvals" element={<Approvals />} /><Route path="performance" element={<Performance />} />
-              <Route path="team" element={<Team />} /><Route path="reports" element={<Reports mode="global" />} /><Route path="settings" element={<Settings />} /><Route path="ai" element={<AI />} />
+              <Route path="team" element={<Team />} /><Route path="reports" element={<Reports mode="global" />} /><Route path="settings" element={<Settings />} /><Route path="ai" element={<AI />} /><Route path="knowledge" element={<Knowledge />} />
               <Route path="c/:clientId" element={<ClientGuard />}>
                 <Route index element={<Navigate to="overview" replace />} />
                 <Route path="portal" element={<PortalAdmin />} /><Route path="overview" element={<Overview />} /><Route path="business" element={<Business />} /><Route path="business/import" element={<ImportWizard />} /><Route path="offers" element={<Offers />} /><Route path="offers/:offerId" element={<OfferDetail />} /><Route path="contracts" element={<Contracts />} /><Route path="catalog" element={<Catalog />} /><Route path="catalog/import" element={<CatalogImport />} /><Route path="audience" element={<Audience />} /><Route path="competitors" element={<Competitors />} />

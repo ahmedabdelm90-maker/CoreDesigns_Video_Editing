@@ -1,6 +1,6 @@
 import { SUPABASE_URL, getSupabase } from '@/lib/supabase';
 
-export interface StreamHandlers { onMeta?: (m: { conversationId: string; sources: { id: string; label: string; kind: string }[] }) => void; onDelta: (t: string) => void; onDone?: (d: { status: string; usage?: { input: number | null; output: number | null }; estCostUsd?: number | null }) => void }
+export interface StreamHandlers { onMeta?: (m: { conversationId: string; sources: { id: string; label: string; kind: string; excerpt?: string; similarity?: number }[] }) => void; onDelta: (t: string) => void; onDone?: (d: { status: string; usage?: { input: number | null; output: number | null }; estCostUsd?: number | null }) => void }
 export class AIError extends Error { constructor(public code: string, public extra?: Record<string, unknown>) { super(code); } }
 
 /** Incremental SSE parser (mirrors the server's format: `event:` + `data:` JSON, blank-line separated). */
@@ -17,7 +17,7 @@ export function createSSE() {
   };
 }
 
-export interface ChatPayload { conversationId?: string; clientId: string; clientName?: string; message: string; context: { sources: { id: string; label: string; kind: string }[]; text: string }; lang: 'ar' | 'en' }
+export interface ChatPayload { conversationId?: string; clientId: string; clientName?: string; message: string; context: { sources: { id: string; label: string; kind: string }[]; text: string }; lang: 'ar' | 'en'; sourceMode?: 'client' | 'kb' | 'kb_client'; docIds?: string[] }
 
 /** Calls the ai-chat Edge Function with the user's JWT and streams the answer. Abort via `signal` (Stop). */
 export async function streamChat(payload: ChatPayload, h: StreamHandlers, signal: AbortSignal) {

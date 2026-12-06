@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Navigate, useLocation, useParams } from 'react-router-dom';
-import { Sparkles, Send, Square, Copy, Check, Plus, Search, Trash2, LogOut, Info } from 'lucide-react';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
+import { Sparkles, Send, Square, Copy, Check, Plus, Search, Trash2, LogOut, Info, BookOpen } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +17,9 @@ import { Markdown } from './Markdown';
 import { buildClientContext, type CtxSource } from './context';
 import { streamChat, AIError } from './stream';
 
-interface Msg { id: string; role: 'user' | 'assistant'; content: string; sources: CtxSource[]; status?: string; pending?: boolean }
+type Src = CtxSource & { excerpt?: string; similarity?: number };
+type Mode = 'client' | 'kb' | 'kb_client';
+interface Msg { id: string; role: 'user' | 'assistant'; content: string; sources: Src[]; status?: string; pending?: boolean }
 interface Conv { id: string; title: string | null; updated_at: string; client_ref: string }
 
 const PROMPTS = {
@@ -48,7 +50,7 @@ export default function AIPage() {
   const client = clients.find((c) => c.id === clientId);
   const ctx = useMemo(() => (clientId ? buildClientContext(db, clientId, lang, { year, month }) : { sources: [], text: '', counts: {} }), [db, clientId, lang, year, month]);
   const [convs, setConvs] = useState<Conv[]>([]); const [convId, setConvId] = useState<string | undefined>(); const [msgs, setMsgs] = useState<Msg[]>([]);
-  const [q, setQ] = useState(''); const [search, setSearch] = useState(''); const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
+  const [mode, setMode] = useState<Mode>('kb_client'); const [q, setQ] = useState(''); const [search, setSearch] = useState(''); const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
   const abort = useRef<AbortController | null>(null); const endRef = useRef<HTMLDivElement>(null);
   const sb = getSupabase();
 
@@ -76,7 +78,7 @@ export default function AIPage() {
     setMsgs((m) => [...m, { id: uid, role: 'user', content: message, sources: [] }, { id: aid, role: 'assistant', content: '', sources: [], pending: true }]);
     const ac = new AbortController(); abort.current = ac; let acc = '';
     try {
-      await streamChat({ conversationId: convId, clientId, clientName: String(client.name ?? ''), message, context: { sources: ctx.sources, text: ctx.text }, lang }, {
+      await streamChat({ conversationId: convId, clientId, clientName: String(client.name ?? ''), message, context: mode === 'kb' ? { sources: [], text: '' } : { sources: ctx.sources, text: ctx.text }, lang, sourceMode: mode }, {
         onMeta: (m) => { setConvId(m.conversationId); setMsgs((x) => x.map((r) => (r.id === aid ? { ...r, sources: m.sources } : r))); },
         onDelta: (d) => { acc += d; setMsgs((x) => x.map((r) => (r.id === aid ? { ...r, content: acc } : r))); },
         onDone: (d) => setMsgs((x) => x.map((r) => (r.id === aid ? { ...r, pending: false, status: d.status } : r))),
@@ -103,7 +105,10 @@ export default function AIPage() {
         <div className="space-y-4">
           <Card><CardHeader title={ar ? 'سياق العميل' : 'Client context'} /><CardBody className="space-y-2 text-sm">
             <Select aria-label={t('c.client')} value={clientId} onChange={(e) => changeClient(e.target.value)} data-testid="ai-client">{clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select>
-            <p className="text-xs text-muted">{ar ? `الفترة: ${year}-${String(month + 1).padStart(2, '0')} · ${ctx.sources.length} سجل هيتبعت كسياق` : `Period: ${year}-${String(month + 1).padStart(2, '0')} · ${ctx.sources.length} records sent as context`}</p>
+            <p className="text-xs text-muted">{mode === 'kb' ? (ar ? 'وضع المكتبة فقط: مفيش بيانات عميل بتتبعت.' : 'Library-only: no client data is sent.') : ar ? `الفترة: ${year}-${String(month + 1).padStart(2, '0')} · ${ctx.sources.length} سجل هيتبعت كسياق` : `Period: ${year}-${String(month + 1).padStart(2, '0')} · ${ctx.sources.length} records sent as context`}</p>
+            <label className="block pt-1 text-xs font-semibold" htmlFor="ai-mode">{ar ? 'مصدر الإجابة' : 'Answer sources'}</label>
+            <Select id="ai-mode" value={mode} onChange={(e) => setMode(e.target.value as Mode)} data-testid="ai-mode" disabled={busy}><option value="kb_client">{ar ? 'المكتبة + بيانات العميل' : 'Library + client data'}</option><option value="kb">{ar ? 'المكتبة فقط' : 'Library only'}</option><option value="client">{ar ? 'بيانات العميل فقط' : 'Client data only'}</option></Select>
+            {mode !== 'client' && <Link to="/knowledge" className="flex items-center gap-1 text-xs text-brand underline"><BookOpen size={12} />{ar ? 'إدارة المكتبة المعرفية' : 'Manage knowledge library'}</Link>}
             <p className="flex gap-1.5 rounded-btn bg-surface2 p-2 text-[11px] text-muted"><Info size={13} className="mt-0.5 shrink-0" />{ar ? 'بيانات الشغل لسه محفوظة محليًا في المتصفح، فالسياق بيتجمّع هنا وبيتبعت للسيرفر كبيانات غير موثوقة. مفيش بيانات عملاء تانيين بتتبعت.' : 'Workspace data is still stored locally in the browser, so context is assembled here and sent to the server as untrusted data. No other client\'s data is sent.'}</p>
           </CardBody></Card>
           <Card><CardHeader title={ar ? 'المحادثات' : 'Conversations'} action={<Button size="sm" variant="outline" onClick={fresh} data-testid="new-chat"><Plus size={13} />{ar ? 'جديدة' : 'New'}</Button>} /><CardBody className="space-y-2">
@@ -119,7 +124,7 @@ export default function AIPage() {
           {msgs.length === 0 && <div className="py-8 text-center"><p className="mb-4 text-sm text-muted">{ar ? 'اسأل عن العميل المختار، أو جرّب واحد من دول:' : 'Ask about the selected client, or try one of these:'}</p>
             <div className="mx-auto flex max-w-xl flex-col gap-2">{PROMPTS[lang].map((p) => <Button key={p} variant="outline" size="sm" className="h-auto justify-start whitespace-normal py-2 text-start" onClick={() => send(p)} disabled={busy}>{p}</Button>)}</div></div>}
           {msgs.map((m) => {
-            const cited = m.role === 'assistant' ? m.sources.filter((s) => m.content.includes(`[${s.id}]`)) : [];
+            const cited = m.role === "assistant" ? m.sources.filter((s) => m.content.includes(`[${s.id}]`)) : [];
             return m.role === 'user'
               ? <div key={m.id} className="ms-auto max-w-[85%] whitespace-pre-wrap rounded-card bg-primary px-3.5 py-2 text-sm text-white" dir="auto">{m.content}</div>
               : <div key={m.id} className="max-w-[95%] rounded-card border border-line bg-surface px-3.5 py-2.5" data-testid="assistant-msg">
@@ -127,7 +132,8 @@ export default function AIPage() {
                 {m.status === 'stopped' && <p className="mt-1 text-[11px] text-warning-ink">{ar ? 'اتوقّف الرد قبل ما يخلص.' : 'Generation stopped before finishing.'}</p>}
                 {!m.pending && m.content && <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2">
                   <CopyBtn text={m.content} ar={ar} />
-                  <span className="text-[11px] text-muted">{cited.length ? (ar ? 'المصادر: ' : 'Sources: ') + cited.map((s) => `${s.id} ${s.label}`).join(' · ') : (ar ? 'مفيش سجلات متذكّرة — رد من معرفة تسويقية عامة' : 'No records cited — general marketing knowledge')}</span></div>}
+                  <span className="text-[11px] text-muted">{cited.length ? (ar ? 'المصادر: ' : 'Sources: ') + cited.map((s) => `${s.id} ${s.label}`).join(' · ') : (ar ? 'مفيش سجلات متذكّرة — رد من معرفة تسويقية عامة' : 'No records cited — general marketing knowledge')}</span>
+                  {cited.filter((s) => s.kind === 'kb' && s.excerpt).map((s) => <details key={s.id} className="w-full rounded-btn bg-surface2 px-2 py-1 text-[11px]" data-testid="kb-source"><summary className="cursor-pointer font-semibold">{s.id} · {s.label}{s.similarity != null ? ` · ${s.similarity.toFixed(2)}` : ''}</summary><p className="mt-1 whitespace-pre-line text-muted" dir="auto">{s.excerpt}</p></details>)}</div>}
               </div>;
           })}
           {err && <p role="alert" className="rounded-btn border border-danger/40 bg-danger-soft p-2.5 text-sm text-danger-ink" data-testid="ai-error">{err}</p>}
