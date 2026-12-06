@@ -1,13 +1,13 @@
-// Edge Function "ai-chat" (Deno) — Phase 1: Marketing Consultant, provider = Anthropic Claude (streaming).
-// Secrets (Supabase Edge Function Secrets, NEVER in the frontend): ANTHROPIC_API_KEY (+ OPENAI_API_KEY reserved for Phase 2).
-// Optional env: AI_MODEL (default claude-sonnet-5-5), AI_MAX_TOKENS (2000), AI_TIMEOUT_MS (60000), AI_RETRIES (2),
+// Edge Function "ai-chat" (Deno) — Phase 1: Marketing Consultant, streaming. Default provider = OpenAI (gpt-5-mini); Anthropic kept behind the same seam.
+// Secrets (Supabase Edge Function Secrets, NEVER in the frontend): OPENAI_API_KEY (default) · ANTHROPIC_API_KEY (only if AI_PROVIDER=anthropic).
+// Optional env: AI_PROVIDER (openai|anthropic, default openai), AI_MODEL (default gpt-5-mini; gpt-5-nano is the cheaper option), AI_MAX_TOKENS (2000), AI_TIMEOUT_MS (60000), AI_RETRIES (2),
 //               AI_DAILY_MESSAGE_LIMIT (30), AI_DAY_OFFSET_MIN (120 = Egypt).
 // Auto-provided by Supabase: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY.
 // Security: verifies the caller's JWT (auth.getUser); conversations are owned by the verified user id (never taken from the body);
 // daily limit + usage log are enforced here, not in the browser; the client-supplied context is wrapped as untrusted data.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { cors, json } from '../_shared/cors.ts';
-import { validateRequest, buildSystemPrompt, buildContextBlock, createSSEParser, readAnthropicEvent, estimateCost, dayStartISO, limitReached, toProviderMessages, HISTORY_LIMIT, type Usage } from '../_shared/ai-core.ts';
+import { validateRequest, buildSystemPrompt, buildContextBlock, createSSEParser, readAnthropicEvent, readOpenAIEvent, estimateCost, dayStartISO, limitReached, toProviderMessages, HISTORY_LIMIT, type Usage } from '../_shared/ai-core.ts';
 
 const env = (k: string, d?: string) => Deno.env.get(k) ?? d;
 const num = (k: string, d: number) => { const n = Number(env(k)); return Number.isFinite(n) && n > 0 ? n : d; };
@@ -16,6 +16,12 @@ const sse = (event: string, data: unknown) => `event: ${event}\ndata: ${JSON.str
 // Provider-independent seam. Phase 1 implements Claude only; OpenAI is added in Phase 2 behind the same interface.
 interface ProviderCall { system: string; messages: { role: 'user' | 'assistant'; content: string }[]; model: string; maxTokens: number; signal: AbortSignal }
 const providers: Record<string, (c: ProviderCall) => Promise<Response>> = {
+  openai: (c) => fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST', signal: c.signal,
+    headers: { authorization: `Bearer ${env('OPENAI_API_KEY')}`, 'content-type': 'application/json' },
+    // gpt-5 models reason first; 'minimal' keeps the token budget for the visible answer.
+    body: JSON.stringify({ model: c.model, stream: true, stream_options: { include_usage: true }, max_completion_tokens: c.maxTokens, ...(c.model.startsWith('gpt-5') ? { reasoning_effort: 'minimal' } : {}), messages: [{ role: 'system', content: c.system }, ...c.messages] }),
+  }),
   anthropic: (c) => fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST', signal: c.signal,
     headers: { 'x-api-key': env('ANTHROPIC_API_KEY')!, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
@@ -35,7 +41,9 @@ Deno.serve(async (req) => {
   const { data: u, error: uerr } = await asUser.auth.getUser(authz.slice(7));
   if (uerr || !u?.user) return json({ error: 'unauthorized' }, 401);
   const userId = u.user.id;
-  if (!env('ANTHROPIC_API_KEY')) return json({ error: 'provider_not_configured' }, 503);
+  const providerName = env('AI_PROVIDER', 'openai')!;
+  const keyName = providerName === 'anthropic' ? 'ANTHROPIC_API_KEY' : 'OPENAI_API_KEY';
+  if (!providers[providerName] || !env(keyName)) return json({ error: 'provider_not_configured' }, 503);
 
   // 2) Validate input.
   let body: unknown; try { body = await req.json(); } catch { return json({ error: 'invalid_json' }, 400); }
@@ -47,7 +55,7 @@ Deno.serve(async (req) => {
   const { count } = await db.from('ai_usage_log').select('id', { count: 'exact', head: true }).eq('user_id', userId).gte('created_at', dayStartISO(new Date(), offset));
   if (limitReached(count ?? 0, limit)) return json({ error: 'daily_limit_reached', limit, used: count ?? 0 }, 429);
 
-  const providerName = 'anthropic', model = env('AI_MODEL', 'claude-sonnet-5-5')!;
+  const model = env('AI_MODEL', providerName === 'anthropic' ? 'claude-sonnet-5-5' : 'gpt-5-mini')!;
   const started = Date.now();
   const { data: usageRow } = await db.from('ai_usage_log').insert({ user_id: userId, client_ref: r.clientId, mode: 'marketing_consultant', provider: providerName, model, status: 'pending' }).select('id').single();
   const usageId = usageRow?.id as string | undefined;
@@ -102,7 +110,7 @@ Deno.serve(async (req) => {
         for (;;) {
           const { done, value } = await reader.read(); if (done) break;
           for (const ev of parse(dec.decode(value, { stream: true }))) {
-            const o = readAnthropicEvent(ev, usage);
+            const o = (providerName === 'anthropic' ? readAnthropicEvent : readOpenAIEvent)(ev, usage);
             if (o.text) { answer += o.text; ctrl.enqueue(enc.encode(sse('delta', { text: o.text }))); }
             if (o.error) { status = 'error'; errMsg = o.error; }
           }

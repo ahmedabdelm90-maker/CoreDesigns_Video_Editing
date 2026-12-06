@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateRequest, buildSystemPrompt, buildContextBlock, createSSEParser, readAnthropicEvent, estimateCost, dayStartISO, limitReached, toProviderMessages, MAX_MESSAGE_CHARS, type Usage } from '../supabase/functions/_shared/ai-core';
+import { validateRequest, buildSystemPrompt, buildContextBlock, createSSEParser, readAnthropicEvent, readOpenAIEvent, estimateCost, dayStartISO, limitReached, toProviderMessages, MAX_MESSAGE_CHARS, type Usage } from '../supabase/functions/_shared/ai-core';
 import { createSSE } from '../src/features/ai/stream';
 import { buildClientContext } from '../src/features/ai/context';
 import { emptyDb } from '../src/features/brief-import/prefill';
@@ -27,6 +27,13 @@ describe('ai-chat core', () => {
     for (let i = 0; i < stream.length; i += 17) for (const ev of parse(stream.slice(i, i + 17))) { const o = readAnthropicEvent(ev, u); if (o.text) text += o.text; }
     expect(text).toBe('أهلا بيك'); expect(u).toEqual({ input: 120, output: 42 });
     expect(readAnthropicEvent({ event: 'error', data: { error: { message: 'boom' } } }, u).error).toBe('boom');
+  });
+  it('parses an OpenAI chat-completions stream (data-only SSE, usage in the last chunk, [DONE] ignored)', () => {
+    const parse = createSSEParser(); const u: Usage = { input: null, output: null }; let text = '';
+    const stream = 'data: {"choices":[{"delta":{"role":"assistant","content":""}}]}\n\ndata: {"choices":[{"delta":{"content":"أهلا"}}]}\n\ndata: {"choices":[{"delta":{"content":" بيك"}}]}\n\ndata: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\ndata: {"choices":[],"usage":{"prompt_tokens":478,"completion_tokens":19}}\n\ndata: [DONE]\n\n';
+    for (let i = 0; i < stream.length; i += 23) for (const ev of parse(stream.slice(i, i + 23))) { const o = readOpenAIEvent(ev, u); if (o.text) text += o.text; }
+    expect(text).toBe('أهلا بيك'); expect(u).toEqual({ input: 478, output: 19 });
+    expect(readOpenAIEvent({ event: 'message', data: { error: { message: 'quota' } } }, u).error).toBe('quota');
   });
   it('frontend SSE parser matches the server format', () => { const p = createSSE(); expect(p('event: delta\ndata: {"text":"a"}\n\nevent: do')).toEqual([{ event: 'delta', data: { text: 'a' } }]); expect(p('ne\ndata: {"status":"complete"}\n\n')[0].event).toBe('done'); });
   it('cost is null when price or tokens are unknown (never 0)', () => {

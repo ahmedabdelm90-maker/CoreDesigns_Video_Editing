@@ -80,6 +80,17 @@ export function readAnthropicEvent(ev: { event: string; data: any }, usage: Usag
   return {};
 }
 
+/** Folds an OpenAI Chat Completions stream chunk (data-only SSE) into text delta / usage. `[DONE]` is ignored by the parser. */
+export function readOpenAIEvent(ev: { event: string; data: any }, usage: Usage): { text?: string; stop?: string; error?: string } {
+  const d = ev.data;
+  if (d?.error) return { error: d.error.message ?? 'provider_error' };
+  if (d?.usage) { usage.input = d.usage.prompt_tokens ?? usage.input; usage.output = d.usage.completion_tokens ?? usage.output; }
+  const ch = d?.choices?.[0];
+  if (ch?.finish_reason) return { stop: ch.finish_reason, text: ch.delta?.content || undefined };
+  const t = ch?.delta?.content;
+  return typeof t === 'string' && t ? { text: t } : {};
+}
+
 /** Estimated cost in USD from per-million-token prices. Unknown price or tokens → null (never 0). */
 export function estimateCost(usage: Usage, price: { input_per_mtok: number | null; output_per_mtok: number | null } | null): number | null {
   if (!price || price.input_per_mtok == null || price.output_per_mtok == null || usage.input == null || usage.output == null) return null;
