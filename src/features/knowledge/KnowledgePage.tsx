@@ -59,7 +59,7 @@ export default function KnowledgePage() {
   };
   const onFiles = async (list: FileList | null) => { if (!list) return; for (const f of Array.from(list)) await ingest(f); if (file.current) file.current.value = ''; };
   const del = async (d: KbDoc) => { if (!window.confirm(ar ? `تمسح "${d.title}" وكل فقراته؟` : `Delete "${d.title}" and all its passages?`)) return; try { await kbCall({ action: 'delete', documentId: d.id }); toast.success(ar ? 'اتمسح' : 'Deleted'); } catch (e) { toast.error(msg(e instanceof KbError ? e.code : 'unexpected')); } reload(); };
-  const search = async () => { if (!q.trim()) return; setSearching(true); try { const r = await kbCall<{ hits: KbHitView[] }>({ action: 'search', query: q, lang }); setHits(r.hits); } catch (e) { toast.error(msg(e instanceof KbError ? e.code : 'unexpected')); } finally { setSearching(false); } };
+  const search = async () => { if (!q.trim()) return; setSearching(true); setHits(null); try { const r = await kbCall<{ hits: KbHitView[] }>({ action: 'search', query: q, lang }); setHits(r.hits); } catch (e) { toast.error(msg(e instanceof KbError ? e.code : 'unexpected')); } finally { setSearching(false); } };
 
   if (!supabaseConfigured) return <div className="space-y-4"><PageHeader icon={<BookOpen size={20} />} title={ar ? 'المكتبة المعرفية' : 'Knowledge library'} /><div role="alert" className="rounded-card border border-warning/40 bg-warning-soft p-4 text-sm text-warning-ink">{ar ? 'Supabase مش متضبط في النسخة دي.' : 'Supabase is not configured in this build.'}</div></div>;
   if (!ready) return <p className="py-10 text-center text-sm text-muted">…</p>;

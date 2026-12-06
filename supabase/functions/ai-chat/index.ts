@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
       const { count: docsReady } = await db.from('kb_documents').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('status', 'ready');
       if (!docsReady) return await shortCircuit(EMPTY_LIBRARY[lang], 'library_empty');
       const e = await embed([r.message]); embTokens = e.tokens;
-      const hits = (await matchChunks(db, e.vectors[0], userId, r.docIds ?? null, num('KB_TOP_K', 6))).filter((h) => h.similarity >= Number(env('KB_MIN_SIM', '0.2')));
+      const hits = (await matchChunks(db, e.vectors[0], userId, r.docIds ?? null, num('KB_TOP_K', 6))).filter((h) => h.similarity >= Number(env('KB_MIN_SIM', '0.1')));
       const kb = buildKbBlock(hits, lang); kbText = kb.text; kbHits = hits.length;
       sources = [...kb.sources as Source[], ...clientSources];
       if (mode === 'kb' && !hits.length) return await shortCircuit(NOT_IN_LIBRARY[lang], 'no_match');

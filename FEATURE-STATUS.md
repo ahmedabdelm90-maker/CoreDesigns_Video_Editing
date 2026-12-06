@@ -121,3 +121,8 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 | Chat UI: client selector, history, search, streaming, stop, copy, Markdown + tables, source refs | Implemented |
 | Marketing Consultant mode, Egyptian Arabic default | Implemented |
 | Other 5 modes, AI Actions, regenerate, attachments, panel, RAG, memory, credits, admin dashboard | Planned (Phases 2–4) |
+
+## Knowledge library for the AI assistant (this update)
+- Page `/knowledge`: upload PDF/DOCX/TXT/MD (drag & drop, real per-batch progress), kind (book/summary/other), list with status, delete with confirmation (chunks cascade + storage object removed), "try searching" box with similarity. Source-mode selector in the assistant (library + client / library only / client only) and expandable source excerpts.
+- Verified live (deployed `kb` v3, `ai-chat` v6, migration 0005): upload of MD/TXT/DOCX/PDF, duplicate rejection, scanned-PDF rejection, search, chat answers in all modes with page citations, "not in the library" short-circuit, delete cascade + storage cleanup, no access without a session. See QA-REPORT.md.
+- NOT verified live: the 20 MB / 50-file limits and the daily embedding budget (unit/code only), a second user's isolation (RLS policies + anonymous access were checked, not a second account), the Anthropic path, very large books (HNSW size on the free-tier DB), Arabic PDFs from generators other than Chromium, OCR (not supported).

@@ -45,3 +45,20 @@ Browser (Playwright, AR + EN, 0 console errors): full 8-step run (two contacts, 
   - `ai_usage_log` rows (read as the user via RLS): ok → 8,344 in / 1,564–1,721 out tokens, latency 17–22 s; stopped → tokens null (provider reports usage only at the end). `est_cost_usd` is null because `ai_model_pricing` is empty.
   - Bugs found and fixed during verification: (1) 42501 permission denied for `service_role` on new tables → `0004_ai_chat_grants.sql`; (2) usage row stayed `pending` after Stop → finalization now runs under `EdgeRuntime.waitUntil`.
   - Not yet verified: the 30-message daily limit (needs 30 requests), a second user's isolation, `AI_PROVIDER=anthropic`.
+
+## Knowledge library (live test 2026-12-06, test account, real OpenAI embeddings)
+| Check | Result |
+|---|---|
+| Upload MD / TXT / DOCX / PDF (Arabic) | ready; chunks stored with section (MD/DOCX) or page (PDF) |
+| Same file twice | rejected (409, "already in the library") |
+| Scanned PDF | rejected with "no extractable text (no OCR)"; no row left behind |
+| Arabic PDF text | extraction fixed (visual→logical order, word-for-word on 4 pages); tashkeel dropped in that layout |
+| Search | server scores equal an independent cosine computed from the stored vectors; relevant 0.14–0.68, unrelated ≤ 0 |
+| Chat `kb` | answers from excerpts with `[K#]` → "title — page"; correct page after page-aware chunking |
+| Question outside the library | "not in the library" with no model call (`model='none'`) |
+| LinkedIn question (topic not covered) | model says the library has nothing on it instead of inventing |
+| `kb_client` / `client` | answer mixes `[K#]` and `[S#]`; costs ≈ $0.01 / $0.0075 per request |
+| Delete a file | chunks 2→0, storage object removed |
+| Access | anonymous: 401 on tables and RPC, empty storage list; signed-in user cannot call `kb_match_chunks` directly |
+Bugs found and fixed during the test: per-glyph PDF items were joined with spaces (letters split); Arabic PDF in visual order was unreadable; the model wrote a wrong page in its own citation (now markers only, labels from the server); fixed similarity threshold 0.2 would have hidden a correct hit at 0.14 (now 0.10); stale search results were shown while a new search ran.
+Not tested: see FEATURE-STATUS.md.

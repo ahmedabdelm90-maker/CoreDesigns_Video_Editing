@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
       if (dupe) return json({ error: 'duplicate', existing: dupe }, 409);
       const { data: doc, error } = await db.from('kb_documents').insert({ user_id: uid, title, kind: KINDS.includes(b.kind) ? b.kind : 'book', file_name: String(b.fileName ?? '').slice(0, 200), mime: String(b.mime ?? '').slice(0, 100), size_bytes: size || null, language: b.language === 'en' ? 'en' : b.language === 'ar' ? 'ar' : null, page_count: Number.isInteger(b.pageCount) ? b.pageCount : null, content_hash: b.contentHash, embedding_model: EMBED_MODEL }).select('id').single();
       if (error || !doc) { console.error('kb_start_failed', error?.code, error?.message); return json({ error: 'server_error', step: 'start', code: error?.code ?? null }, 500); }
-      const path = `${uid}/${doc.id}/${String(b.fileName ?? 'file').replace(/[^\w.\-]+/g, '_').slice(0, 100)}`;
+      const path = `${uid}/${doc.id}/${String(b.fileName ?? 'file').replace(/[^\w.-]+/g, '_').slice(0, 100)}`;
       await db.from('kb_documents').update({ storage_path: path }).eq('id', doc.id);
       return json({ documentId: doc.id, storagePath: path });
     }

@@ -125,14 +125,16 @@ export default function AIPage() {
             <div className="mx-auto flex max-w-xl flex-col gap-2">{PROMPTS[lang].map((p) => <Button key={p} variant="outline" size="sm" className="h-auto justify-start whitespace-normal py-2 text-start" onClick={() => send(p)} disabled={busy}>{p}</Button>)}</div></div>}
           {msgs.map((m) => {
             const cited = m.role === "assistant" ? m.sources.filter((s) => m.content.includes(`[${s.id}]`)) : [];
+            // each [K#] marker is expanded with the title/page from the server's own source record (the model never writes them)
+            const shown = m.role === 'assistant' ? m.content.replace(/\[(K\d+)\]/g, (all, id: string) => { const s = m.sources.find((x) => x.id === id); return s ? `[${id} · ${s.label}]` : all; }) : m.content;
             return m.role === 'user'
               ? <div key={m.id} className="ms-auto max-w-[85%] whitespace-pre-wrap rounded-card bg-primary px-3.5 py-2 text-sm text-white" dir="auto">{m.content}</div>
               : <div key={m.id} className="max-w-[95%] rounded-card border border-line bg-surface px-3.5 py-2.5" data-testid="assistant-msg">
-                {m.content ? <Markdown text={m.content} /> : <span className="text-sm text-muted">{ar ? 'بيفكّر…' : 'Thinking…'}</span>}
+                {m.content ? <Markdown text={shown} /> : <span className="text-sm text-muted">{ar ? 'بيفكّر…' : 'Thinking…'}</span>}
                 {m.status === 'stopped' && <p className="mt-1 text-[11px] text-warning-ink">{ar ? 'اتوقّف الرد قبل ما يخلص.' : 'Generation stopped before finishing.'}</p>}
                 {!m.pending && m.content && <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2">
                   <CopyBtn text={m.content} ar={ar} />
-                  <span className="text-[11px] text-muted">{cited.length ? (ar ? 'المصادر: ' : 'Sources: ') + cited.map((s) => `${s.id} ${s.label}`).join(' · ') : (ar ? 'مفيش سجلات متذكّرة — رد من معرفة تسويقية عامة' : 'No records cited — general marketing knowledge')}</span>
+                  <span className="text-[11px] text-muted">{cited.length ? (ar ? 'المصادر: ' : 'Sources: ') + cited.map((s) => `${s.id} ${s.label}`).join(' · ') : (mode === 'kb' ? (ar ? 'مفيش مصدر من المكتبة اتذكر' : 'No library source cited') : ar ? 'مفيش سجلات متذكّرة — رد من معرفة تسويقية عامة' : 'No records cited — general marketing knowledge')}</span>
                   {cited.filter((s) => s.kind === 'kb' && s.excerpt).map((s) => <details key={s.id} className="w-full rounded-btn bg-surface2 px-2 py-1 text-[11px]" data-testid="kb-source"><summary className="cursor-pointer font-semibold">{s.id} · {s.label}{s.similarity != null ? ` · ${s.similarity.toFixed(2)}` : ''}</summary><p className="mt-1 whitespace-pre-line text-muted" dir="auto">{s.excerpt}</p></details>)}</div>}
               </div>;
           })}

@@ -29,13 +29,17 @@ export function extractMarkdown(text: string, isMd: boolean): Part[] {
   flush(); return parts;
 }
 
+import { normalizeArabicPdfText } from './arabicPdf';
+
 async function extractPdf(buf: ArrayBuffer): Promise<{ parts: Part[]; pageCount: number }> {
   const pdfjs = await import('pdfjs-dist');
   const worker = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url')).default; pdfjs.GlobalWorkerOptions.workerSrc = worker;
   const doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise; const parts: Part[] = [];
   for (let p = 1; p <= doc.numPages; p++) {
     const page = await doc.getPage(p); const tc = await page.getTextContent();
-    const text = tc.items.map((i) => ('str' in i ? i.str + (i.hasEOL ? '\n' : ' ') : '')).join('').replace(/[ \t]+\n/g, '\n').replace(/[ ]{2,}/g, ' ').trim();
+    // pdf.js already emits the spaces it finds as their own items; adding one per item would split per-glyph PDFs letter by letter.
+    const raw = tc.items.map((i) => ('str' in i ? i.str + (i.hasEOL ? '\n' : '') : '')).join('').replace(/[ \t]+\n/g, '\n').replace(/[ ]{2,}/g, ' ').trim();
+    const text = normalizeArabicPdfText(raw);
     if (text) parts.push({ page: p, text });
   }
   return { parts, pageCount: doc.numPages };

@@ -35,3 +35,11 @@ Supabase project + Auth (magic link) · applying and testing the migration/RLS �
 Headers: `Authorization: Bearer <user JWT>`. Body: `{ conversationId?, clientId, clientName?, message (≤8000), context: { sources: [{id,label,kind}], text (≤24000) }, lang: 'ar'|'en' }`.
 Response: `text/event-stream` — `meta {conversationId, sources}` · `delta {text}`* · `done {status, usage, estCostUsd}` | `error {error}`.
 Errors (JSON): 401 `unauthorized` · 400 `empty_message|message_too_long|context_too_long|client_required|invalid_json` · 404 `conversation_not_found` · 429 `daily_limit_reached {limit, used}` · 502 `provider_error|timeout` · 503 `provider_not_configured`.
+
+## POST /functions/v1/kb (knowledge library)
+JWT required (user id from the verified token; every query is filtered by it). Body `{action, ...}`:
+- `start {title, kind, fileName, mime, sizeBytes, pageCount?, language?, contentHash}` → `{documentId, storagePath}`; errors `quota_docs`, `file_too_large`, `duplicate` (409).
+- `append {documentId, batchIndex, parts:[{page?|section?, text}]}` → chunks + embeds + inserts; idempotent per `batchIndex`; error `daily_embed_budget`.
+- `finish {documentId}` → status `ready` (or `failed`/`no_text`). `abort`/`delete {documentId}` → removes the storage object and the row (chunks cascade).
+- `search {query, lang, docIds?}` → `{hits:[{id,title,locator,similarity,content}]}`.
+`ai-chat` also accepts `sourceMode` (`client`|`kb`|`kb_client`) and `docIds`; the `meta` event lists sources with ids `S#` (client data) and `K#` (library; with `excerpt` and `similarity`).

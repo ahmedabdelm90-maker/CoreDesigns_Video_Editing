@@ -7,6 +7,7 @@ export const EMBED_MODEL = 'text-embedding-3-small';
 export const EMBED_DIMS = 1536;
 export const TARGET_TOKENS = 600;     // chunk size
 export const OVERLAP_TOKENS = 80;     // carried from the previous chunk
+export const PAGE_BREAK_TOKENS = 150;
 export const MAX_TOKENS = 800;        // hard cap per chunk
 export const MAX_BATCH_CHARS = 150_000;
 export const MAX_CHUNKS_PER_DOC = 3000;
@@ -45,10 +46,13 @@ export function chunkParts(parts: Part[]): Chunk[] {
     for (let i = cur.length - 1; i >= 0; i--) { const ut = estTokens(cur[i].text); if (t + ut > OVERLAP_TOKENS) break; keep.unshift(cur[i]); t += ut; }
     cur = keep; tokens = t;
   };
+  let lastPage: number | undefined;
   for (const u of units) {
     const ut = estTokens(u.text);
     if (tokens + ut > TARGET_TOKENS && fresh > 0) { flush(); fresh = 0; }
-    cur.push(u); tokens += ut; fresh++;
+    // a new page starts a new chunk once the current one is substantial, so a citation points to one page, not a range
+    else if (fresh > 0 && u.page != null && lastPage != null && u.page !== lastPage && tokens >= PAGE_BREAK_TOKENS) { flush(); cur = []; tokens = 0; fresh = 0; }
+    cur.push(u); tokens += ut; fresh++; lastPage = u.page ?? lastPage;
   }
   if (fresh > 0) flush(); // never emit a chunk that only repeats the overlap
   return chunks;

@@ -41,3 +41,16 @@ describe('knowledge chunker', () => {
     const d = validateRequest({ clientId: 'c', message: 'hi', sourceMode: 'weird' }); expect(d.ok && d.req.sourceMode).toBe('client');
   });
 });
+
+describe('page-aware chunking', () => {
+  it('starts a new chunk at a page boundary once the chunk is substantial, so one chunk maps to one page', () => {
+    const page = (n: number) => ({ page: n, text: Array.from({ length: 3 }, (_, i) => para(40, `p${n}_${i}_`)).join('\n\n') });
+    const chunks = chunkParts([page(1), page(2), page(3)]);
+    expect(chunks.length).toBeGreaterThanOrEqual(3);
+    expect(chunks.every((c) => c.page_from === c.page_to)).toBe(true);
+  });
+  it('merges tiny pages instead of making one near-empty chunk per page', () => {
+    const chunks = chunkParts([{ page: 1, text: 'سطر قصير.' }, { page: 2, text: 'سطر تاني قصير.' }]);
+    expect(chunks).toHaveLength(1); expect(chunks[0].page_from).toBe(1); expect(chunks[0].page_to).toBe(2);
+  });
+});
