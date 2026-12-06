@@ -59,6 +59,7 @@ Deno.serve(async (req) => {
   const started = Date.now();
   const { data: usageRow } = await db.from('ai_usage_log').insert({ user_id: userId, client_ref: r.clientId, mode: 'marketing_consultant', provider: providerName, model, status: 'pending' }).select('id').single();
   const usageId = usageRow?.id as string | undefined;
+  if (!usageId) console.error('usage_insert_failed');
   const finishUsage = (patch: Record<string, unknown>) => usageId ? db.from('ai_usage_log').update({ ...patch, latency_ms: Date.now() - started }).eq('id', usageId) : Promise.resolve();
 
   // 4) Conversation (owned by the verified user).
@@ -68,7 +69,7 @@ Deno.serve(async (req) => {
     if (!c || c.client_ref !== r.clientId) { await finishUsage({ status: 'error', error: 'conversation_not_found' }); return json({ error: 'conversation_not_found' }, 404); }
   } else {
     const { data: c, error } = await db.from('ai_conversations').insert({ user_id: userId, client_ref: r.clientId, client_name: r.clientName ?? null, mode: 'marketing_consultant', title: r.message.slice(0, 80), provider: providerName, model }).select('id').single();
-    if (error || !c) { await finishUsage({ status: 'error', error: 'conversation_create_failed' }); return json({ error: 'server_error' }, 500); }
+    if (error || !c) { console.error('conversation_create_failed', error?.code, error?.message); await finishUsage({ status: 'error', error: 'conversation_create_failed' }); return json({ error: 'server_error', step: 'conversation_create', code: error?.code ?? null }, 500); }
     conversationId = c.id;
   }
   const { data: hist } = await db.from('ai_messages').select('role,content').eq('conversation_id', conversationId).eq('user_id', userId).order('created_at', { ascending: false }).limit(HISTORY_LIMIT);
