@@ -28,7 +28,7 @@
   ADM.pages.pains = (cx) => {
     const rs = cx.rs; if (!rs.length) return '<div class="empty">لا توجد إجابات مكتملة ضمن الفلاتر الحالية.</div>';
     const fb = A.feedback(rs); const th = A.themeCounts(fb);
-    return C.lowN(rs.length) + '<div class="warnbox">' + ic('alert-triangle') + '<div><b>تنبيه:</b> تكرار المشكلة ليس دليلًا تلقائيًا على شدتها؛ الاستطلاع لا يقيس شدة كل مشكلة بصورة مستقلة (وكل مشارك حدّ اختياره بعدد محدود من المشاكل (الحد الأقصى الحالي 5)).</div></div>' +
+    return C.lowN(rs.length) + '<div class="warnbox">' + ic('alert-triangle') + '<div><b>تنبيه:</b> تكرار المشكلة ليس دليلًا تلقائيًا على شدتها؛ الاستطلاع لا يقيس شدة كل مشكلة بصورة مستقلة (وكل مشارك حدّ اختياره بعدد محدود من المشاكل (الحد الأقصى الحالي 7)).</div></div>' +
       '<div class="g2">' + card('ترتيب المشاكل حسب التكرار', nrow(A.dist(rs, 'q4').n) + ' مجيب', C.rankBars(A.ranked(rs, 'q4'))) + card('الأدوات الحالية المستخدمة', nrow(A.dist(rs, 'q3').n), C.rankBars(A.ranked(rs, 'q3'), { cls: 't2' })) + '</div>' + MCQ +
       '<div class="card mt"><h3>Pain Points Matrix — المشاكل × الشرائح</h3><div class="sub">نسبة من اختار المشكلة داخل كل شريحة. استخدمها لتحديد المشاكل التي تُبنى حولها الـValue Proposition والـMarketing Angles.</div>' + C.heat(A.matrix(rs, 'q4', A.segGroups(), []), { corner: 'المشكلة' }) + '</div>' +
       '<div class="g2"><div class="card"><h3>علاقة المشاكل بعدد العملاء</h3>' + C.heat(A.matrix(rs, 'q4', A.clientGroups(), ['other']), { corner: 'المشكلة' }) + '</div><div class="card"><h3>علاقة المشاكل بالوقت المستهلك أسبوعيًا</h3>' + C.heat(A.matrix(rs, 'q4', A.hoursGroups(), ['other']), { corner: 'المشكلة' }) + '<div class="sticky-sub mt">علاقات ارتباط وليست سببية.</div></div></div>' +

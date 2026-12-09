@@ -3,6 +3,12 @@
   const e = ST.esc; const Pub = (ST.pub = { acts: {} });
   const ic = (n) => '<i data-lucide="' + n + '"></i>';
   const nl2p = (t) => String(t || '').split(/\n\n+/).map((x) => '<p>' + e(x).replace(/\n/g, '<br>') + '</p>');
+  const rich = (t) => String(t || '').split(/\n\n+/).map((b) => { b = b.trim(); const ls = b.split('\n');
+    if (ls.every((l) => l.startsWith('- '))) return '<ul class="ticks">' + ls.map((l) => '<li>' + e(l.slice(2)) + '</li>').join('') + '</ul>';
+    if (b.startsWith('> ')) return '<blockquote class="pull">' + e(b.slice(2)) + '</blockquote>';
+    if (b.startsWith('## ')) return '<h3 class="prod">' + e(b.slice(3)).replace('NASAQ', '<span class="ltr">NASAQ</span>') + '</h3>';
+    if (b.startsWith('** ')) return '<p class="em">' + e(b.slice(3)) + '</p>';
+    return '<p>' + e(b).replace(/\n/g, '<br>') + '</p>'; });
   const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
   const cfg = () => ST.store.published().config;
   const link = () => { try { return location.href.split('#')[0]; } catch (x) { return ''; } };
@@ -114,19 +120,30 @@
     return '<div class="pub">' + top + landing(P, c) + '</div>';
   };
 
+  const TABS = [['ws', 'مساحة العميل', 'briefcase'], ['strat', 'الاستراتيجية والمحتوى', 'target'], ['ai', 'المساعد الذكي', 'sparkles']];
+  const skel = (w) => '<i class="sk" style="width:' + w + '%"></i>';
+  function sysUI(P) {
+    const tab = P.mock || 'ws'; const nav = ['مساحة العميل', 'البريف والبيزنس', 'السوق والمنافسين', 'الجمهور والبرسونا', 'الاستراتيجية', 'المحتوى والتقويم', 'المهام والفريق', 'الموافقات', 'التقارير'];
+    let main = '';
+    if (tab === 'ws') main = '<div class="s-h"><b>عميل تجريبي — اسم البيزنس</b><span class="badge">مساحة مستقلة</span></div><div class="s-cards">' + ['بيانات البيزنس', 'المنتجات والخدمات', 'الجمهور المستهدف', 'المنافسون'].map((x) => '<div class="s-c"><small>' + x + '</small>' + skel(80) + skel(55) + '</div>').join('') + '</div><div class="s-sec"><b>مراحل العمل مع العميل</b><div class="s-steps">' + ['فهم البيزنس', 'التحليل', 'الاستراتيجية', 'التنفيذ', 'المتابعة'].map((x, i) => '<span class="' + (i < 2 ? 'on' : '') + '">' + x + '</span>').join('') + '</div></div>';
+    else if (tab === 'strat') main = '<div class="s-h"><b>خطة المحتوى</b><span class="badge">تقويم تجريبي</span></div><div class="s-cal">' + ['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'].map((d, i) => '<div><small>' + d + '</small>' + (i % 3 === 0 ? '<em class="p1">Reel</em>' : i % 3 === 1 ? '<em class="p2">Post</em>' : '') + (i === 4 ? '<em class="p3">Story</em>' : '') + '</div>').join('') + '</div><div class="s-sec"><b>الموافقات</b>' + [['منشور تعريفي', 'بانتظار العميل'], ['ريل المنتج', 'تمت الموافقة'], ['ستوري العرض', 'مسودة']].map((x) => '<div class="s-row"><span>' + x[0] + '</span><span class="badge ' + (x[1] === 'تمت الموافقة' ? 'ok' : x[1] === 'مسودة' ? 'mute' : 'warn') + '">' + x[1] + '</span></div>').join('') + '</div>';
+    else main = '<div class="s-h"><b>مساعد يفهم سياق هذا العميل</b><span class="badge">AI كطبقة داعمة</span></div><div class="s-chat"><div class="b u">اقترح زوايا تسويقية للمرحلة القادمة بناءً على جمهور العميل.</div><div class="b a"><small>يعتمد على: بريف العميل • الجمهور • المنافسين</small>' + skel(95) + skel(80) + skel(60) + '</div></div><div class="s-in">اكتب سؤالك… (واجهة توضيحية)</div>';
+    return '<h2 class="sec-t">واجهة السيستم</h2><div class="mock"><div class="mh"><i></i><i></i><i></i><span class="ltr">NASAQ</span></div><div class="tabs">' + TABS.map((x) => '<button class="chip ' + (tab === x[0] ? 'on' : '') + '" data-act="pub.mock" data-a="' + x[0] + '">' + ic(x[2]) + ' ' + x[1] + '</button>').join('') + '</div><div class="mb"><div class="ms">' + nav.map((n, i) => '<span class="' + (i === (tab === 'ws' ? 0 : tab === 'strat' ? 5 : 4) ? 'on' : '') + '">' + n + '</span>').join('') + '</div><div class="mc">' + main + '</div></div><div class="mock-cap">تصور مبدئي لواجهة منتج قيد التطوير — البيانات توضيحية وليست من عميل حقيقي، والشكل والخصائص النهائية قد تختلف.</div></div>';
+  }
+  Pub.acts.mock = (el) => { ST.S.pub.mock = el.dataset.a; ST.render(true); };
+
   function landing(P, c) {
-    const t = c.texts; const d = nl2p(t.description); const draft = ST.store.loadDraft(); const resumable = draft && ST.store.getResponse(draft.sessionId) && ST.store.getResponse(draft.sessionId).status !== 'complete';
+    const t = c.texts; const d = rich(t.description); const draft = ST.store.loadDraft(); const resumable = draft && ST.store.getResponse(draft.sessionId) && ST.store.getResponse(draft.sessionId).status !== 'complete';
     const open = c.status === 'open';
     return '<section class="hero"><div class="label">SMART TOOLS<br>' + e(t.label) + '</div><div class="eyebrow">' + e(t.eyebrow) + '</div><h1>' + e(t.headline) + '</h1>' +
-      '<div class="lead">' + d[0] + (d.length > 1 ? '<details class="more"><summary>' + ic('chevrons-down') + ' اقرأ باقي الفكرة</summary><div style="margin-top:10px">' + d.slice(1).join('') + '</div></details>' : '') + '</div>' +
+      '<div class="lead">' + d.slice(0, 4).join('') + (d.length > 4 ? '<details class="more"><summary>' + ic('chevrons-down') + ' اقرأ باقي الفكرة</summary><div style="margin-top:10px">' + d.slice(4).join('') + '</div></details>' : '') + '</div>' +
       '<div class="support">' + e(t.supporting) + '</div>' +
       (open ? '<div class="cta-row"><button class="btn pri" data-act="pub.start">' + ic(resumable ? 'play' : 'arrow-left') + ' ' + (resumable ? 'استكمل من حيث توقفت' : e(t.cta)) + '</button>' + (resumable ? '<button class="btn sec" data-act="pub.start" data-a="fresh">ابدأ من جديد</button>' : '') + '</div>' : '<div class="warnbox mt">' + ic('pause-circle') + '<div>' + e(t.closedMsg) + '</div></div>') +
       '<div class="facts">' + lines(t.facts).map((f) => '<span>' + ic('check') + e(f) + '</span>').join('') + '</div></section>' +
       '<h2 class="sec-t">ثلاث قيم تحكم المنتج</h2><div class="vals"><div class="val"><b>Clarity</b><small>الوضوح</small><p>فهم أعمق لكل بيزنس وبياناته واستراتيجياته.</p></div><div class="val"><b>Control</b><small>السيطرة</small><p>إدارة العملاء والخدمات والمهام داخل منظومة مترابطة.</p></div><div class="val"><b>Growth</b><small>النمو</small><p>بناء أعمال تسويقية منظمة وقابلة للتوسع.</p></div></div>' +
       '<h2 class="sec-t">رحلة العمل داخل المنظومة</h2><div class="flow">' + ['Client Onboarding', 'Business Understanding', 'Market & Competitor Analysis', 'Audience & Personas', 'Marketing Strategy', 'Content & Service Planning', 'Execution & Collaboration', 'Client Management', 'Performance & Improvement'].map((s) => '<div>' + e(s) + '</div>').join('') + '</div>' +
       '<div class="ailayer">' + ic('sparkles') + '<span><b>AI Intelligence</b> — طبقة داعمة ومترابطة مع كل مراحل الرحلة، وليست المنتج بالكامل.</span></div>' +
-      '<div class="mock"><div class="mh"><i></i><i></i><i></i></div><div class="mb"><div class="ms"><span></span><span></span><span></span><span></span><span></span></div><div class="mc"><div></div><div></div><div></div><div class="w"></div><div></div><div></div><div></div></div></div><div class="mock-cap">تصور مبدئي لمنتج قيد التطوير — الشكل والخصائص النهائية قد تختلف.</div></div>' +
-      (open ? '<div class="cta-row"><button class="btn pri" data-act="pub.start">' + e(t.cta) + '</button></div>' : '') +
+      sysUI(P) + (open ? '<div class="cta-row"><button class="btn pri" data-act="pub.start">' + e(t.cta) + '</button></div>' : '') +
       '<div class="foot">SMART TOOLS — Clarity. Control. Growth. • <a href="#" data-act="pub.privacy">سياسة الخصوصية</a></div>';
   }
 

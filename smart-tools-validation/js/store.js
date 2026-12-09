@@ -25,7 +25,11 @@
       if (raw) { try { this.state = JSON.parse(raw); } catch (e) { this.state = null; } }
       if (!this.state) { this.state = fresh(); this.save(); }
       // migration: Q4 max choices 3 → 5 (stored configs from earlier previews)
-      let ch = false; this.configs().forEach((c) => { const q = c.questions.find((x) => x.id === 'q4'); if (q && q.max === 3) { q.max = 5; ch = true; } }); if (ch) this.save();
+      let ch = false; const D = ST.DEFAULT_CONFIG.texts;
+      this.configs().forEach((c) => {
+        const q = c.questions.find((x) => x.id === 'q4'); if (q && (q.max === 3 || q.max === 5)) { q.max = 7; ch = true; }
+        if (c.texts.headline === 'مهارتك التسويقية بنت شغلك… النظام هو اللي هيساعدك تكبّره.') { ['headline', 'description', 'supporting'].forEach((k) => { c.texts[k] = D[k]; }); ch = true; }
+      }); if (ch) this.save();
       return this.state;
     },
     save() { const s = JSON.stringify(this.state); mem = s; if (!lsSet(KEY, s)) persistent = false; },
