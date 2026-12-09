@@ -36,7 +36,7 @@ do $seed$ declare vid uuid; sid uuid; qid uuid; begin
  insert into question_options (question_id,okey,label,is_other,is_exclusive,position) values (qid,'none',$q$لا أستخدم أدوات ثابتة$q$,false,false,6);
  insert into question_options (question_id,okey,label,is_other,is_exclusive,position) values (qid,'other',$q$أخرى$q$,true,false,7);
  select id into sid from survey_sections where version_id=vid and key='s2';
- insert into questions (version_id,section_id,qkey,type,label,required,max_choices,placeholder,scale_labels,position) values (vid,sid,'q4','multi',$q$ما أبرز المشاكل التي تواجهك أثناء العمل مع العملاء؟$q$,true,3,null,null,3) returning id into qid;
+ insert into questions (version_id,section_id,qkey,type,label,required,max_choices,placeholder,scale_labels,position) values (vid,sid,'q4','multi',$q$ما أبرز المشاكل التي تواجهك أثناء العمل مع العملاء؟$q$,true,5,null,null,3) returning id into qid;
  insert into question_options (question_id,okey,label,is_other,is_exclusive,position) values (qid,'brief',$q$عدم الحصول على بريف واضح من العميل$q$,false,false,0);
  insert into question_options (question_id,okey,label,is_other,is_exclusive,position) values (qid,'understand',$q$صعوبة فهم البيزنس بشكل عميق$q$,false,false,1);
  insert into question_options (question_id,okey,label,is_other,is_exclusive,position) values (qid,'scatter',$q$تشتت بيانات العملاء بين أدوات مختلفة$q$,false,false,2);

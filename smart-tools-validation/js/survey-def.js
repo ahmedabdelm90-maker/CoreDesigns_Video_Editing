@@ -54,7 +54,7 @@ window.ST = window.ST || {};
       { id: 'q3', section: 's2', type: 'multi', label: 'ما الأدوات التي تستخدمها حاليًا في إدارة شغلك؟', required: true, enabled: true, max: null, options: [
         o('sheets', 'Excel / Google Sheets'), o('notion', 'Notion'), o('clickup', 'ClickUp / Trello'), o('ai', 'ChatGPT / Claude'), o('whatsapp', 'WhatsApp'),
         o('custom', 'سيستم خاص بالشركة'), o('none', 'لا أستخدم أدوات ثابتة'), o('other', 'أخرى', { other: true })] },
-      { id: 'q4', section: 's2', type: 'multi', label: 'ما أبرز المشاكل التي تواجهك أثناء العمل مع العملاء؟', required: true, enabled: true, max: 3, options: [
+      { id: 'q4', section: 's2', type: 'multi', label: 'ما أبرز المشاكل التي تواجهك أثناء العمل مع العملاء؟', required: true, enabled: true, max: 5, options: [
         o('brief', 'عدم الحصول على بريف واضح من العميل'), o('understand', 'صعوبة فهم البيزنس بشكل عميق'), o('scatter', 'تشتت بيانات العملاء بين أدوات مختلفة'),
         o('research', 'البحث وتحليل السوق والمنافسين'), o('audience', 'تحليل الجمهور وتحديد البرسونا'), o('strategy', 'بناء استراتيجية تسويقية متكاملة'),
         o('ideas', 'استخراج أفكار وزوايا تسويقية جديدة'), o('diagnose', 'تشخيص أسباب ضعف النتائج'), o('tasks', 'تنظيم المهام ومتابعة الفريق'),
