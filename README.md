@@ -1,4 +1,4 @@
-# STRATEGY OS — Marketing & Creative Intelligence
+# NASAQ — نسق · Marketing Business Operating System (an endorsed product of SMART TOOLS; formerly "STRATEGY OS")
 
 Multi-client marketing & creative strategy workspace (front-end demo build **v0.9, review build**).
 React 18 · TypeScript (strict) · Vite · Tailwind · Radix · Recharts · React Router · React Hook Form + Zod · Zustand · localStorage.

@@ -38,7 +38,7 @@ export class PdfWriter {
     this.doc = await PDFDocument.create(); this.doc.registerFontkit(shapingFontkit as never);
     this.regular = await this.doc.embedFont(this.fonts.regular, { subset: false }); this.bold = await this.doc.embedFont(this.fonts.bold, { subset: false });
     this.form = this.doc.getForm();
-    const m = this.model; this.doc.setTitle(m.title); this.doc.setProducer('STRATEGY OS'); this.doc.setCreator('STRATEGY OS'); if (m.meta?.author) this.doc.setAuthor(m.meta.author); if (m.meta?.subject) this.doc.setSubject(m.meta.subject); if (m.meta?.keywords) this.doc.setKeywords(m.meta.keywords.split(/[,;]/).map((x) => x.trim()));
+    const m = this.model; this.doc.setTitle(m.title); this.doc.setProducer('NASAQ'); this.doc.setCreator('NASAQ'); if (m.meta?.author) this.doc.setAuthor(m.meta.author); if (m.meta?.subject) this.doc.setSubject(m.meta.subject); if (m.meta?.keywords) this.doc.setKeywords(m.meta.keywords.split(/[,;]/).map((x) => x.trim()));
     this.doc.setLanguage(m.lang);
     const logo = m.header?.logo; if (logo?.startsWith('data:image/')) { try { const bytes = Uint8Array.from(atob(logo.split(',')[1]), (c) => c.charCodeAt(0)); this.logo = logo.includes('image/png') ? await this.doc.embedPng(bytes) : await this.doc.embedJpg(bytes); } catch { /* unreadable logo is skipped */ } }
     this.newPage();

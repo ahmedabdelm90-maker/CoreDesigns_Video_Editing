@@ -13,5 +13,5 @@ export function useActor(): Actor {
 }
 /** Applies a pure engine function to the store (one persisted write). */
 export function useApply() { const applyDb = useData((s) => s.applyDb); return useCallback((fn: (db: DB) => DB) => applyDb(fn(useData.getState().db)), [applyDb]); }
-export function useBrand(): EmailBrand { const p = useProvider(); return { name: p.commercialName || p.legalName || 'STRATEGY OS', email: p.email, phone: p.phone }; }
+export function useBrand(): EmailBrand { const p = useProvider(); return { name: p.commercialName || p.legalName || 'NASAQ', email: p.email, phone: p.phone }; }
 export const origin = () => (typeof window === 'undefined' ? '' : window.location.origin);

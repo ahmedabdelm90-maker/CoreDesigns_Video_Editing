@@ -45,7 +45,7 @@ export default function ReportsPage({ mode = 'client' }: { mode?: 'client' | 'gl
 
       {base && (
         <article className="space-y-5 rounded-card border border-line bg-surface p-6 print:border-0" data-testid="report">
-          <header className="border-b-2 border-primary pb-3"><p className="text-xs uppercase tracking-widest text-accent">STRATEGY OS · {t('c.demo')}</p><h2 className="mt-1 text-2xl font-bold text-primary dark:text-brand">{base.title}</h2><p className="text-sm text-muted">{t('rp.period')}: {base.period}</p></header>
+          <header className="border-b-2 border-primary pb-3"><p className="text-xs uppercase tracking-widest text-accent">NASAQ · {t('c.demo')}</p><h2 className="mt-1 text-2xl font-bold text-primary dark:text-brand">{base.title}</h2><p className="text-sm text-muted">{t('rp.period')}: {base.period}</p></header>
           <Block title={t('rp.exec')}><Textarea rows={4} value={text('summary', base.summary)} onChange={(e) => setText('summary', e.target.value)} aria-label={t('rp.exec')} /></Block>
           <Block title={t('rp.objectives')}><ul className="list-disc space-y-1 ps-5 text-sm">{base.objectives.length ? base.objectives.map((o, i) => <li key={i}>{o}</li>) : <li className="text-muted">—</li>}</ul></Block>
           <Block title={t('rp.tva')}><div className="space-y-3">{base.tva.map((r) => <div key={r.label}><div className="mb-1 flex justify-between text-sm"><span>{r.label}</span><span className="num text-muted">{r.actual} / {r.target} {r.pct != null && `(${r.pct}%)`}</span></div><Progress value={r.pct ?? 0} tone={r.pct != null && r.pct >= 90 ? 'success' : 'warning'} /></div>)}</div></Block>

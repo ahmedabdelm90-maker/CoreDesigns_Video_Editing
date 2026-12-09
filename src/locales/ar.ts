@@ -1,5 +1,5 @@
 export const ar: Record<string, string> = {
-  'app.name': 'STRATEGY OS', 'app.tagline': 'ذكاء التسويق والإبداع',
+  'app.name': 'نسق', 'app.tagline': 'نظام تشغيل أعمال التسويق',
   'demo.banner': 'مساحة تجريبية — كل البيانات وهمية للعرض فقط ومحفوظة في متصفحك.',
   'nav.agency': 'الوكالة', 'nav.client': 'مساحة العميل',
   'nav.dashboard': 'لوحة التحكم', 'nav.clients': 'العملاء', 'nav.annualCalendar': 'التقويم السنوي', 'nav.globalCalendar': 'تقويم المحتوى',

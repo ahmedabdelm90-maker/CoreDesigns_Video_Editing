@@ -81,7 +81,7 @@ export async function buildDocx(m: DocModel, _o: DocxOptions = {}): Promise<Uint
   const footChildren: Paragraph[] = [...(m.footer?.text ? [para([{ t: m.footer.text }], { align: 'center', size: 16, color: MUTED, after: 0 })] : []), ...(pn ? [pn] : [])];
 
   const doc = new Document({
-    creator: m.meta?.author ?? 'STRATEGY OS', title: m.title, subject: m.meta?.subject, keywords: m.meta?.keywords, description: m.meta?.ref ? `Ref ${m.meta.ref}` : undefined, lastModifiedBy: 'STRATEGY OS',
+    creator: m.meta?.author ?? 'NASAQ', title: m.title, subject: m.meta?.subject, keywords: m.meta?.keywords, description: m.meta?.ref ? `Ref ${m.meta.ref}` : undefined, lastModifiedBy: 'NASAQ',
     customProperties: Object.entries(m.meta?.props ?? {}).map(([name, value]) => ({ name, value })),
     styles: { default: { document: { run: { font: { ascii: FONT, hAnsi: FONT, cs: FONT, eastAsia: FONT }, size: 21, sizeComplexScript: 21 } } } },
     sections: [{

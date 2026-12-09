@@ -22,7 +22,7 @@ export const TEMPLATE_COLUMNS: { key: string; en: string; ar: string; required: 
 const sampleRows = () => [0, 1, 2].map((i) => TEMPLATE_COLUMNS.map((c) => c.sample[i]));
 
 /** CSV template: header + sample rows (instructions are in the Excel file and in the import wizard). */
-export const downloadTemplateCsv = () => downloadBlob('strategy-os-products-template.csv', toCsv([TEMPLATE_COLUMNS.map((c) => c.key), ...sampleRows()]), 'text/csv;charset=utf-8');
+export const downloadTemplateCsv = () => downloadBlob('nasaq-products-template.csv', toCsv([TEMPLATE_COLUMNS.map((c) => c.key), ...sampleRows()]), 'text/csv;charset=utf-8');
 
 /** Excel template: "Products" sheet (header + samples), "Instructions" sheet (required/optional, bilingual). */
 export async function downloadTemplateXlsx(ar: boolean) {
@@ -35,5 +35,5 @@ export async function downloadTemplateXlsx(ar: boolean) {
   ins.addRow([]); ins.addRow([ar ? 'العمود' : 'Column', ar ? 'الاسم العربي' : 'Arabic name', ar ? 'مطلوب؟' : 'Required?', ar ? 'ملاحظات' : 'Notes']).font = { bold: true };
   for (const c of TEMPLATE_COLUMNS) ins.addRow([c.key, c.ar, c.required ? (ar ? 'مطلوب' : 'Required') : (ar ? 'اختياري' : 'Optional'), c.note[ar ? 1 : 0]]);
   ins.getColumn(1).width = 22; ins.getColumn(2).width = 22; ins.getColumn(3).width = 12; ins.getColumn(4).width = 90;
-  const buf = await wb.xlsx.writeBuffer(); downloadBlob('strategy-os-products-template.xlsx', buf, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  const buf = await wb.xlsx.writeBuffer(); downloadBlob('nasaq-products-template.xlsx', buf, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 }

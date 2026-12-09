@@ -1,5 +1,5 @@
 export const en: Record<string, string> = {
-  'app.name': 'STRATEGY OS', 'app.tagline': 'Marketing & Creative Intelligence',
+  'app.name': 'NASAQ', 'app.tagline': 'Marketing Business Operating System',
   'demo.banner': 'Demo workspace — all data is fictional demonstration data stored in your browser only.',
   // nav
   'nav.agency': 'Agency', 'nav.client': 'Client workspace',

@@ -40,7 +40,7 @@ export function MappingStep({ cid, plans, setPlans, platform, onNext, onBack }: 
           </div>
           <div className="overflow-x-auto rounded-card border border-line">
             <table className="w-full min-w-[720px] text-sm">
-              <thead className="bg-surface2 text-xs text-muted"><tr><th className="px-3 py-2 text-start">{bi('Column in file', 'العمود في الملف')}</th><th className="px-3 py-2 text-start">{bi('Sample values', 'قيم من الملف')}</th><th className="px-3 py-2 text-start">{bi('STRATEGY OS field', 'الحقل في STRATEGY OS')}</th><th className="px-3 py-2" /></tr></thead>
+              <thead className="bg-surface2 text-xs text-muted"><tr><th className="px-3 py-2 text-start">{bi('Column in file', 'العمود في الملف')}</th><th className="px-3 py-2 text-start">{bi('Sample values', 'قيم من الملف')}</th><th className="px-3 py-2 text-start">{bi('NASAQ field', 'الحقل في نسق')}</th><th className="px-3 py-2" /></tr></thead>
               <tbody>{cur.sheet.headers.map((h, i) => (
                 <tr key={i} className="border-t border-line align-middle">
                   <td className="px-3 py-1.5 font-medium" dir="auto">{h}</td>

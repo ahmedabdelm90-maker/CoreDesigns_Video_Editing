@@ -30,7 +30,7 @@ function qBlock(q: Question, num: string, lang: 'ar' | 'en'): QBlock {
 
 /** XLSX: structured Question / Answer columns. The ID column (and the hidden _meta sheet) is what the re-import maps on. */
 export async function buildXlsx(sections: GenSection[], o: ExportOpts): Promise<Uint8Array> {
-  const ar = o.lang === 'ar'; const wb = new ExcelJS.Workbook(); wb.creator = o.provider?.name ?? 'STRATEGY OS'; wb.created = new Date();
+  const ar = o.lang === 'ar'; const wb = new ExcelJS.Workbook(); wb.creator = o.provider?.name ?? 'NASAQ'; wb.created = new Date();
   const ws = wb.addWorksheet(ar ? 'الاستبيان' : 'Questionnaire', { views: [{ rightToLeft: ar, state: 'frozen', ySplit: 1 }] });
   const H = ['ID', ar ? 'القسم' : 'Section', '#', ar ? 'السؤال' : 'Question', ar ? 'النوع' : 'Type', ar ? 'إجباري' : 'Required', ar ? 'الخيارات / الصيغة' : 'Options / format', ar ? 'ملاحظات' : 'Help', ar ? 'الإجابة' : 'Answer'];
   ws.columns = [{ width: 18 }, { width: 22 }, { width: 6 }, { width: 50 }, { width: 16 }, { width: 9 }, { width: 38 }, { width: 36 }, { width: 50 }];

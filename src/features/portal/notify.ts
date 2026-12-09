@@ -27,7 +27,7 @@ export interface Skipped { recipientId: string; channel: Channel | 'any'; reason
 export interface PlanResult { db: DB; deliveries: Delivery[]; skipped: Skipped[] }
 export interface PlanCtx { brand: EmailBrand; origin?: string }
 
-export function planNotification(db0: DB, ev: Omit<NotificationEvent, 'id' | 'createdAt' | 'updatedAt'>, ctx: PlanCtx = { brand: { name: 'STRATEGY OS' } }): PlanResult {
+export function planNotification(db0: DB, ev: Omit<NotificationEvent, 'id' | 'createdAt' | 'updatedAt'>, ctx: PlanCtx = { brand: { name: 'NASAQ' } }): PlanResult {
   let db = db0; const out: Delivery[] = []; const skipped: Skipped[] = []; const prefs = prefsOf(db, ev.clientId);
   const existingKeys = new Set((L(db, 'deliveries') as Delivery[]).map((d) => d.key));
   const event: NotificationEvent = { ...ev, id: uid('ne'), createdAt: now() };
