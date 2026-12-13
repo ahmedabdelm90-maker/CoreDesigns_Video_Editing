@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:C;font-weight:400;src:url(cairo-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:C;font-weight:600;src:url(cairo-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:C;font-weight:800;src:url(cairo-arabic-800-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:C;font-weight:400;src:url(cairo-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:C;font-weight:600;src:url(cairo-latin-600-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:C;font-weight:800;src:url(cairo-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+@page{size:A4;margin:0}
+:root{--ink:#16181d;--gold:#c8913a;--sand:#f6f1e9;--mut:#6b6f78}
+*{box-sizing:border-box;margin:0}
+body{font-family:C,sans-serif;color:var(--ink)}
+.p{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff;padding:18mm}
+.dark{background:var(--ink);color:#fff}
+.bar{position:absolute;top:0;right:0;width:10mm;height:100%;background:var(--gold)}
+h1{font-size:46pt;font-weight:800;line-height:1.2}
+h2{font-size:26pt;font-weight:800;margin-bottom:4mm}
+h2:after{content:"";display:block;width:24mm;height:1.6mm;background:var(--gold);margin-top:3mm}
+.gold{color:var(--gold)}
+.mut{color:var(--mut)}
+p{font-size:12.5pt;line-height:1.9}
+.grid{display:grid;gap:6mm}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--sand);border-radius:3mm;padding:6mm;border-top:1.2mm solid var(--gold)}
+.card b{font-size:14pt;display:block;margin-bottom:1.5mm}.card span{font-size:10.5pt;color:var(--mut);line-height:1.7}
+.ph{background:repeating-linear-gradient(45deg,#ece6db,#ece6db 4mm,#f3eee5 4mm,#f3eee5 8mm);border-radius:3mm;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:10.5pt;text-align:center}
+.stat{font-size:30pt;font-weight:800;color:var(--gold);line-height:1}
+.row{display:flex;gap:5mm;align-items:center;margin:5mm 0;font-size:15pt}
+.dot{width:11mm;height:11mm;border-radius:50%;background:var(--gold);flex:none}
+.foot{position:absolute;bottom:10mm;left:18mm;right:28mm;font-size:9pt;color:var(--mut);display:flex;justify-content:space-between}
+</style></head><body>
+
+<!-- 1 cover -->
+<div class="p dark"><div class="bar"></div>
+ <div style="margin:60mm 14mm 0 0">
+  <p class="gold" style="font-size:15pt;font-weight:600">بورتفوليو أعمال</p>
+  <h1>[الاسم الكامل]</h1>
+  <h1 class="gold" style="font-size:30pt;margin-top:3mm">فنّي تشطيبات وديكور</h1>
+  <p style="margin-top:12mm;max-width:120mm;color:#cfd2d8">تشطيب شقق وفيلات ومحلات بدقة في التنفيذ والتزام بالمواعيد.</p>
+ </div>
+ <div class="ph" style="position:absolute;left:18mm;right:28mm;bottom:22mm;height:85mm;background:#23262d;color:#9aa0ab">[صورة غلاف: أفضل شغل ليك]</div>
+</div>
+
+<!-- 2 about -->
+<div class="p"><div class="bar"></div><div style="margin-right:12mm">
+ <h2>نبذة عني</h2>
+ <p style="max-width:150mm">أنا [الاسم]، فنّي تشطيبات بخبرة [عدد] سنة في تنفيذ أعمال التشطيب الكاملة للوحدات السكنية والتجارية. بشتغل على أساس إن الشغل النضيف والالتزام بالمواعيد هو أحسن إعلان، وبتابع كل مرحلة بنفسي من أول الاستلام لحد التسليم.</p>
+ <div class="grid g3" style="margin:12mm 0">
+  <div class="card"><div class="stat">[ + ]</div><span>سنين خبرة</span></div>
+  <div class="card"><div class="stat">[ + ]</div><span>مشروع تم تسليمه</span></div>
+  <div class="card"><div class="stat">[ + ]</div><span>عميل راضي</span></div>
+ </div>
+ <h2 style="font-size:20pt">ليه تختارني؟</h2>
+ <div class="row"><div class="dot"></div>دقة في القياسات والتنفيذ</div>
+ <div class="row"><div class="dot"></div>التزام بموعد التسليم المتفق عليه</div>
+ <div class="row"><div class="dot"></div>خامات مظبوطة وأسعار واضحة من البداية</div>
+ <div class="row"><div class="dot"></div>نضافة الموقع ومتابعة بعد التسليم</div>
+</div><div class="foot"><span>[الاسم]</span><span>٢</span></div></div>
+
+<!-- 3 services -->
+<div class="p"><div class="bar"></div><div style="margin-right:12mm">
+ <h2>خدماتي</h2>
+ <p class="mut" style="margin-bottom:8mm">تشطيب كامل أو أي مرحلة منفردة حسب احتياجك.</p>
+ <div class="grid g2">
+  <div class="card"><b>دهانات وديكورات الحوائط</b><span>معجون، دهانات بلاستيك وزيتي، ورق حائط، تأسيس وتجهيز الأسطح.</span></div>
+  <div class="card"><b>جبس بورد وأسقف</b><span>أسقف معلقة، كرانيش، إضاءة مخفية، ودواليب وفواصل جبس.</span></div>
+  <div class="card"><b>سيراميك وبورسلين</b><span>تركيب أرضيات وحوائط للمطابخ والحمامات بتقطيع ومناسيب مظبوطة.</span></div>
+  <div class="card"><b>رخام وأرضيات</b><span>تركيب رخام وباركيه وأرضيات، مع التلميع والتشطيب النهائي.</span></div>
+  <div class="card"><b>أعمال كهرباء وسباكة</b><span>تأسيس وتمديدات وتركيب نقاط الإنارة والأجهزة الصحية.</span></div>
+  <div class="card"><b>عزل وترميم</b><span>عزل رطوبة وأسطح وحمامات، وترميم الشروخ والتالف.</span></div>
+ </div>
+ <p class="mut" style="margin-top:8mm;font-size:10.5pt">عدّل الخدمات دي حسب تخصصك الفعلي، وامسح اللي مش بتنفذه.</p>
+</div><div class="foot"><span>[الاسم]</span><span>٣</span></div></div>
+
+<!-- 4 works -->
+<div class="p"><div class="bar"></div><div style="margin-right:12mm">
+ <h2>نماذج من أعمالي</h2>
+ <div class="grid g2" style="margin-top:6mm">
+  <div><div class="ph" style="height:62mm">[صورة قبل]</div><p style="font-size:10.5pt">قبل التنفيذ</p></div>
+  <div><div class="ph" style="height:62mm">[صورة بعد]</div><p style="font-size:10.5pt">بعد التنفيذ</p></div>
+ </div>
+ <p style="font-weight:600;margin:2mm 0 4mm">مشروع ١: [نوع الوحدة، المكان، المدة]</p>
+ <div class="grid g3">
+  <div class="ph" style="height:48mm">[صورة]</div><div class="ph" style="height:48mm">[صورة]</div><div class="ph" style="height:48mm">[صورة]</div>
+  <div class="ph" style="height:48mm">[صورة]</div><div class="ph" style="height:48mm">[صورة]</div><div class="ph" style="height:48mm">[صورة]</div>
+ </div>
+ <p style="font-weight:600;margin-top:5mm">مشروع ٢: [نوع الوحدة، المكان، المدة]</p>
+</div><div class="foot"><span>[الاسم]</span><span>٤</span></div></div>
+
+<!-- 5 contact -->
+<div class="p dark"><div class="bar"></div><div style="margin:50mm 14mm 0 0">
+ <h1 style="font-size:36pt">جاهز أبدأ شغلك</h1>
+ <h1 class="gold" style="font-size:36pt">كلمني دلوقتي</h1>
+ <div class="row" style="margin-top:16mm"><div class="dot"></div>رقم الموبايل / واتساب: [01XXXXXXXXX]</div>
+ <div class="row"><div class="dot"></div>المنطقة: [المحافظة / نطاق الشغل]</div>
+ <div class="row"><div class="dot"></div>فيسبوك / إنستجرام: [الحساب]</div>
+ <div class="row"><div class="dot"></div>مواعيد التواصل: [من ... إلى ...]</div>
+ <p style="margin-top:16mm;color:#cfd2d8">المعاينة والتسعير الأولي مجاناً.</p>
+</div></div>
+</body></html>
