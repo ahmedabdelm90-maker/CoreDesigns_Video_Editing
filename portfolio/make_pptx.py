@@ -107,6 +107,17 @@ pic(s,I+'b1.jpg',18,60,79.5,55);pic(s,I+'b4.jpg',102.5,60,79.5,55)
 for i,n in enumerate([2,3,5]): pic(s,I+f'b{n}.jpg',18+i*(52.7+3.3),120,52.7,80)
 for i,n in enumerate([6,7,8]): pic(s,I+f'b{n}.jpg',18+i*(52.7+3.3),205,52.7,50)
 foot(s,7)
+# after
+CAP='تذهيب بورق الذهب، ورسم يدوي، وزخارف وبراويز بدرجات الأخضر والوردي، بعد اكتمال الشغل.'
+s=page();head2(s,'بعد التنفيذ · ذهب وتشطيبات فاخرة',CAP)
+pic(s,I+'c4.jpg',18,60,164,70)
+for i,n in enumerate([2,5,14]): pic(s,I+f'c{n}.jpg',18+i*(52.7+3.3),135,52.7,85)
+for i,n in enumerate([1,3,6]): pic(s,I+f'c{n}.jpg',18+i*(52.7+3.3),225,52.7,40)
+foot(s,8)
+s=page();head2(s,'بعد التنفيذ · أسقف وميداليات مذهّبة',CAP)
+pic(s,I+'c8.jpg',18,60,164,56)
+for i,n in enumerate([7,9,10,11,12,13]): pic(s,I+f'c{n}.jpg',18+(i%2)*84.5,121+(i//2)*49,79.5,44)
+foot(s,9)
 # 8 contact
 s=page(True)
 text(s,32,48,150,30,'عندك مشروع محتاج لمسة فخمة؟',32,WHITE,True)
