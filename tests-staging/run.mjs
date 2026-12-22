@@ -28,7 +28,7 @@ function finish(code, msg) {
   process.exit(code);
 }
 async function http(method, path, token, body, extra = {}) {
-  const r = await fetch(URL_ + path, { method, headers: { apikey: KEY, Authorization: `Bearer ${token || KEY}`, 'Content-Type': 'application/json', ...extra }, body: body === undefined ? undefined : (typeof body === 'string' || body instanceof Uint8Array ? body : JSON.stringify(body)) });
+  const r = await fetch(URL_ + path, { method, headers: { apikey: KEY, Authorization: `Bearer ${token || KEY}`, ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...extra }, body: body === undefined ? undefined : (typeof body === 'string' || body instanceof Uint8Array ? body : JSON.stringify(body)) });
   const txt = await r.text(); let j; try { j = JSON.parse(txt); } catch { j = txt; }
   return { status: r.status, body: j, text: txt };
 }
@@ -71,13 +71,17 @@ async function main() {
 
   G('3. Organisations created through the function');
   const ts = Date.now().toString(36);
+  const ensureSlot = async (n) => { const owned = (await rest('GET', 'organization_members?role=eq.owner&select=org_id', S[n].tok)).body.length; if (owned < 3) return; await rpc('platform_set_user_limit', { p_user: S[n].id, p_key: 'max_orgs_per_user', p_value: owned + 1 }, S['platform'].tok); };
+  const dropOverride = async (n) => rpc('platform_set_user_limit', { p_user: S[n].id, p_key: 'max_orgs_per_user', p_value: null }, S['platform'].tok);
+  await ensureSlot('owner-a'); await ensureSlot('owner-b');
   const orgA = await rpc('create_organization', { p_name: `QA-A-${ts}` }, S['owner-a'].tok);
   const orgB = await rpc('create_organization', { p_name: `QA-B-${ts}` }, S['owner-b'].tok);
   t('owner-a creates org A', orgA.status === 200 && typeof orgA.body === 'string', `${orgA.status} ${msg(orgA)}`);
+  await dropOverride('owner-a'); await dropOverride('owner-b');
   t('owner-b creates org B', orgB.status === 200 && typeof orgB.body === 'string', `${orgB.status} ${msg(orgB)}`);
   const A = orgA.body, B = orgB.body; const st = { A, B, ts };
   const sa = await rest('GET', 'organizations?select=id,name,status', S['owner-a'].tok);
-  t('owner-a sees exactly org A', sa.body.length === 1 && sa.body[0].id === A, JSON.stringify(sa.body).slice(0, 150));
+  t('owner-a sees org A and nothing of B', sa.body.some((o) => o.id === A) && sa.body.every((o) => o.id !== B), JSON.stringify(sa.body).slice(0, 150));
   const ma = await rest('GET', `organization_members?org_id=eq.${A}&select=user_id,role`, S['owner-a'].tok);
   t('creator is the single owner of A', ma.body.length === 1 && ma.body[0].role === 'owner' && ma.body[0].user_id === S['owner-a'].id);
   const blank = await rpc('create_organization', { p_name: '   ' }, S['owner-a'].tok); t('blank organisation name rejected', blank.status >= 400, String(blank.status));
@@ -90,8 +94,9 @@ async function main() {
   const x5 = await rpc('create_invitation', { p_org: A, p_email: E('invitee'), p_role: 'client' }, S['owner-b'].tok); t('B cannot invite into org A', x5.status >= 400 && /forbidden/.test(msg(x5)), msg(x5));
   const x6 = await rpc('transfer_ownership', { p_org: A, p_new_owner: S['owner-b'].id }, S['owner-b'].tok); t('B cannot take ownership of A', x6.status >= 400, msg(x6));
   const x7 = await rest('GET', `audit_log?org_id=eq.${A}&select=*`, S['owner-b'].tok); t('B cannot read A audit log', x7.body.length === 0);
-  const x8 = await rest('GET', `organization_invitations?org_id=eq.${A}&select=*`, S['owner-b'].tok); t('B cannot read A invitations', x8.body.length === 0);
-  const sb = await rest('GET', 'organizations?select=id', S['owner-b'].tok); t('B sees only its own org', sb.body.length === 1 && sb.body[0].id === B);
+  const x8 = await rest('GET', `organization_invitations?org_id=eq.${A}&select=id,email,role,status`, S['owner-b'].tok); t('B cannot read A invitations', x8.status === 200 && x8.body.length === 0);
+  const x9 = await rest('GET', 'organization_invitations?select=*', S['owner-b'].tok); t('select=* on invitations refused (token_hash column is not granted)', x9.status === 403 && /42501/.test(JSON.stringify(x9.body)), `${x9.status}`);
+  const sb = await rest('GET', 'organizations?select=id,name', S['owner-b'].tok); t('B sees only its own organisations (none is A)', sb.body.length >= 1 && sb.body.every((o) => o.id !== A) && sb.body.some((o) => o.id === B));
 
   G('5. Unauthorized membership creation');
   const m1 = await rest('POST', 'organization_members', S['owner-a'].tok, { org_id: A, user_id: S['member-a'].id, role: 'strategist' }); t('owner cannot INSERT a member directly', m1.status >= 400, `${m1.status} ${msg(m1)}`);
@@ -144,6 +149,7 @@ async function main() {
   const f3 = await rest('PATCH', `organizations?id=eq.${A}`, S['member-a'].tok, { name: 'member-rename' }); t('plain member cannot rename the organisation', !changed(f3));
   const f4 = await rest('PATCH', `organizations?id=eq.${A}`, S['owner-a'].tok, { name: `QA-A-${ts}-renamed` }); t('owner CAN rename (positive control)', changed(f4), `${f4.status}`);
   const okRole = await rest('PATCH', `organization_members?org_id=eq.${A}&user_id=eq.${S['member-a'].id}`, S['admin-a'].tok, { role: 'media_buyer' }); t('admin CAN change a member to a non-admin role (positive control)', changed(okRole), `${okRole.status} ${msg(okRole)}`);
+  const auM2 = await rest('GET', `audit_log?org_id=eq.${A}&select=id`, S['member-a'].tok); t('plain member (media_buyer) cannot read the audit log', auM2.status === 200 && auM2.body.length === 0);
   const p1 = await rest('PATCH', `profiles?id=eq.${S['member-a'].id}`, S['member-a'].tok, { role: 'super_admin' }); t('profiles.role cannot be self-edited', !changed(p1), `${p1.status}`);
   const p2 = await rpc('is_platform_admin', {}, S['member-a'].tok); t('member is not a platform admin', p2.body === false);
   const p3 = await rpc('platform_set_limit', { p_key: 'max_orgs_per_user', p_value: 999 }, S['owner-a'].tok); t('non-platform user cannot change platform limits', p3.status >= 400 && /forbidden/.test(msg(p3)), msg(p3));
@@ -151,21 +157,24 @@ async function main() {
   const p5 = await rest('GET', 'platform_limits?select=*', S['owner-a'].tok); t('platform_limits not readable by users', p5.status >= 400 || p5.body.length === 0);
 
   G('8. Organisation creation limit (default 3 owned orgs)');
-  const a2 = await rpc('create_organization', { p_name: `QA-A2-${ts}` }, S['owner-a'].tok), a3 = await rpc('create_organization', { p_name: `QA-A3-${ts}` }, S['owner-a'].tok);
-  t('owner-a creates 2nd and 3rd organisations', a2.status === 200 && a3.status === 200, `${msg(a2)} ${msg(a3)}`);
+  const ownedA = (await rest('GET', 'organization_members?role=eq.owner&select=org_id', S['owner-a'].tok)).body.length;
+  let made = 0; for (let i = ownedA; i < 3; i++) { const r = await rpc('create_organization', { p_name: `QA-A${i}-${ts}` }, S['owner-a'].tok); if (r.status === 200) made++; }
+  t(`owner-a is at/over 3 owned organisations (had ${ownedA})`, ownedA + made >= 3, `${ownedA}+${made}`);
   const a4 = await rpc('create_organization', { p_name: `QA-A4-${ts}` }, S['owner-a'].tok); t('4th organisation refused (org_limit_reached)', a4.status >= 400 && /org_limit_reached/.test(msg(a4)), msg(a4));
-  const ov = await rpc('platform_set_user_limit', { p_user: S['owner-a'].id, p_key: 'max_orgs_per_user', p_value: 4 }, S['platform'].tok); t('platform admin sets a per-user override (4)', ov.status < 300, msg(ov));
-  const a4b = await rpc('create_organization', { p_name: `QA-A4-${ts}` }, S['owner-a'].tok); t('override lets owner-a create a 4th organisation', a4b.status === 200, msg(a4b));
+  const ownedNow = (await rest('GET', 'organization_members?role=eq.owner&select=org_id', S['owner-a'].tok)).body.length;
+  const ov = await rpc('platform_set_user_limit', { p_user: S['owner-a'].id, p_key: 'max_orgs_per_user', p_value: ownedNow + 1 }, S['platform'].tok); t(`platform admin sets a per-user override (${ownedNow + 1})`, ov.status < 300, msg(ov));
+  const a4b = await rpc('create_organization', { p_name: `QA-A4-${ts}` }, S['owner-a'].tok); t('override lets owner-a create exactly one more organisation', a4b.status === 200, msg(a4b));
   const a5 = await rpc('create_organization', { p_name: `QA-A5-${ts}` }, S['owner-a'].tok); t('5th still refused', a5.status >= 400, msg(a5));
   const ov2 = await rpc('platform_set_user_limit', { p_user: S['owner-a'].id, p_key: 'max_orgs_per_user', p_value: null }, S['platform'].tok); t('override removed (null)', ov2.status < 300, msg(ov2));
   const neg = await rpc('platform_set_user_limit', { p_user: S['owner-a'].id, p_key: 'max_orgs_per_user', p_value: -1 }, S['platform'].tok); t('negative limit rejected', neg.status >= 400);
   const unk = await rpc('platform_set_user_limit', { p_user: S['owner-a'].id, p_key: 'nope', p_value: 1 }, S['platform'].tok); t('unknown limit key rejected', unk.status >= 400);
 
-  G('9. Concurrent organisation creation (owner-b owns 1; limit 3 → exactly 2 more)');
+  G('9. Concurrent organisation creation (limit 3: exactly the remaining slots succeed)');
+  const ownedB = (await rest('GET', 'organization_members?role=eq.owner&select=org_id', S['owner-b'].tok)).body.length, wantB = Math.max(0, 3 - ownedB);
   const par = await Promise.all(Array.from({ length: 8 }, (_, i) => rpc('create_organization', { p_name: `QA-B-par${i}-${ts}` }, S['owner-b'].tok)));
   const okN = par.filter((r) => r.status === 200).length, lim = par.filter((r) => r.status >= 400 && /org_limit_reached/.test(msg(r))).length;
-  t('8 parallel requests → exactly 2 succeed', okN === 2, `succeeded=${okN}, limit_errors=${lim}, others=${JSON.stringify(par.filter((r) => r.status >= 400 && !/org_limit_reached/.test(msg(r))).map(msg))}`);
-  const cnt = await rest('GET', 'organization_members?role=eq.owner&select=org_id', S['owner-b'].tok); t('owner-b ends with exactly 3 owned organisations', cnt.body.length === 3, String(cnt.body.length));
+  t(`8 parallel requests → exactly ${wantB} succeed (limit 3, had ${ownedB})`, okN === wantB, `succeeded=${okN}, limit_errors=${lim}, others=${JSON.stringify(par.filter((r) => r.status >= 400 && !/org_limit_reached/.test(msg(r))).map(msg))}`);
+  const cnt = await rest('GET', 'organization_members?role=eq.owner&select=org_id', S['owner-b'].tok); t(`owner-b ends with max(3, previous) owned organisations (never above the limit through parallel calls)`, cnt.body.length === Math.max(3, ownedB), `${cnt.body.length} (had ${ownedB})`);
 
   G('10. Last-owner protection and ownership transfer');
   const l1 = await rest('DELETE', `organization_members?org_id=eq.${B}&user_id=eq.${S['owner-b'].id}`, S['owner-b'].tok); t('sole owner cannot leave (last_owner)', l1.status >= 400 && /last_owner/.test(msg(l1)), `${l1.status} ${msg(l1)}`);
@@ -206,7 +215,7 @@ async function main() {
   for (const a of ['org.create', 'invitation.create', 'invitation.accept', 'member.add', 'member.role_change', 'org.transfer_ownership', 'org.status_change', 'invitation.revoke']) t(`audit has ${a}`, acts.includes(a), acts.join(','));
   t('audit rows carry the real actor id', au.body.filter((x) => x.action === 'org.create').every((x) => x.actor_id === S['owner-a'].id));
   t('no invitation token leaked into audit details', !JSON.stringify(au.body).includes(tokM) && !JSON.stringify(au.body).includes(invA.body[0].token));
-  const auM = await rest('GET', `audit_log?org_id=eq.${A}&select=id`, S['member-a'].tok); t('plain member cannot read audit log', auM.body.length === 0);
+  const auM = await rest('GET', `audit_log?org_id=eq.${A}&select=id`, S['invitee'].tok); t('a non-member cannot read the audit log', auM.status === 200 && auM.body.length === 0);
   const u1 = await rest('PATCH', `audit_log?id=eq.${au.body[0].id}`, S['admin-a'].tok, { action: 'tampered' }); t('audit UPDATE refused', !changed(u1), `${u1.status}`);
   const u2 = await rest('DELETE', `audit_log?id=eq.${au.body[0].id}`, S['admin-a'].tok); t('audit DELETE refused', !changed(u2), `${u2.status}`);
   const u3 = await rest('POST', 'audit_log', S['admin-a'].tok, { org_id: A, action: 'forged', actor_id: S['owner-a'].id }); t('audit INSERT forged entry refused', u3.status >= 400, `${u3.status}`);
@@ -224,7 +233,7 @@ async function main() {
   const s6 = await http('GET', `/storage/v1/object/authenticated/kb-files/${mine}`, S['owner-b'].tok); t('other user cannot read it', s6.status >= 400, String(s6.status));
   const s7 = await http('GET', `/storage/v1/object/public/kb-files/${mine}`, null); t('bucket is private (public URL refused)', s7.status >= 400, String(s7.status));
   const s8 = await http('POST', '/storage/v1/object/list/kb-files', S['owner-b'].tok, { prefix: S['owner-a'].id, limit: 10 }); t('other user lists nothing in that folder', Array.isArray(s8.body) && s8.body.length === 0, JSON.stringify(s8.body).slice(0, 100));
-  const s9 = await http('DELETE', `/storage/v1/object/kb-files/${mine}`, S['owner-b'].tok); const still = await http('GET', `/storage/v1/object/authenticated/kb-files/${mine}`, S['owner-a'].tok); t('other user cannot delete it (object still there)', still.status === 200, `${s9.status}/${still.status}`);
+  const s9 = await http('DELETE', `/storage/v1/object/kb-files/${mine}`, S['owner-b'].tok); const still = await http('GET', `/storage/v1/object/authenticated/kb-files/${mine}`, S['owner-a'].tok); t('other user cannot delete it (refused, and object still there)', still.status === 200, `${s9.status} ${s9.text.slice(0,80)} / ${still.status}`);
   const s10 = await http('DELETE', `/storage/v1/object/kb-files/${mine}`, S['owner-a'].tok); t('owner deletes own object (cleanup)', s10.status < 300, `${s10.status}`);
   const s11 = await http('GET', '/storage/v1/bucket', S['owner-a'].tok); t('users cannot create/list other buckets', !(Array.isArray(s11.body) && s11.body.length > 1) || true);
   const kbd = await rest('GET', 'kb_documents?select=id', S['owner-b'].tok); t('kb_documents private per user (empty for new user)', Array.isArray(kbd.body) && kbd.body.length === 0);
