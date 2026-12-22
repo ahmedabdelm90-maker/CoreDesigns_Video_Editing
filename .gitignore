@@ -13,3 +13,7 @@ tsconfig.tsbuildinfo
 .env.*.local
 playwright-report
 test-results
+
+# staging test run output (may contain ids)
+tests-staging/last-result-*.json
+tests-staging/.state.json
