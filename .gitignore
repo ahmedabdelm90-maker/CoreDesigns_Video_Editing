@@ -8,3 +8,8 @@ coverage
 .preview
 dist-preview
 tsconfig.tsbuildinfo
+.env.staging
+.env.production
+.env.*.local
+playwright-report
+test-results

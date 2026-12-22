@@ -131,3 +131,14 @@ Legend: ✅ Implemented & tested in browser · 🧪 Demo-only (simulated) · �
 - Product renamed to NASAQ — نسق in the UI, documents, exports and README (saved-data storage keys deliberately keep the old `strategy-os:` prefix so existing browser data is not lost).
 - `0006_organizations_roles.sql` written; checked only against a local Postgres emulator (pglite), NOT applied to the real Supabase project.
 - Checkpoint: local git tag `pre-phase09` at 8440783 (pushing the tag was refused by the environment; that commit is on the remote branch).
+
+## Phase 0 — SaaS foundation (branch `feature/phase0-saas-foundation`)
+| Item | Status | Notes |
+|---|---|---|
+| `0007_org_security_revision.sql` (single platform-admin authority, invitations, org limits, ownership transfer, immutable fields, audit hardening, race-safe last-owner) | 🧪 | Checked on pglite + a **real local PostgreSQL 16**; **NOT applied to any Supabase project** (production or staging) |
+| `0001` obsolete portal draft | archived | `supabase/archive/` — never applied, cannot be applied on a real DB |
+| App code (`src/`) | unchanged | No route, module, style or locale changed; data is still localStorage |
+| Playwright E2E (29 tests: smoke, all routes, RTL/LTR, responsive, export, auth pages) | ✅ local | Supabase blocked in the fixture; known UI issue: top-bar overflows ~9–22 px at 768 px width |
+| Backup/verify/restore-test scripts | ✅ on local PostgreSQL | Not run against Supabase; CLI-dependent parts untested |
+| Staging package (`docs/STAGING.md`, `supabase/staging/*.sql`, `.env.staging.example`) | 🔜 prepared | No staging project reference was supplied; nothing deployed |
+| Staging-validated tests (real Supabase stack) | ⛔ blocked | Needs the staging project + approval |

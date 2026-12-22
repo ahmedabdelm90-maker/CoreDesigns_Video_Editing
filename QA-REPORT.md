@@ -62,3 +62,16 @@ Browser (Playwright, AR + EN, 0 console errors): full 8-step run (two contacts, 
 | Access | anonymous: 401 on tables and RPC, empty storage list; signed-in user cannot call `kb_match_chunks` directly |
 Bugs found and fixed during the test: per-glyph PDF items were joined with spaces (letters split); Arabic PDF in visual order was unreadable; the model wrote a wrong page in its own citation (now markers only, labels from the server); fixed similarity threshold 0.2 would have hidden a correct hit at 0.14 (now 0.10); stale search results were shown while a new search ran.
 Not tested: see FEATURE-STATUS.md.
+
+## Phase 0 — quality gates (feature/phase0-saas-foundation)
+| Gate | Before (checkpoint `6800d00`) | After |
+|---|---|---|
+| `tsc --noEmit` | clean | clean |
+| ESLint (`--max-warnings=0`, now also `tests-pg`, `e2e`) | clean | clean |
+| `npm run build` | OK | OK |
+| `npm test` (vitest) | 19 files / 199 tests | **20 files / 213 tests** (199 original untouched + 14 new security groups, ≈190 individual checks) |
+| `npm run test:pg` (real local PostgreSQL 16) | — | 2 files / 8 tests (concurrency + staging SQL scripts) |
+| `npm run e2e` (Playwright, Chromium desktop + Pixel 5) | — | 29 passed |
+Test layers: **unit** (vitest, 199+) · **local DB simulation** (pglite: `db-organizations`, `db-org-security`) · **real local PostgreSQL** (`tests-pg`) · **real Supabase staging**: blocked (no project/approval) · **not implemented**: client-portal authorization, storage-policy, data-migration integrity, Edge Function auth.
+Bug found by the real-PostgreSQL test (invisible to pglite): 0006's last-owner trigger could leave an organization with no owner when two owners left at the same moment → fixed in 0007 (row lock).
+Known UI issue (not changed): at 768 px the top-bar action group overflows the page by ~9 px (Arabic) / ~22 px (English) on `/c/:id/overview`.
