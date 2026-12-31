@@ -8,7 +8,7 @@ from specs import REELS
 
 D = os.path.dirname(os.path.abspath(__file__))
 INSTR = "تكلم باللهجة المصرية العامية الطبيعية زي صانع محتوى مصري محترف بيشرح بيزنس على ريلز. نبرة واثقة ودافية وحماسية بشكل هادي، إيقاع سريع شوية، وقفات قصيرة عند النقط، وتأكيد على الأرقام."
-ORD = {2: 'التاني', 3: 'التالت', 4: 'الرابع', 5: 'الخامس', 6: 'السادس', 7: 'السابع', 8: 'التامن', 9: 'التاسع', 10: 'العاشر', 11: 'الحادي عشر', 12: 'الثاني عشر'}
+ORD = {1: 'الأول', 2: 'التاني', 3: 'التالت', 4: 'الرابع', 5: 'الخامس', 6: 'السادس', 7: 'السابع', 8: 'التامن', 9: 'التاسع', 10: 'العاشر', 11: 'الحادي عشر', 12: 'الثاني عشر'}
 
 def phrases(r):
     out = []
@@ -36,7 +36,7 @@ def voice(n):
     if not os.path.exists(raw):
         audio = post('https://api.openai.com/v1/audio/speech', dict(model='gpt-4o-mini-tts', voice='onyx', input=script_text(r), response_format='wav', instructions=INSTR))
         open(raw, 'wb').write(audio)
-    d = dur(raw); tempo = min(max(1.07, d / 59.0), 1.13)
+    d = dur(raw); tempo = min(max(1.07, d / (79.0 if n == 1 else 59.0)), 1.13)
     out = f'{D}/v/voice{n:02d}.wav'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', f'atempo={tempo:.4f},loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', out], check=True)
     tr = subprocess.check_output(['curl', '-s', 'https://api.openai.com/v1/audio/transcriptions', '-H', 'Authorization: Bearer x', '-F', f'file=@{out}', '-F', 'model=whisper-1', '-F', 'language=ar', '-F', 'response_format=verbose_json', '-F', 'timestamp_granularities[]=word'])
