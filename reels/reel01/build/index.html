@@ -112,13 +112,13 @@ body{font-family:Kufi,sans-serif;font-weight:500;color:var(--i)}
     <div class="sc" id="s5">
       <div class="abs ctr h2" id="s5h" style="top:270px">كل مشكلة.. <span class="u">ليها حل مختلف<i id="s5u"></i></span></div>
       <div class="card" id="c1" style="top:480px"><div class="ic">×</div><span class="chip tag">اتلغى</span><div class="ti">العميل ألغى</div><div class="sb">لما عرف تكلفة الشحن</div><span class="sol" id="sol1">حل 1</span></div>
-      <div class="card" id="c2" style="top:750px"><div class="ic">…</div><span class="chip tag">حالة مفتوحة</span><div class="ti"><div id="c2a">الأوردر اتأكد</div><div id="c2b">ولسه متجهزش</div></div><span class="sol" id="sol2">حل 2</span></div>
+      <div class="card" id="c2" style="top:750px"><div class="ic">…</div><span class="chip tag">حالة مفتوحة</span><div class="ti"><div id="c2a">الأوردر اتأكد</div><div id="c2b">ولسه ماتجهزش</div></div><span class="sol" id="sol2">حل 2</span></div>
       <div class="card" id="c3" style="top:1020px"><div class="ic">!</div><span class="chip tag">حالة مفتوحة</span><div class="ti">الشحنة خرجت</div><div class="sb" id="c3s">أول محاولة تسليم <span class="cop" style="font-weight:800">فشلت</span></div><span class="sol" id="sol3">حل 3</span></div>
     </div>
 
     <!-- S7/S8: journey + funnel -->
     <div class="sc" id="s7">
-      <div class="abs ctr h2" id="j1" style="top:250px">قسّم رحلة العميل<br><span class="u">لمراحل واضحة<i id="j1u"></i></span></div>
+      <div class="abs ctr h2" id="j1" style="top:250px">قسّم رحلة العميل<br><span class="u">لسبع مراحل<i id="j1u"></i></span></div>
       <div class="abs ctr h2" id="j2" style="top:250px">كام عميل <span class="u">وصل<i id="j2u"></i></span><br>لكل مرحلة؟</div>
       <div class="abs ctr h2" id="j3" style="top:250px">وكام واحد <span class="u">كمّل<i id="j3u"></i></span><br>للمرحلة اللي بعدها؟</div>
       <div id="rows"></div>
@@ -143,6 +143,23 @@ body{font-family:Kufi,sans-serif;font-weight:500;color:var(--i)}
       <div class="abs ctr t" id="g2" style="top:345px">المشروحة في دليل «عميلك فين؟»</div>
       <div class="abs" id="cov" style="left:110px;width:860px;top:450px;height:717px;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);border:2px solid rgba(238,223,204,.25)"><img src="../src/cover.jpg" style="width:100%;height:100%;display:block"></div>
       <div class="abs ctr mark" id="g3" style="top:1205px">SMART <em>TOOLS</em></div>
+    </div>
+
+    <!-- S13: open question -->
+    <div class="sc" id="s13">
+      <div class="abs ctr h1" id="n1" style="top:330px">بس السؤال هنا..</div>
+      <div class="abs ctr h2" id="n2" style="top:250px">إزاي <span class="u">بالأرقام<i id="n2u"></i></span> تعرف</div>
+      <div class="abs ctr h2" id="n3" style="top:335px">أي مرحلة بتضيّع منك</div>
+      <div class="abs ctr h2 cop" id="n4" style="top:420px"><span class="u">أكبر عدد<i id="n4u"></i></span> من العملاء؟</div>
+      <div id="qrows"></div>
+      <div class="abs" id="pin" style="left:62px;top:0;width:74px;height:74px;margin-top:-37px;border-radius:50%;background:var(--c);color:var(--i);font-weight:800;font-size:44px;text-align:center;line-height:72px;box-shadow:0 0 0 8px rgba(185,106,75,.25)">؟</div>
+    </div>
+    <!-- S14: next episode -->
+    <div class="sc" id="s14">
+      <div class="abs ctr t" id="x1" style="top:470px">الحلقة الجاية</div>
+      <div class="abs ctr" id="x2" style="top:560px;font-weight:800;font-size:150px;line-height:1.1" dir="ltr">02 <span class="cop">/ 13</span></div>
+      <div class="abs ctr" id="x3" style="top:780px;font-weight:800;font-size:84px;line-height:1.35"><span class="u">هنحسبها مع بعض<i id="x3u"></i></span></div>
+      <div class="abs ctr t" id="x4" style="top:930px">أي مرحلة بتضيّع منك أكبر عدد من العملاء؟</div>
     </div>
 
     <!-- S11: dashboard (name only — real UI footage pending) -->
@@ -274,13 +291,16 @@ const mx = i => 30 + (MW - 60) * i / 6;  // distance from right edge (RTL)
 MAPL.forEach((l, i) => $('mnodes').insertAdjacentHTML('beforeend',
   `<div class="mn" id="mn${i}" style="right:${mx(i)}px"></div><div class="ml" id="ml${i}" style="right:${mx(i)}px">${l}</div>`));
 $('mnodes').insertAdjacentHTML('beforeend', `<div class="mv" id="mv3" style="right:${mx(3)}px">1000</div><div class="mv cop" id="mv6" style="right:${mx(6)}px">500</div>`);
-function hud(t) {
+function hud(t, tn, gi) {
   show('hud', t, 0.15, { dy: -16, dur: .5 });
   // lit level per node: 0 idle, 1 lit ivory, 2 focus copper
   const lv = [0, 0, 0, 0, 0, 0, 0];
   if (t >= 3.68 && t < 12.7) { lv[3] = 1; if (t >= 4.14) lv[6] = 2; }
   if (t >= 12.7 && t < 23.2) { lv[3] = 1; lv[6] = 1; if (t >= 13.5) lv[4] = 2; if (t >= 15.86) lv[5] = 2; if (t >= 18.22) lv[6] = 2; }
   STAGES.forEach(([, at], i) => { if (t >= at - .05 && t >= 23.2) lv[i] = Math.max(lv[i], t < 32.95 && i === STAGES.findLastIndex(s => t >= s[1] - .05) ? 2 : 1); });
+  if (tn >= 40.28) lv.fill(1);
+  if (tn >= 48.66 && tn < 52.64) { lv[gi] = 2; lv[gi + 1] = 2; }
+  if (tn >= 52.64) for (let i = 0; i < 7; i++) if (tn >= 52.9 + i * .12) lv[i] = 2;
   for (let i = 0; i < 7; i++) {
     const n = $('mn' + i), l = $('ml' + i);
     n.style.borderColor = lv[i] === 2 ? '#B96A4B' : lv[i] === 1 ? '#EEDFCC' : 'rgba(238,223,204,.35)';
@@ -292,7 +312,17 @@ function hud(t) {
   show('mv3', t, 3.68, { dy: 8, out: 12.6 }); show('mv6', t, 4.14, { dy: 8, out: 12.6 });
   // progress line: gap 4->7 during S1-4 (dashed feel via copper), full journey later
   const pr = t < 23.2 ? 0 : Math.max(0, ...STAGES.map(([, at], i) => t >= at - .05 ? i : 0)) / 6;
-  $('mprog').style.width = `${(MW - 60) * (t < 26.4 ? 0 : pr)}px`;
+  let w = t < 26.4 ? 0 : pr;
+  if (tn >= 40.28) w = 1;
+  $('mprog').style.width = `${(MW - 60) * w}px`;
+  $('mprog').style.background = tn >= 52.64 ? '#D4906F' : '#B96A4B';
+  $('ep').style.borderColor = tn >= 52.9 ? '#D4906F' : '#B96A4B';
+}
+// ---------- open-question rows ----------
+const QROW0 = 540, QRH = 100;
+for (let i = 0; i < 7; i++) {
+  $('qrows').insertAdjacentHTML('beforeend', `<div class="row" id="qr${i}" style="top:${QROW0 + i * QRH}px;height:82px;left:150px"><div class="fill" id="qf${i}"></div><div class="n" style="top:11px">${i + 1}</div><div class="l" style="top:10px;font-size:36px">${STAGES[i][0]}</div></div>`);
+  if (i < 6) $('qrows').insertAdjacentHTML('beforeend', `<div class="arr" id="ql${i}" style="top:${QROW0 + i * QRH + 71}px;left:150px;font-size:24px;height:34px;line-height:32px">بيضيع كام؟</div>`);
 }
 // ---------- grain ----------
 const gc = $('grain').getContext('2d'); const gimg = gc.createImageData(540, 960);
@@ -312,18 +342,7 @@ function caption(t) {
   box.style.opacity = k; box.style.transform = `translateY(${(1 - eo(P(t, c.start - .02, .15))) * 14}px)`;
 }
 // ---------- main ----------
-window.render = function (t) {
-  // background drift
-  $('glow').style.transform = `translate(${Math.sin(t * .23) * 60}px, ${Math.cos(t * .17) * 80}px)`;
-  $('grain').style.transform = `translate(${(Math.floor(t * 12) % 4) * -3}px, ${(Math.floor(t * 12) % 3) * -3}px)`;
-  // slow camera push per scene + punch on key beats
-  const sc = [[0, 12.9], [12.9, 23.2], [23.2, 38.0], [38.0, 45.1], [45.1, 49.9], [49.9, 55.3], [55.3, 60]];
-  const cur = sc.find(s => t >= s[0] && t < s[1]) || sc[sc.length - 1];
-  let z = 1 + .03 * P(t, cur[0], cur[1] - cur[0]);
-  for (const b of [2.58, 4.14, 11.7, 19.88, 44.3, 56.36]) z += .018 * Math.sin(Math.PI * P(t, b, .35));
-  $('cam').style.transform = `scale(${z})`;
-
-  drawDots(t);
+function renderOld(t, tg) {
   // S1–S4
   scene('s1', t, 0, 12.95);
   show('s1a', t, 0.0, { out: 3.6, pop: 1, sc: .9, dur: .5 });
@@ -361,35 +380,58 @@ window.render = function (t) {
     if (i < 6) show('a' + i, t, 36.5 + i * .15, { pop: 1, sc: .6, dy: 0 });
   });
   show('jnote', t, 34.6);
-  // S9
-  scene('s9', t, 37.95, 45.1);
-  show('o1', t, 37.95, { out: 41.6 }); show('o2', t, 41.66); under('o2u', t, 43.1);
-  show('nw', t, 40.0, { pop: 1, sc: .85 }); show('nwa', t, 41.2, { pop: 1, sc: .85 });
-  const pk = eo(P(t, 40.5, .8)); $('pp').style.strokeDashoffset = 0; $('path').style.opacity = pk;
-  $('pp').setAttribute('d', `M 640 690 C 590 ${690 - 120 * pk}, 490 ${690 - 120 * pk}, ${lerp(640, 440, pk)} 690`);
-  const mg = eio(P(t, 44.3, .5));
-  show('oa', t, 40.1); show('ob', t, 41.3);
-  $('oa').style.transform += ` translateX(${-mg * 275}px)`; $('ob').style.transform += ` translateX(${mg * 275}px)`;
-  $('oa').querySelector('b').textContent = t >= 44.55 ? 'طلب واحد' : 'على الموقع';
-  $('oa').querySelector('span').textContent = t >= 44.55 ? 'الموقع + WhatsApp' : 'نفس العميل';
-  $('ob').style.opacity = parseFloat($('ob').style.opacity) * (1 - P(t, 44.45, .15));
-  show('ocnt', t, 42.38);
-  $('ostrike').style.transform = `scaleX(${eo(P(t, 43.98, .25)) * (t < 44.55 ? 1 : 0)})`;
-  $('ocv').textContent = t >= 44.55 ? '1' : '2';
   // S10
-  scene('s10', t, 45.0, 49.95);
-  show('g1', t, 45.0); under('g1u', t, 46.4); show('g2', t, 46.74);
-  show('cov', t, 47.42, { dur: .6, dy: 80, sc: .9 });
-  show('g3', t, 48.92);
-  // S11
-  scene('s11', t, 49.86, 55.35);
-  show('d0', t, 49.95); show('d1', t, 50.86, { pop: 1, sc: .85 }); under('d1u', t, 51.28);
-  show('d2', t, 51.72); show('d3', t, 52.62); show('d4', t, 53.6); show('d5', t, 54.16, { pop: 1, sc: .85 });
-  // S12
-  scene('s12', t, 55.3, 99);
-  show('e1', t, 55.54); under('e1u', t, 56.62);
-  show('e2', t, 56.88); show('e3', t, 58.4, { pop: 1, sc: .85 }); show('e4', t, 58.7);
-  hud(t);
+  scene('s10', tg, 45.0, 49.95);
+  show('g1', tg, 45.0); under('g1u', tg, 46.4); show('g2', tg, 46.74);
+  show('cov', tg, 47.42, { dur: .6, dy: 80, sc: .9 });
+  show('g3', tg, 48.92);
+}
+
+// ---------- time warp: new voice (v3) -> original scene timings ----------
+// [new time, old time] anchors on matching words
+const A = [[0,0],[1.36,1.36],[2.58,2.58],[3.94,3.68],[4.26,4.14],[5.82,5.22],[7.06,6.5],[7.98,7.3],[9.42,8.8],[10.24,9.58],[10.82,10.16],[11.72,11.16],[12.36,11.7],[13.44,12.78],[14.40,13.5],[15.48,14.2],[16.46,14.96],[17.22,15.86],[17.74,16.34],[18.86,17.42],[19.84,18.22],[20.32,18.68],[21.54,19.88],[22.2,20.62],[24.1,22.3],[24.86,23.28],[26.12,24.38],[27.36,25.94],[28.78,26.52],[29.60,27.64],[30.48,28.70],[31.64,29.70],[33.00,30.82],[33.88,31.74],[34.50,32.26],[35.46,33.14],[36.94,34.36],[38.04,35.76],[38.88,36.5],[40.25,37.9]];
+const G = [[40.28,45.0],[41.72,46.4],[42.18,46.74],[43.06,47.42],[44.64,48.92],[45.68,49.95]];
+function warp(t, M) {
+  if (t <= M[0][0]) return M[0][1] + (t - M[0][0]);
+  for (let i = 0; i < M.length - 1; i++) if (t <= M[i + 1][0]) return lerp(M[i][1], M[i + 1][1], (t - M[i][0]) / (M[i + 1][0] - M[i][0]));
+  return M[M.length - 1][1] + (t - M[M.length - 1][0]);
+}
+const GAPT = [48.66, 49.0, 49.5, 50.02, 50.46, 50.92];  // pin hops between stages (open loop)
+function renderNew(t) {
+  // S13: the open question
+  scene('s13', t, 45.65, 52.75);
+  show('n1', t, 45.7, { out: 46.5 });
+  show('n2', t, 46.66); under('n2u', t, 47.36);
+  show('n3', t, 48.66); show('n4', t, 50.46, { pop: 1, sc: .85 }); under('n4u', t, 51.4);
+  for (let i = 0; i < 7; i++) {
+    show('q' + 'r' + i, t, 45.9 + i * .07, { dy: 20 });
+    $('qf' + i).style.transform = `scaleX(${FILL[i] * eo(P(t, 46.3 + i * .08, .5))})`;
+    if (i < 6) show('ql' + i, t, GAPT[i], { pop: 1, sc: .5, dy: 0 });
+  }
+  // pin hops gap to gap, then keeps scanning (no answer yet: it's the next episode)
+  let gi = 0; GAPT.forEach((g, i) => { if (t >= g) gi = i; });
+  const hop = eo(P(t, GAPT[gi], .25));
+  const prevY = QROW0 + (Math.max(0, gi - 1) + 1) * QRH - 8, curY = QROW0 + (gi + 1) * QRH - 8;
+  $('pin').style.opacity = eo(P(t, 48.5, .3));
+  $('pin').style.transform = `translateY(${gi === 0 ? curY : lerp(prevY, curY, hop)}px) scale(${1 + .15 * Math.sin(Math.PI * P(t, GAPT[gi], .3))})`;
+  // S14: next episode card
+  scene('s14', t, 52.64, 99);
+  show('x1', t, 52.74); show('x2', t, 52.96, { pop: 1, sc: .7 }); show('x3', t, 53.3); under('x3u', t, 53.9); show('x4', t, 53.7);
+  return gi;
+}
+window.render = function (t) {
+  const ta = warp(t, A), tg = warp(t, G);
+  $('glow').style.transform = `translate(${Math.sin(t * .23) * 60}px, ${Math.cos(t * .17) * 80}px)`;
+  $('grain').style.transform = `translate(${(Math.floor(t * 12) % 4) * -3}px, ${(Math.floor(t * 12) % 3) * -3}px)`;
+  const sc = [[0, 13.4], [13.4, 24.8], [24.8, 40.3], [40.3, 45.7], [45.7, 52.64], [52.64, 56]];
+  const cur = sc.find(s => t >= s[0] && t < s[1]) || sc[sc.length - 1];
+  let z = 1 + .03 * P(t, cur[0], cur[1] - cur[0]);
+  for (const b of [2.58, 4.26, 12.36, 21.54, 50.46, 52.96]) z += .018 * Math.sin(Math.PI * P(t, b, .35));
+  $('cam').style.transform = `scale(${z})`;
+  drawDots(ta);
+  renderOld(ta, tg);
+  const gi = renderNew(t);
+  hud(ta, t, gi);
   caption(t);
 };
 window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode())));
