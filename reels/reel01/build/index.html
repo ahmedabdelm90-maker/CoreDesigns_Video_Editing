@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>REEL 01 — عندك ألف أوردر</title>
+<style>
+@font-face{font-family:Kufi;font-weight:500;src:url(fonts/noto-kufi-arabic-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:700;src:url(fonts/noto-kufi-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:800;src:url(fonts/noto-kufi-arabic-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:500;src:url(fonts/noto-kufi-arabic-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Kufi;font-weight:700;src:url(fonts/noto-kufi-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Kufi;font-weight:800;src:url(fonts/noto-kufi-arabic-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{--p:#450257;--d:#120016;--i:#EEDFCC;--c:#B96A4B;--cl:#D4906F}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--d)}
+body{font-family:Kufi,sans-serif;font-weight:500;color:var(--i)}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(1200px 1100px at 50% 38%,#3a0a4a 0%,#25052f 45%,#120016 100%)}
+#glow{position:absolute;width:1400px;height:1400px;left:-160px;top:-100px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(185,106,75,.14),rgba(185,106,75,0));}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay}
+#vig{position:absolute;inset:0;background:radial-gradient(1100px 1500px at 50% 45%,rgba(0,0,0,0) 55%,rgba(8,0,10,.55) 100%)}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+#dots{position:absolute;left:0;top:0}
+.sc{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.ctr{left:90px;right:90px;text-align:center}
+.h1{font-weight:800;font-size:74px;line-height:1.35}
+.h2{font-weight:700;font-size:56px;line-height:1.4}
+.t{font-weight:500;font-size:44px;line-height:1.5;color:rgba(238,223,204,.86)}
+.small{font-weight:500;font-size:30px;color:rgba(238,223,204,.7)}
+.u{position:relative;display:inline-block}
+.u>i{position:absolute;right:0;bottom:-6px;height:10px;width:100%;background:var(--c);border-radius:6px;transform-origin:right center;transform:scaleX(0)}
+.cop{color:var(--cl)}
+.tag{display:inline-block;border:2px solid rgba(185,106,75,.9);color:var(--cl);border-radius:40px;padding:4px 22px;font-size:28px;font-weight:700}
+.num{font-weight:800;font-size:170px;line-height:1;letter-spacing:-2px;direction:ltr;unicode-bidi:isolate}
+/* stat cards */
+.stat{position:absolute;top:470px;width:420px;height:150px;border-radius:28px;background:rgba(238,223,204,.06);border:2px solid rgba(238,223,204,.14);text-align:center;padding-top:14px}
+.stat b{display:block;font-weight:800;font-size:70px;line-height:1.1;direction:ltr}
+.stat span{font-size:30px;color:rgba(238,223,204,.75)}
+.legend{position:absolute;top:1205px;left:140px;right:140px;display:flex;justify-content:center;gap:60px;font-size:32px}
+.sq{display:inline-block;width:26px;height:26px;border-radius:7px;vertical-align:middle;margin-left:12px}
+/* order cards */
+.card{position:absolute;left:100px;right:100px;height:240px;border-radius:32px;background:linear-gradient(180deg,rgba(238,223,204,.09),rgba(238,223,204,.04));border:2px solid rgba(238,223,204,.16);padding:30px 150px 0 40px}
+.card .ic{position:absolute;right:34px;top:62px;width:96px;height:96px;border-radius:50%;border:3px solid var(--c);color:var(--cl);font-weight:800;font-size:54px;text-align:center;line-height:92px}
+.card .chip{position:absolute;left:34px;top:30px}
+.card .ti{padding-left:200px;font-weight:800;font-size:50px;line-height:1.35}
+.card .sb{padding-left:120px;font-size:36px;color:rgba(238,223,204,.78);margin-top:6px}
+.card .sol{position:absolute;left:34px;bottom:28px;background:var(--c);color:var(--i);border-radius:40px;padding:4px 24px;font-size:30px;font-weight:700}
+/* journey */
+.row{position:absolute;left:100px;right:100px;height:100px;border-radius:24px;background:rgba(238,223,204,.05);border:2px solid rgba(238,223,204,.12);overflow:hidden}
+.row .fill{position:absolute;right:0;top:0;bottom:0;background:linear-gradient(270deg,rgba(185,106,75,.75),rgba(185,106,75,.35));transform-origin:right center;transform:scaleX(0)}
+.row .n{position:absolute;right:22px;top:20px;width:58px;height:58px;border-radius:50%;background:var(--i);color:var(--p);font-weight:800;font-size:32px;text-align:center;line-height:60px}
+.row .l{position:absolute;right:104px;top:18px;font-weight:700;font-size:40px}
+.arr{position:absolute;left:120px;font-size:28px;font-weight:700;color:var(--i);background:var(--p);border:2px solid var(--c);border-radius:30px;padding:0 18px;height:40px;line-height:40px;direction:rtl}
+/* omni */
+.node{position:absolute;top:560px;width:330px;height:250px;border-radius:32px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.18);text-align:center}
+.node .lab{position:absolute;bottom:22px;left:0;right:0;font-weight:700;font-size:40px}
+.browser{position:absolute;left:95px;top:36px;width:140px;height:100px;border:4px solid var(--i);border-radius:14px}
+.browser:before{content:"";position:absolute;left:0;right:0;top:22px;border-top:4px solid var(--i)}
+.browser:after{content:"";position:absolute;left:12px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--i);box-shadow:16px 0 0 var(--i),32px 0 0 var(--i)}
+.bubble{position:absolute;left:105px;top:34px;width:120px;height:90px;border:4px solid var(--i);border-radius:28px}
+.bubble:after{content:"";position:absolute;left:18px;bottom:-22px;width:0;height:0;border-left:4px solid transparent;border-top:22px solid var(--i);border-right:24px solid transparent}
+.ord{position:absolute;top:900px;width:330px;height:150px;border-radius:24px;background:var(--i);color:var(--p);text-align:center;padding-top:22px}
+.ord b{display:block;font-size:36px;font-weight:800}
+.ord span{font-size:28px;font-weight:500}
+/* captions */
+#cap{position:absolute;left:70px;right:70px;top:1395px;text-align:center}
+#capbox{display:inline-block;background:rgba(18,0,22,.78);border-radius:26px;padding:14px 34px 20px;font-size:50px;font-weight:700;line-height:1.45;max-width:940px}
+#capbox .w{display:inline-block;margin:0 7px;position:relative}
+#capbox .k:after{content:"";position:absolute;right:0;left:0;bottom:2px;height:7px;border-radius:4px;background:var(--c)}
+.mark{font-weight:800;font-size:44px;letter-spacing:3px;direction:ltr}
+.mark em{font-style:normal;color:var(--cl)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+  <div id="cam">
+    <canvas id="dots" width="1080" height="1920"></canvas>
+
+    <!-- S1–S4: 1000 orders -->
+    <div class="sc" id="s1">
+      <div class="abs ctr h2" id="s1a" style="top:240px;font-size:60px">لو إنت صاحب بيزنس</div>
+      <div class="abs ctr h2" id="s1b" style="top:330px">والإعلانات جابتلك</div>
+      <div class="abs ctr" id="s1c" style="top:400px"><span class="u"><span class="num" id="cnt">0</span><i id="s1u"></i></span> <span class="h1" style="font-size:80px">أوردر</span></div>
+      <div class="stat" id="st1" style="right:100px"><b>1000</b><span>أوردر متسجّل</span></div>
+      <div class="stat" id="st2" style="left:100px;border-color:rgba(185,106,75,.8)"><b class="cop">500</b><span>استلموا لحد دلوقتي</span></div>
+      <div class="abs ctr" id="s1tag" style="top:1275px"><span class="tag">مثال افتراضي</span></div>
+      <div class="legend" id="leg"><span><i class="sq" style="background:var(--i)"></i>استلم</span><span><i class="sq" style="border:3px solid var(--c)"></i>لسه مش واضح</span></div>
+      <!-- budget -->
+      <div class="abs ctr h2" id="b1" style="top:250px">قبل ما تزوّد <span class="u">ميزانية الإعلانات<i id="b1u"></i></span></div>
+      <div class="abs" id="bbar" style="top:380px;left:190px;right:190px;height:34px;border-radius:20px;background:rgba(238,223,204,.1);overflow:hidden"><div id="bfill" style="position:absolute;right:0;top:0;bottom:0;width:100%;background:var(--c);transform-origin:right;transform:scaleX(.35)"></div></div>
+      <div class="abs ctr h1" id="b2" style="top:450px">اسأل نفسك</div>
+      <div class="abs ctr h1" id="q1" style="top:260px">الـ500 الباقيين</div>
+      <div class="abs ctr h1 cop" id="q2" style="top:370px">حصل لهم إيه؟</div>
+      <div class="abs ctr" id="qmark" style="top:745px;font-weight:800;font-size:200px;line-height:1">؟</div>
+      <div class="abs ctr" id="qtag" style="top:1150px"><span class="tag">مش لازم يكونوا مرتجع.. ممكن لسه مفتوحين</span></div>
+    </div>
+
+    <!-- S5: three different cases -->
+    <div class="sc" id="s5">
+      <div class="abs ctr h2" id="s5h" style="top:270px">كل مشكلة.. <span class="u">ليها حل مختلف<i id="s5u"></i></span></div>
+      <div class="card" id="c1" style="top:480px"><div class="ic">×</div><span class="chip tag">اتلغى</span><div class="ti">العميل ألغى</div><div class="sb">لما عرف تكلفة الشحن</div><span class="sol" id="sol1">حل 1</span></div>
+      <div class="card" id="c2" style="top:750px"><div class="ic">…</div><span class="chip tag">حالة مفتوحة</span><div class="ti"><div id="c2a">الأوردر اتأكد</div><div id="c2b">ولسه متجهزش</div></div><span class="sol" id="sol2">حل 2</span></div>
+      <div class="card" id="c3" style="top:1020px"><div class="ic">!</div><span class="chip tag">حالة مفتوحة</span><div class="ti">الشحنة خرجت</div><div class="sb" id="c3s">أول محاولة تسليم <span class="cop" style="font-weight:800">فشلت</span></div><span class="sol" id="sol3">حل 3</span></div>
+    </div>
+
+    <!-- S7/S8: journey + funnel -->
+    <div class="sc" id="s7">
+      <div class="abs ctr h2" id="j1" style="top:250px">قسّم رحلة العميل<br><span class="u">لمراحل واضحة<i id="j1u"></i></span></div>
+      <div class="abs ctr h2" id="j2" style="top:250px">كام عميل <span class="u">وصل<i id="j2u"></i></span><br>لكل مرحلة؟</div>
+      <div class="abs ctr h2" id="j3" style="top:250px">وكام واحد <span class="u">كمّل<i id="j3u"></i></span><br>للمرحلة اللي بعدها؟</div>
+      <div id="rows"></div>
+      <div class="abs small" id="jnote" style="top:1300px;left:100px">شكل توضيحي</div>
+    </div>
+
+    <!-- S9: omnichannel -->
+    <div class="sc" id="s9">
+      <div class="abs ctr h2" id="o1" style="top:260px">العميل ممكن يبدأ من الموقع<br>ويكمل على WhatsApp</div>
+      <div class="abs ctr h2" id="o2" style="top:260px">تابع <span class="u">نفس الطلب<i id="o2u"></i></span><br>من غير ما تحسبه مرتين</div>
+      <div class="node" id="nw" style="right:100px"><div class="browser"></div><div class="lab">الموقع</div></div>
+      <div class="node" id="nwa" style="left:100px"><div class="bubble"></div><div class="lab">WhatsApp</div></div>
+      <svg class="abs" id="path" width="1080" height="1920" style="left:0;top:0"><path id="pp" d="M 640 640 C 560 520, 520 520, 440 640" fill="none" stroke="#B96A4B" stroke-width="5" stroke-dasharray="14 12"/></svg>
+      <div class="ord" id="oa" style="right:100px"><b>على الموقع</b><span>نفس العميل</span></div>
+      <div class="ord" id="ob" style="left:100px"><b>على WhatsApp</b><span>نفس العميل</span></div>
+      <div class="abs ctr" id="ocnt" style="top:1110px"><span class="t">عدد الطلبات: </span><span class="u" style="font-weight:800;font-size:76px"><span id="ocv">2</span><i id="ostrike" style="bottom:auto;top:52%;height:9px;width:140%;right:-20%"></i></span></div>
+    </div>
+
+    <!-- S10: guide -->
+    <div class="sc" id="s10">
+      <div class="abs ctr h2" id="g1" style="top:250px">دي واحدة من <span class="u">طرق التشخيص<i id="g1u"></i></span></div>
+      <div class="abs ctr t" id="g2" style="top:345px">المشروحة في دليل «عميلك فين؟»</div>
+      <div class="abs" id="cov" style="left:110px;width:860px;top:450px;height:717px;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);border:2px solid rgba(238,223,204,.25)"><img src="../src/cover.jpg" style="width:100%;height:100%;display:block"></div>
+      <div class="abs ctr mark" id="g3" style="top:1205px">SMART <em>TOOLS</em></div>
+    </div>
+
+    <!-- S11: dashboard (name only — real UI footage pending) -->
+    <div class="sc" id="s11">
+      <div class="abs ctr t" id="d0" style="top:280px">ومع داشبورد</div>
+      <div class="abs ctr" id="d1" style="top:370px;font-weight:800;font-size:110px;line-height:1.3"><span class="u">«احسبها وقرّر»<i id="d1u"></i></span></div>
+      <div class="abs ctr t" id="d2" style="top:600px">تقدر تحسب</div>
+      <div class="abs" id="d3" style="top:700px;left:170px;right:170px;height:150px;border-radius:30px;border:2px solid rgba(238,223,204,.25);background:rgba(238,223,204,.06);text-align:center;line-height:146px;font-weight:800;font-size:56px">تأثير المشاكل</div>
+      <div class="abs ctr" id="d4" style="top:870px;font-size:80px;font-weight:800;color:var(--cl)">↓</div>
+      <div class="abs" id="d5" style="top:990px;left:170px;right:170px;height:150px;border-radius:30px;background:var(--c);text-align:center;line-height:146px;font-weight:800;font-size:56px">على أرباح البيزنس</div>
+    </div>
+
+    <!-- S12: close -->
+    <div class="sc" id="s12">
+      <div class="abs ctr" id="e1" style="top:470px;font-weight:800;font-size:96px;line-height:1.4">اعرف عميلك<br><span class="u">واقف فين<i id="e1u"></i></span></div>
+      <div class="abs ctr h2" id="e2" style="top:800px;color:rgba(238,223,204,.88)">قبل ما تصرف فلوس أكتر</div>
+      <div class="abs ctr mark" id="e3" style="top:1060px;font-size:56px">SMART <em>TOOLS</em></div>
+      <div class="abs ctr small" id="e4" style="top:1150px">دليل «عميلك فين؟» · داشبورد «احسبها وقرّر»</div>
+    </div>
+  </div>
+  <div id="vig"></div>
+  <div id="cap"><span id="capbox"></span></div>
+</div>
+<script>
+const CAPS = __CAPS__;
+const SHOWCAP = new URLSearchParams(location.search).get('cap') !== '0';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, d) => clamp((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+// element in/out with upward flow
+function show(el, t, at, o = {}) {
+  if (typeof el === 'string') el = $(el);
+  const d = o.dur ?? .45, dy = o.dy ?? 36;
+  let k = (o.pop ? back : eo)(P(t, at, d));
+  let y = (1 - k) * dy, s = o.sc ? lerp(o.sc, 1, k) : 1;
+  if (o.out != null) { const q = eo(P(t, o.out, o.od ?? .3)); k *= 1 - q; y -= q * (o.oy ?? 30); }
+  el.style.opacity = clamp(k, 0, 1);
+  el.style.transform = `translateY(${y}px) scale(${s})`;
+}
+function under(id, t, at, d = .35) { $(id).style.transform = `scaleX(${eo(P(t, at, d))})`; }
+function scene(id, t, a, b) {
+  const el = $(id);
+  const k = eo(P(t, a, .35)) * (1 - eo(P(t, b - .3, .3)));
+  el.style.opacity = k;
+  el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+  const outY = -50 * eo(P(t, b - .3, .3)), inY = 50 * (1 - eo(P(t, a, .35)));
+  el.style.transform = `translateY(${inY + outY}px)`;
+}
+// ---------- dots ----------
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const N = 1000, COLS = 40, CELL = 20, GX = 140, GY = 680;
+const dots = [];
+const perm = [...Array(N).keys()].sort(() => rnd() - .5);
+const recv = new Set([...Array(N).keys()].sort(() => rnd() - .5).slice(0, 500));
+let ui = 0;
+for (let i = 0; i < N; i++) {
+  const c = i % COLS, r = Math.floor(i / COLS);
+  dots.push({ x: GX + c * CELL + 3, y: GY + r * CELL + 3, c, r, ord: perm.indexOf(i), rec: recv.has(i), u: recv.has(i) ? -1 : ui++ });
+}
+const golden = Math.PI * (3 - Math.sqrt(5));
+function clusterPos(u, cx, cy, R) { const rr = R * Math.sqrt((u + .5) / 500); const a = u * golden; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; }
+const cardY = [600, 870, 1140];
+function drawDots(t) {
+  const g = $('dots').getContext('2d');
+  g.clearRect(0, 0, 1080, 1920);
+  if (t > 20.9) return;
+  const slot = P(t, 0.0, .6) * (1 - P(t, 3.0, .6));
+  if (slot > 0) { g.strokeStyle = 'rgba(238,223,204,.32)'; g.lineWidth = 1.5;
+    for (const d of dots) { const k = clamp(slot * 1.6 - d.r / 40); if (k <= 0) continue; g.globalAlpha = k; g.beginPath(); g.roundRect(d.x + .75, d.y + .75, 12.5, 12.5, 4); g.stroke(); } g.globalAlpha = 1; }
+  const shown = 1000 * eio(P(t, 1.36, 1.22));
+  const fadeAll = 1 - P(t, 20.3, .4);
+  for (const d of dots) {
+    if (d.ord >= shown) continue;
+    const app = clamp((shown - d.ord) / 60);
+    let x = d.x, y = d.y, s = 14, alpha = app;
+    const splitK = eo(P(t, 4.14 + (COLS - 1 - d.c) / (COLS - 1) * .7, .3));
+    if (d.rec) {
+      alpha *= lerp(1, .1, eo(P(t, 10.0, .7)));
+      if (t > 12.6) alpha = 0;
+      g.globalAlpha = alpha * fadeAll;
+      g.fillStyle = splitK > 0 ? `rgba(238,223,204,${lerp(.5, 1, splitK)})` : 'rgba(238,223,204,.5)';
+      g.beginPath(); g.roundRect(x, y, s, s, 4); g.fill();
+    } else {
+      // migrate to cluster, then to top icon
+      const mk = eio(P(t, 10.16 + (d.u % 50) * .006, 1.1));
+      const [cx, cy] = clusterPos(d.u, 540, 880, 230);
+      const [tx, ty] = clusterPos(d.u, 540, 345, 82);
+      const tk = eio(P(t, 12.4, .7));
+      x = lerp(lerp(d.x, cx, mk), tx, tk); y = lerp(lerp(d.y, cy, mk), ty, tk);
+      s = lerp(lerp(14, 12, mk), 6, tk);
+      // dots stream to cards
+      const grp = d.u < 25 ? 0 : d.u < 50 ? 1 : d.u < 75 ? 2 : -1;
+      if (grp >= 0) {
+        const at = [12.92, 15.86, 18.22][grp] + (d.u % 25) * .012;
+        const fk = eio(P(t, at, .55));
+        if (fk > 0) { x = lerp(x, 948, fk); y = lerp(y, cardY[grp] + 10, fk); if (fk >= 1) continue; }
+      }
+      g.globalAlpha = alpha * fadeAll;
+      if (splitK > 0) {
+        g.strokeStyle = `rgba(185,106,75,${lerp(.5, 1, splitK)})`; g.lineWidth = 2.5;
+        g.fillStyle = `rgba(238,223,204,${.5 * (1 - splitK)})`;
+        g.beginPath(); g.roundRect(x + 1.25, y + 1.25, s - 2.5, s - 2.5, 4); g.fill(); g.stroke();
+      } else { g.fillStyle = 'rgba(238,223,204,.5)'; g.beginPath(); g.roundRect(x, y, s, s, 4); g.fill(); }
+    }
+  }
+  g.globalAlpha = 1;
+}
+// ---------- journey rows ----------
+const STAGES = [['الإعلان', 26.52], ['التصفح', 27.64], ['اختيار المنتج', 28.70], ['تسجيل الأوردر', 29.70], ['التأكيد', 30.82], ['الشحن', 31.74], ['الاستلام', 32.26]];
+const FILL = [1, .78, .6, .46, .38, .32, .26];
+const ROW0 = 470, RH = 116;
+STAGES.forEach(([l], i) => {
+  $('rows').insertAdjacentHTML('beforeend', `<div class="row" id="r${i}" style="top:${ROW0 + i * RH}px"><div class="fill" id="f${i}"></div><div class="n">${i + 1}</div><div class="l">${l}</div></div>`);
+  if (i < 6) $('rows').insertAdjacentHTML('beforeend', `<div class="arr" id="a${i}" style="top:${ROW0 + i * RH + 80}px">↓ كمّل كام؟</div>`);
+});
+// ---------- grain ----------
+const gc = $('grain').getContext('2d'); const gimg = gc.createImageData(540, 960);
+for (let i = 0; i < gimg.data.length; i += 4) { const v = Math.floor(rnd() * 255); gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v; gimg.data[i + 3] = 255; }
+gc.putImageData(gimg, 0, 0); $('grain').style.width = '1080px'; $('grain').style.height = '1920px';
+// ---------- captions ----------
+let lastCap = -1;
+function caption(t) {
+  const box = $('capbox');
+  if (!SHOWCAP) { box.style.display = 'none'; return; }
+  let i = -1; CAPS.forEach((c, j) => { if (t >= c.start - .02 && t < c.end + .15) i = j; });
+  if (i < 0) { box.style.opacity = 0; return; }
+  const c = CAPS[i];
+  if (i !== lastCap) { box.innerHTML = c.words.map((w, j) => `<span class="w${w.k ? ' k' : ''}" id="cw${j}">${w.w}</span>`).join(' '); lastCap = i; }
+  c.words.forEach((w, j) => { const e = $('cw' + j); const k = P(t, w.at - .03, .12); e.style.opacity = lerp(.38, 1, k); });
+  const k = eo(P(t, c.start - .02, .15)) * (1 - P(t, c.end + .05, .1));
+  box.style.opacity = k; box.style.transform = `translateY(${(1 - eo(P(t, c.start - .02, .15))) * 14}px)`;
+}
+// ---------- main ----------
+window.render = function (t) {
+  // background drift
+  $('glow').style.transform = `translate(${Math.sin(t * .23) * 60}px, ${Math.cos(t * .17) * 80}px)`;
+  $('grain').style.transform = `translate(${(Math.floor(t * 12) % 4) * -3}px, ${(Math.floor(t * 12) % 3) * -3}px)`;
+  // slow camera push per scene + punch on key beats
+  const sc = [[0, 12.9], [12.9, 23.2], [23.2, 38.0], [38.0, 45.1], [45.1, 49.9], [49.9, 55.3], [55.3, 60]];
+  const cur = sc.find(s => t >= s[0] && t < s[1]) || sc[sc.length - 1];
+  let z = 1 + .03 * P(t, cur[0], cur[1] - cur[0]);
+  for (const b of [2.58, 4.14, 11.7, 19.88, 44.3, 56.36]) z += .018 * Math.sin(Math.PI * P(t, b, .35));
+  $('cam').style.transform = `scale(${z})`;
+
+  drawDots(t);
+  // S1–S4
+  scene('s1', t, 0, 12.95);
+  show('s1a', t, 0.0, { out: 3.6, pop: 1, sc: .9, dur: .5 });
+  show('s1b', t, 1.36, { out: 3.6 });
+  $('cnt').textContent = Math.round(1000 * eio(P(t, 1.36, 1.22)));
+  show('s1c', t, 1.36, { dur: .4, out: 3.6 });
+  under('s1u', t, 2.86);
+  show('st1', t, 3.68, { out: 6.35 }); show('st2', t, 4.14, { pop: 1, sc: .8, out: 6.35 });
+  show('s1tag', t, 2.9, { out: 9.4 });
+  show('leg', t, 5.22, { out: 9.6 });
+  show('b1', t, 6.5, { out: 9.45 }); under('b1u', t, 7.58);
+  show('bbar', t, 6.7, { out: 9.45 });
+  $('bfill').style.transform = `scaleX(${.35 + .5 * eo(P(t, 7.3, 1.2)) - .12 * eo(P(t, 8.8, .3))})`;
+  show('b2', t, 8.8, { out: 9.45, pop: 1, sc: .9 });
+  show('q1', t, 9.6); show('q2', t, 11.16, { pop: 1, sc: .85 });
+  show('qmark', t, 11.6, { pop: 1, sc: .4, out: 12.3, od: .25 });
+  show('qtag', t, 11.95, { out: 12.5 });
+  // S5
+  scene('s5', t, 12.75, 23.2);
+  show('s5h', t, 20.62); under('s5u', t, 22.3);
+  show('c1', t, 12.85, { dy: 60 }); show('c2', t, 15.45, { dy: 60 }); show('c3', t, 17.5, { dy: 60 });
+  show('c2a', t, 15.86, { dy: 10 }); show('c2b', t, 16.34, { dy: 10 });
+  show('c3s', t, 18.68, { dy: 10 });
+  show('sol1', t, 22.3, { pop: 1, sc: .6, dy: 0 }); show('sol2', t, 22.45, { pop: 1, sc: .6, dy: 0 }); show('sol3', t, 22.6, { pop: 1, sc: .6, dy: 0 });
+  // S7/S8
+  scene('s7', t, 23.2, 38.05);
+  show('j1', t, 23.28, { out: 32.95 }); under('j1u', t, 25.94);
+  show('j2', t, 33.14, { out: 35.6 }); under('j2u', t, 34.36);
+  show('j3', t, 35.76); under('j3u', t, 36.5);
+  STAGES.forEach(([, at], i) => {
+    const rk = eo(P(t, 24.8 + i * .08, .4));
+    $('r' + i).style.opacity = rk * lerp(.3, 1, eo(P(t, at - .05, .3)));
+    $('r' + i).style.transform = `translateY(${(1 - rk) * 24}px)`;
+    show($('r' + i).querySelector('.l'), t, at - .05, { dy: 14 });
+    $('f' + i).style.transform = `scaleX(${FILL[i] * eo(P(t, 34.1 + i * .2, .6))})`;
+    if (i < 6) show('a' + i, t, 36.5 + i * .15, { pop: 1, sc: .6, dy: 0 });
+  });
+  show('jnote', t, 34.6);
+  // S9
+  scene('s9', t, 37.95, 45.1);
+  show('o1', t, 37.95, { out: 41.6 }); show('o2', t, 41.66); under('o2u', t, 43.1);
+  show('nw', t, 40.0, { pop: 1, sc: .85 }); show('nwa', t, 41.2, { pop: 1, sc: .85 });
+  const pk = eo(P(t, 40.5, .8)); $('pp').style.strokeDashoffset = 0; $('path').style.opacity = pk;
+  $('pp').setAttribute('d', `M 640 690 C 590 ${690 - 120 * pk}, 490 ${690 - 120 * pk}, ${lerp(640, 440, pk)} 690`);
+  const mg = eio(P(t, 44.3, .5));
+  show('oa', t, 40.1); show('ob', t, 41.3);
+  $('oa').style.transform += ` translateX(${-mg * 275}px)`; $('ob').style.transform += ` translateX(${mg * 275}px)`;
+  $('oa').querySelector('b').textContent = t >= 44.55 ? 'طلب واحد' : 'على الموقع';
+  $('oa').querySelector('span').textContent = t >= 44.55 ? 'الموقع + WhatsApp' : 'نفس العميل';
+  $('ob').style.opacity = parseFloat($('ob').style.opacity) * (1 - P(t, 44.45, .15));
+  show('ocnt', t, 42.38);
+  $('ostrike').style.transform = `scaleX(${eo(P(t, 43.98, .25)) * (t < 44.55 ? 1 : 0)})`;
+  $('ocv').textContent = t >= 44.55 ? '1' : '2';
+  // S10
+  scene('s10', t, 45.0, 49.95);
+  show('g1', t, 45.0); under('g1u', t, 46.4); show('g2', t, 46.74);
+  show('cov', t, 47.42, { dur: .6, dy: 80, sc: .9 });
+  show('g3', t, 48.92);
+  // S11
+  scene('s11', t, 49.86, 55.35);
+  show('d0', t, 49.95); show('d1', t, 50.86, { pop: 1, sc: .85 }); under('d1u', t, 51.28);
+  show('d2', t, 51.72); show('d3', t, 52.62); show('d4', t, 53.6); show('d5', t, 54.16, { pop: 1, sc: .85 });
+  // S12
+  scene('s12', t, 55.3, 99);
+  show('e1', t, 55.54); under('e1u', t, 56.62);
+  show('e2', t, 56.88); show('e3', t, 58.4, { pop: 1, sc: .85 }); show('e4', t, 58.7);
+  caption(t);
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode())));
+</script>
+</body>
+</html>
