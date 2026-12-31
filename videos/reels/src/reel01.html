@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:K;font-weight:400;src:url(noto-kufi-arabic-arabic-400-normal.woff2)}
+@font-face{font-family:K;font-weight:600;src:url(noto-kufi-arabic-arabic-600-normal.woff2)}
+@font-face{font-family:K;font-weight:800;src:url(noto-kufi-arabic-arabic-800-normal.woff2)}
+@font-face{font-family:K;font-weight:900;src:url(noto-kufi-arabic-arabic-900-normal.woff2)}
+@font-face{font-family:K;font-weight:400;src:url(noto-kufi-arabic-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:K;font-weight:800;src:url(noto-kufi-arabic-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:K;font-weight:900;src:url(noto-kufi-arabic-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+:root{--p:#451851;--p2:#743F53;--cu:#AE6B61;--gold:#D9A982;--iv:#EFE0CB;--bg:#F8F3EC;--red:#E27C7A;--green:#6CBD8A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#211C23;font-family:K,sans-serif;color:var(--iv)}
+#stage{position:absolute;inset:0;background:linear-gradient(160deg,#211C23 0%,#321D2E 55%,#451851 100%);overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.grid{position:absolute;inset:0;background-image:radial-gradient(rgba(239,224,203,.07) 1.5px,transparent 1.5px);background-size:44px 44px}
+.sc{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.hero{font-weight:900;color:var(--iv);line-height:1.15}
+.cu{color:var(--gold)}
+.card{position:absolute;right:110px;left:110px;height:150px;border-radius:28px;background:rgba(239,224,203,.07);border:2px solid rgba(217,169,130,.35);display:flex;align-items:center;gap:30px;padding:0 36px;backdrop-filter:blur(4px)}
+.ic{width:88px;height:88px;border-radius:24px;background:linear-gradient(135deg,var(--cu),var(--p2));display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:50px;height:50px;stroke:var(--iv);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ct b{display:block;font-size:44px;font-weight:800;line-height:1.3}
+.ct span{font-size:30px;color:rgba(239,224,203,.7);font-weight:400}
+.st{position:absolute;right:150px;left:120px;height:118px;display:flex;align-items:center;gap:34px}
+.dot{width:86px;height:86px;border-radius:50%;border:4px solid rgba(239,224,203,.25);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;flex:none;background:#2a1f2c}
+.st b{font-size:50px;font-weight:800}
+.pill{display:inline-block;padding:14px 38px;border-radius:999px;background:rgba(174,107,97,.22);border:2px solid var(--cu);color:var(--gold);font-weight:800;font-size:36px}
+.page{position:absolute;background:#F8F3EC;color:#302630;border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.55);padding:56px 54px;overflow:hidden}
+.page h3{font-size:34px;font-weight:900;color:var(--p);margin-bottom:22px;line-height:1.4}
+.page p{font-size:21px;line-height:1.85;margin-bottom:12px;color:#302630}
+.page .hl{background:linear-gradient(transparent 55%,rgba(174,107,97,.35) 55%)}
+</style></head><body>
+<div id="stage">
+  <div class="glow" id="g1" style="width:700px;height:700px;background:#743F53;top:-200px;right:-250px"></div>
+  <div class="glow" id="g2" style="width:800px;height:800px;background:#451851;bottom:-250px;left:-300px"></div>
+  <div class="grid"></div>
+
+  <!-- persistent header -->
+  <div class="abs" id="hdr" style="top:236px;right:90px;left:90px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-size:30px;font-weight:800;color:var(--gold)">الفصل ١ <span style="color:rgba(239,224,203,.55);font-weight:400">من ١٢</span></div>
+    <div style="font-size:30px;font-weight:800;color:var(--iv)">عميلك فين؟</div>
+  </div>
+  <div class="abs" style="bottom:400px;right:90px;left:90px;height:8px;border-radius:8px;background:rgba(239,224,203,.12)"><div id="prog" style="height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--cu));margin-right:0;margin-left:auto"></div></div>
+
+  <!-- S1 hook -->
+  <div class="sc" id="s1">
+    <div class="abs c hero" id="s1n" style="top:560px;font-size:300px;letter-spacing:-6px">1000</div>
+    <div class="abs c" id="s1a" style="top:900px;font-size:80px;font-weight:800">أوردر مسجّل</div>
+    <div class="abs c hero" id="s1q" style="top:1100px;font-size:96px">كام واحد <span class="cu">استلم؟</span></div>
+  </div>
+
+  <!-- S2 journey -->
+  <div class="sc" id="s2">
+    <div class="abs c hero" id="s2t" style="top:560px;font-size:110px">رحلة العميل<br><span class="cu">كلها</span></div>
+    <svg class="abs" id="s2svg" style="top:930px;left:90px" width="900" height="200" viewBox="0 0 900 200"><path id="s2p" d="M860 100 C 700 10, 560 190, 430 100 S 160 10, 40 100" stroke="#D9A982" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="1100" stroke-dashoffset="1100"/><circle id="s2c" r="22" fill="#EFE0CB" cx="860" cy="100"/></svg>
+    <div class="abs c" id="s2b" style="top:1200px"><span class="pill" style="font-size:44px">مش الإعلان بس</span></div>
+  </div>
+
+  <!-- S3 story -->
+  <div class="sc" id="s3">
+    <div class="abs c" id="s3h" style="top:330px;font-size:44px;font-weight:800;color:var(--gold)">رحلة عميلة واحدة</div>
+    <div class="abs" id="s3line" style="top:470px;right:153px;width:6px;height:0;background:linear-gradient(var(--gold),var(--cu));border-radius:6px"></div>
+    <div class="card" id="c1" style="top:430px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div><div class="ct"><b>شافت الإعلان</b><span>وهي في الشغل</span></div></div>
+    <div class="card" id="c2" style="top:610px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="ct"><b>دخلت الموقع</b><span>بالليل</span></div></div>
+    <div class="card" id="c3" style="top:790px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.2A8 8 0 1 1 21 12z"/></svg></div><div class="ct"><b>سألت عن المقاس</b><span>على واتساب</span></div></div>
+    <div class="card" id="c4" style="top:970px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></div><div class="ct"><b>سجّلت الأوردر</b><span>تاني يوم</span></div></div>
+    <div class="card" id="c5" style="top:1150px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div class="ct"><b>عدّلت العنوان</b><span>في الرسايل</span></div></div>
+  </div>
+
+  <!-- S4 one customer / double count -->
+  <div class="sc" id="s4">
+    <div class="abs" id="s4a" style="top:430px;right:110px;width:400px;height:300px;border-radius:30px;background:rgba(239,224,203,.07);border:2px solid rgba(239,224,203,.25);text-align:center;padding-top:50px"><div style="font-size:36px;color:rgba(239,224,203,.7)">الموقع شايف</div><div style="font-size:66px;font-weight:900">طلب</div></div>
+    <div class="abs" id="s4b" style="top:430px;left:110px;width:400px;height:300px;border-radius:30px;background:rgba(239,224,203,.07);border:2px solid rgba(239,224,203,.25);text-align:center;padding-top:50px"><div style="font-size:36px;color:rgba(239,224,203,.7)">واتساب شايف</div><div style="font-size:66px;font-weight:900">محادثة</div></div>
+    <div class="abs c hero" id="s4c" style="top:800px;font-size:84px">= عميلة <span class="cu">واحدة</span></div>
+    <div class="abs c" id="s4d" style="top:1010px;font-size:46px;font-weight:600;color:rgba(239,224,203,.8)">ولو طلبها اتسجّل مرتين...</div>
+    <div class="abs c" id="s4e" style="top:1110px"><span style="display:inline-block;padding:22px 50px;border-radius:26px;border:5px solid var(--red);color:var(--red);font-size:80px;font-weight:900">٢ مبيعة ✕</span></div>
+  </div>
+
+  <!-- S5 seven stations -->
+  <div class="sc" id="s5">
+    <div class="abs c hero" id="s5t" style="top:320px;font-size:72px"><span class="cu">٧</span> محطات</div>
+    <div class="abs" id="s5line" style="top:505px;right:192px;width:6px;height:0;background:rgba(239,224,203,.2)"></div>
+    <div class="st" id="t1" style="top:460px"><div class="dot">١</div><b>الإعلان</b></div>
+    <div class="st" id="t2" style="top:595px"><div class="dot">٢</div><b>التصفح أو السؤال</b></div>
+    <div class="st" id="t3" style="top:730px"><div class="dot">٣</div><b>الاختيار</b></div>
+    <div class="st" id="t4" style="top:865px"><div class="dot">٤</div><b>تسجيل الطلب</b></div>
+    <div class="st" id="t5" style="top:1000px"><div class="dot">٥</div><b>التأكيد</b></div>
+    <div class="st" id="t6" style="top:1135px"><div class="dot">٦</div><b>الشحن</b></div>
+    <div class="st" id="t7" style="top:1270px"><div class="dot">٧</div><b>الاستلام</b></div>
+  </div>
+
+  <!-- S6 define statuses -->
+  <div class="sc" id="s6">
+    <div class="abs c hero" id="s6t" style="top:380px;font-size:72px">اتفق مع فريقك<br>على <span class="cu">معنى كل حالة</span></div>
+    <div class="abs c hero" id="s6w" style="top:690px;font-size:120px">«اتشحن» <span class="cu">=</span> ؟</div>
+    <div class="abs" id="s6a" style="top:930px;right:110px;left:110px;height:170px;border-radius:28px;background:rgba(239,224,203,.07);border:2px solid rgba(239,224,203,.25);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800">البوليصة اتطبعت</div>
+    <div class="abs c" id="s6or" style="top:1110px;font-size:46px;font-weight:800;color:var(--gold)">ولا</div>
+    <div class="abs" id="s6b" style="top:1190px;right:110px;left:110px;height:170px;border-radius:28px;background:rgba(174,107,97,.2);border:2px solid var(--cu);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800">شركة الشحن استلمت الطرد</div>
+  </div>
+
+  <!-- S7 practice -->
+  <div class="sc" id="s7">
+    <div class="abs c" id="s7k" style="top:360px"><span class="pill">تطبيق عملي</span></div>
+    <div class="abs c hero" id="s7t" style="top:500px;font-size:86px">جرّب النهارده</div>
+    <div class="abs c" id="s7s" style="top:650px;font-size:48px;font-weight:600;color:rgba(239,224,203,.85)">خد أوردر واحد<br>وتتبّعه <b style="color:var(--gold)">برقم الطلب</b></div>
+    <div class="abs" id="s7track" style="top:1060px;right:130px;left:130px;height:8px;border-radius:8px;background:rgba(239,224,203,.18)"></div>
+    <div class="abs" id="s7fill" style="top:1060px;right:130px;width:0;height:8px;border-radius:8px;background:var(--gold)"></div>
+    <div id="s7dots"></div>
+    <div class="abs" id="s7tag" style="top:950px;right:90px;width:170px;height:76px;border-radius:16px;background:var(--iv);color:var(--p);font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.4)">رقم الطلب</div>
+    <div class="abs" style="top:1110px;right:110px;font-size:30px;color:rgba(239,224,203,.7)">الإعلان</div>
+    <div class="abs" style="top:1110px;left:110px;font-size:30px;color:rgba(239,224,203,.7)">الاستلام</div>
+  </div>
+
+  <!-- S8 book outro -->
+  <div class="sc" id="s8">
+    <div class="page" id="cover" style="top:400px;left:70px;width:520px;height:790px;background:linear-gradient(160deg,#451851,#211C23);color:var(--iv);padding:70px 50px;text-align:center">
+      <div style="font-size:24px;color:var(--gold);font-weight:800;letter-spacing:2px">SMART TOOLS</div>
+      <div style="font-size:92px;font-weight:900;margin-top:150px;line-height:1.2">عميلك<br>فين؟</div>
+      <div style="width:90px;height:6px;background:var(--cu);margin:36px auto"></div>
+      <div style="font-size:28px;font-weight:600;line-height:1.6">دليل عملي لتشخيص<br>تسريب المبيعات</div>
+      <div style="font-size:21px;color:rgba(239,224,203,.6);margin-top:24px">من أول إعلان لحد ما العميل يستلم</div>
+    </div>
+    <div class="page" id="pg" style="top:470px;right:70px;width:560px;height:790px">
+      <div style="font-size:18px;color:var(--cu);font-weight:800;margin-bottom:10px">الفصل الأول</div>
+      <h3>من أول ما يشوفك لحد ما يستلم</h3>
+      <p>عميلة شافت إعلان عن طقم وهي في الشغل. بالليل دخلت الموقع، وبعتت واتساب تسأل عن المقاس. تاني يوم رجعت للموقع وسجلت الأوردر.</p>
+      <p>عشان كده محتاج نفرّق بين حاجتين: <span class="hl">رحلة العميل، والفانل.</span></p>
+      <p>اتفق مع فريقك على معنى كل حالة. خليك واضح من البداية في <span class="hl">إمتى تعتبر الطلب اتسجل، وإمتى اتأكد، وإمتى خرج فعلًا.</span></p>
+    </div>
+    <div class="abs c hero" id="s8t" style="top:1290px;font-size:56px">الفصل ١ من دليل <span class="cu">«عميلك فين؟»</span></div>
+    <div class="abs c" id="s8l" style="top:1400px;display:flex;justify-content:center;align-items:center;gap:22px;direction:ltr">
+      <img src="smart-tools-owl.png" style="height:84px">
+      <div style="font-size:60px;font-weight:900;letter-spacing:1px"><span style="color:var(--iv)">SMART</span> <span style="color:var(--cu)">TOOLS</span></div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d=.4)=>cl((t-a)/d);
+const S=[['s1',0,4.6],['s2',4.6,9.2],['s3',9.2,21.0],['s4',21.0,29.3],['s5',29.3,39.15],['s6',39.15,48.8],['s7',48.8,54.7],['s8',54.7,99]];
+const TOTAL=60.2;
+function enter(el,t,a,{dy=60,dx=0,s=1,d=.45,back=false}={}){const k=p(t,a,d);const e=back?eb(k):eo(k);el.style.opacity=cl(k*1.6);el.style.transform=`translate(${dx*(1-e)}px,${dy*(1-e)}px) scale(${s+(1-s)*e})`;return k}
+function sceneAlpha(t,a,b){if(t<a||t>b+.3)return 0;const i=cl((t-a)/.3),o=1-cl((t-b)/.3);return Math.min(i,o)}
+window.render=function(t){
+  for(const [id,a,b] of S){const el=$(id);const al=sceneAlpha(t,a,b);el.style.opacity=al;el.style.display=al>0?'block':'none';
+    const k=1-cl((t-b)/.3);el.style.transform=t>b?`scale(${1+.04*(1-k)})`:''}
+  $('prog').style.width=(cl(t/59.0)*100)+'%';$('prog').parentNode.style.opacity=t<54.7?1:1-cl((t-54.7)/.4);
+  $('g1').style.transform=`translate(${Math.sin(t*.3)*60}px,${Math.cos(t*.25)*50}px)`;
+  $('g2').style.transform=`translate(${Math.cos(t*.2)*70}px,${Math.sin(t*.3)*40}px)`;
+  $('hdr').style.opacity=t<54.7?cl(t/0.5):1-cl((t-54.7)/.4);
+  // S1
+  if(t<5){const n=Math.round(1000*eo(p(t,0,.55)));$('s1n').textContent=n.toLocaleString('en');
+    enter($('s1n'),t,0,{s:.6,d:.5,back:true,dy:0});enter($('s1a'),t,.54,{dy:40});
+    const q=enter($('s1q'),t,1.98,{s:.7,dy:0,back:true,d:.5});
+    const sh=t>3.14&&t<3.6?Math.sin(t*90)*6:0;$('s1q').style.transform+=` translateX(${sh}px)`;
+    const fade=p(t,3.14,.6);$('s1n').style.color=`rgba(239,224,203,${1-.65*fade})`}
+  // S2
+  if(t>4.4&&t<9.6){enter($('s2t'),t,4.72,{dy:70});
+    const k=eo(p(t,6.42,1.4));const path=$('s2p');path.style.strokeDashoffset=1100*(1-k);
+    const L=path.getTotalLength(),pt=path.getPointAtLength(L*k);$('s2c').setAttribute('cx',pt.x);$('s2c').setAttribute('cy',pt.y);
+    enter($('s2b'),t,8.08,{s:.6,dy:0,back:true})}
+  // S3
+  if(t>9&&t<21.5){enter($('s3h'),t,9.24,{dy:-30});const cues=[10.04,12.24,14.32,17.26,18.9];
+    cues.forEach((c,i)=>{const el=$('c'+(i+1));enter(el,t,c,{dx:-120,dy:0,d:.5});const act=t>=c&&(i==4||t<cues[i+1]);el.style.borderColor=act?'#D9A982':'rgba(217,169,130,.3)';el.style.background=act?'rgba(174,107,97,.18)':'rgba(239,224,203,.06)'});
+    let last=-1;cues.forEach((c,i)=>{if(t>=c)last=i});$('s3line').style.height=(last<0?0:(last*180+110*eo(p(t,cues[last],.5))))+'px'}
+  // S4
+  if(t>20.8&&t<29.8){enter($('s4a'),t,21.06,{dx:-80,dy:0});enter($('s4b'),t,22.86,{dx:80,dy:0});
+    const m=eo(p(t,24.78,.6));$('s4a').style.transform+=` translateX(${-230*m}px) scale(${1-.5*m})`;$('s4b').style.transform+=` translateX(${230*m}px) scale(${1-.5*m})`;$('s4a').style.opacity=Math.min(+$('s4a').style.opacity,1-m);$('s4b').style.opacity=Math.min(+$('s4b').style.opacity,1-m);
+    enter($('s4c'),t,25.2,{s:.7,dy:0,back:true});enter($('s4d'),t,26.38,{dy:30});
+    const k=p(t,28.58,.35);$('s4e').style.opacity=cl(k*2);$('s4e').style.transform=`scale(${2.2-1.2*eb(k)}) rotate(${-6*eo(k)}deg)`}
+  // S5
+  if(t>29&&t<39.6){enter($('s5t'),t,29.32,{s:.7,dy:0,back:true});const cues=[32.24,33.10,34.62,35.48,36.54,37.44,38.62];
+    cues.forEach((c,i)=>{const el=$('t'+(i+1));const pre=30.86+i*.12;enter(el,t,pre,{dx:-60,dy:0,d:.35});
+      const on=p(t,c,.25),dot=el.firstChild;el.style.opacity=Math.min(+el.style.opacity,.35+.65*on);
+      dot.style.background=on>0?`rgba(174,107,97,${on})`:'#2a1f2c';dot.style.borderColor=on>0?'#D9A982':'rgba(239,224,203,.25)';dot.style.transform=`scale(${1+.25*Math.sin(Math.PI*on)})`});
+    let last=-1;cues.forEach((c,i)=>{if(t>=c)last=i});$('s5line').style.height=(last<=0?0:last*135)+'px';$('s5line').style.background='linear-gradient(#D9A982,#AE6B61)'}
+  // S6
+  if(t>39&&t<49.2){enter($('s6t'),t,40.88,{dy:50});enter($('s6w'),t,43.3,{s:.6,dy:0,back:true});
+    enter($('s6a'),t,44.68,{dx:-100,dy:0});enter($('s6or'),t,46.06,{dy:20});enter($('s6b'),t,46.2,{dx:100,dy:0});
+    const q=t>47.76&&t<48.3?Math.sin(t*80)*5:0;$('s6w').style.transform+=` translateX(${q}px)`}
+  // S7
+  if(t>48.6&&t<55.1){enter($('s7k'),t,48.86,{dy:-30});enter($('s7t'),t,48.94,{s:.75,dy:0,back:true});enter($('s7s'),t,50.06,{dy:40});
+    const k=eo(p(t,51.76,2.6));const W=820;$('s7fill').style.width=(W*k)+'px';$('s7tag').style.opacity=cl(p(t,51.0,.4)*1.5);$('s7tag').style.transform=`translateX(${-(W-130)*k}px) translateY(${-8*Math.abs(Math.sin(t*8))}px)`;
+    let h='';for(let i=0;i<7;i++){const x=130+i*(W/6)-14;const lit=k*6>=i-0.08;h+=`<div class="abs" style="top:1050px;right:${x}px;width:28px;height:28px;border-radius:50%;background:${lit?'#D9A982':'#3a2d3c'};border:3px solid ${lit?'#EFE0CB':'rgba(239,224,203,.3)'};transform:scale(${lit?1.15:1})"></div>`}$('s7dots').innerHTML=h}
+  // S8
+  if(t>54.5){const a=p(t,54.74,.7),b=p(t,55.3,.7);
+    $('cover').style.opacity=cl(a*1.5);$('cover').style.transform=`translateX(${-90*(1-eo(a))}px) rotate(${-7*eo(a)}deg)`;
+    $('pg').style.opacity=cl(b*1.5);$('pg').style.transform=`translateY(${120*(1-eo(b))}px) rotate(${4*eo(b)}deg)`;
+    enter($('s8t'),t,56.24,{dy:40});enter($('s8l'),t,57.9,{s:.7,dy:0,back:true,d:.6})}
+};
+window.TOTAL=TOTAL;
+</script></body></html>
