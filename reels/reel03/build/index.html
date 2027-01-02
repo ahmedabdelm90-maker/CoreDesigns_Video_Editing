@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>REEL 03 — هل إعلاناتك بتجيب عملاء مؤهلين؟</title>
+<style>
+@font-face{font-family:Kufi;font-weight:500;src:url(fonts/noto-kufi-arabic-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:700;src:url(fonts/noto-kufi-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:800;src:url(fonts/noto-kufi-arabic-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:500;src:url(fonts/noto-kufi-arabic-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Kufi;font-weight:700;src:url(fonts/noto-kufi-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Kufi;font-weight:800;src:url(fonts/noto-kufi-arabic-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{--p:#450257;--d:#120016;--i:#EEDFCC;--c:#B96A4B;--cl:#D4906F}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--d)}
+body{font-family:Kufi,sans-serif;font-weight:500;color:var(--i)}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(1200px 1100px at 50% 38%,#3a0a4a 0%,#25052f 45%,#120016 100%)}
+#glow{position:absolute;width:1400px;height:1400px;left:-160px;top:-100px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(185,106,75,.14),rgba(185,106,75,0));}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay}
+#vig{position:absolute;inset:0;background:radial-gradient(1100px 1500px at 50% 45%,rgba(0,0,0,0) 55%,rgba(8,0,10,.55) 100%)}
+#cam{position:absolute;left:0;right:0;top:56px;height:1920px;transform-origin:50% 45%}
+#hud{position:absolute;left:80px;right:80px;top:140px;height:150px}
+#ep{unicode-bidi:isolate;position:absolute;right:0;top:0;height:46px;line-height:44px;padding:0 20px;border:2px solid var(--c);border-radius:30px;font-weight:800;font-size:26px;color:var(--i);direction:ltr;letter-spacing:1px}
+#ep em{font-style:normal;color:var(--cl)}
+#ser{position:absolute;left:0;top:4px;font-size:24px;color:rgba(238,223,204,.6)}
+#map{position:absolute;left:10px;right:10px;top:74px;height:70px}
+#mline{position:absolute;left:30px;right:30px;top:11px;height:3px;background:rgba(238,223,204,.18)}
+#mprog{position:absolute;right:30px;top:11px;height:3px;background:var(--c);width:0}
+.mn{position:absolute;top:0;width:26px;height:26px;margin-right:-13px;border-radius:50%;border:3px solid rgba(238,223,204,.35);background:#1c0424}
+.ml{position:absolute;top:34px;width:140px;margin-right:-70px;text-align:center;font-size:21px;color:rgba(238,223,204,.55);white-space:nowrap}
+.mv{position:absolute;top:-34px;width:90px;margin-right:-45px;text-align:center;font-size:22px;font-weight:800;direction:ltr}
+#dots{position:absolute;left:0;top:0}
+.sc{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.ctr{left:90px;right:90px;text-align:center}
+.h1{font-weight:800;font-size:74px;line-height:1.35}
+.h2{font-weight:700;font-size:56px;line-height:1.4}
+.t{font-weight:500;font-size:44px;line-height:1.5;color:rgba(238,223,204,.86)}
+.small{font-weight:500;font-size:30px;color:rgba(238,223,204,.7)}
+.u{position:relative;display:inline-block}
+.u>i{position:absolute;right:0;bottom:-6px;height:10px;width:100%;background:var(--c);border-radius:6px;transform-origin:right center;transform:scaleX(0)}
+.cop{color:var(--cl)}
+.tag{display:inline-block;border:2px solid rgba(185,106,75,.9);color:var(--cl);border-radius:40px;padding:4px 22px;font-size:28px;font-weight:700}
+.num{font-weight:800;font-size:170px;line-height:1;letter-spacing:-2px;direction:ltr;unicode-bidi:isolate}
+/* stat cards */
+.stat{position:absolute;top:470px;width:420px;height:150px;border-radius:28px;background:rgba(238,223,204,.06);border:2px solid rgba(238,223,204,.14);text-align:center;padding-top:14px}
+.stat b{display:block;font-weight:800;font-size:70px;line-height:1.1;direction:ltr}
+.stat span{font-size:30px;color:rgba(238,223,204,.75)}
+.legend{position:absolute;top:1200px;left:80px;right:80px;display:flex;justify-content:center;align-items:center;gap:44px;font-size:32px}
+.sq{display:inline-block;width:26px;height:26px;border-radius:7px;vertical-align:middle;margin-left:12px}
+/* order cards */
+.card{position:absolute;left:100px;right:100px;height:240px;border-radius:32px;background:linear-gradient(180deg,rgba(238,223,204,.09),rgba(238,223,204,.04));border:2px solid rgba(238,223,204,.16);padding:30px 150px 0 40px}
+.card .ic{position:absolute;right:34px;top:62px;width:96px;height:96px;border-radius:50%;border:3px solid var(--c);color:var(--cl);font-weight:800;font-size:54px;text-align:center;line-height:92px}
+.card .chip{position:absolute;left:34px;top:30px}
+.card .ti{padding-left:200px;font-weight:800;font-size:50px;line-height:1.35}
+.card .sb{padding-left:120px;font-size:36px;color:rgba(238,223,204,.78);margin-top:6px}
+.card .sol{position:absolute;left:34px;bottom:28px;background:var(--c);color:var(--i);border-radius:40px;padding:4px 24px;font-size:30px;font-weight:700}
+/* journey */
+.row{position:absolute;left:100px;right:100px;height:100px;border-radius:24px;background:rgba(238,223,204,.05);border:2px solid rgba(238,223,204,.12);overflow:hidden}
+.row .fill{position:absolute;right:0;top:0;bottom:0;background:linear-gradient(270deg,rgba(185,106,75,.75),rgba(185,106,75,.35));transform-origin:right center;transform:scaleX(0)}
+.row .n{position:absolute;right:22px;top:20px;width:58px;height:58px;border-radius:50%;background:var(--i);color:var(--p);font-weight:800;font-size:32px;text-align:center;line-height:60px}
+.row .l{position:absolute;right:104px;top:18px;font-weight:700;font-size:40px}
+.arr{position:absolute;left:120px;font-size:28px;font-weight:700;color:var(--i);background:var(--p);border:2px solid var(--c);border-radius:30px;padding:0 18px;height:40px;line-height:40px;direction:rtl}
+/* omni */
+.node{position:absolute;top:560px;width:330px;height:250px;border-radius:32px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.18);text-align:center}
+.node .lab{position:absolute;bottom:22px;left:0;right:0;font-weight:700;font-size:40px}
+.browser{position:absolute;left:95px;top:36px;width:140px;height:100px;border:4px solid var(--i);border-radius:14px}
+.browser:before{content:"";position:absolute;left:0;right:0;top:22px;border-top:4px solid var(--i)}
+.browser:after{content:"";position:absolute;left:12px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--i);box-shadow:16px 0 0 var(--i),32px 0 0 var(--i)}
+.bubble{position:absolute;left:105px;top:34px;width:120px;height:90px;border:4px solid var(--i);border-radius:28px}
+.bubble:after{content:"";position:absolute;left:18px;bottom:-22px;width:0;height:0;border-left:4px solid transparent;border-top:22px solid var(--i);border-right:24px solid transparent}
+.ord{position:absolute;top:900px;width:330px;height:150px;border-radius:24px;background:var(--i);color:var(--p);text-align:center;padding-top:22px}
+.ord b{display:block;font-size:36px;font-weight:800}
+.ord span{font-size:28px;font-weight:500}
+/* captions */
+#cap{position:absolute;left:70px;right:70px;top:1395px;text-align:center}
+#capbox{display:inline-block;background:rgba(18,0,22,.78);border-radius:26px;padding:14px 34px 20px;font-size:50px;font-weight:700;line-height:1.45;max-width:940px}
+#capbox .w{display:inline-block;margin:0 7px;position:relative}
+#capbox .k:after{content:"";position:absolute;right:0;left:0;bottom:2px;height:7px;border-radius:4px;background:var(--c)}
+.mark{font-weight:800;font-size:44px;letter-spacing:3px;direction:ltr}
+.mark em{font-style:normal;color:var(--cl)}
+.panel{position:absolute;top:470px;width:420px;height:700px;border-radius:32px;background:rgba(238,223,204,.05);border:2px solid rgba(238,223,204,.15);overflow:hidden}
+.plab{position:absolute;top:26px;left:0;right:0;text-align:center;font-weight:800;font-size:42px;line-height:1.3}
+.mini{position:absolute;left:40px;right:40px;height:50px;border-radius:12px;background:var(--i);color:var(--p);font-size:22px;font-weight:700;line-height:50px;padding:0 18px}
+.mini i{position:absolute;left:14px;top:17px;width:60px;height:16px;border-radius:8px;background:rgba(69,2,87,.25)}
+.role{position:absolute;left:100px;right:100px;height:180px;border-radius:30px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.16);padding:30px 150px 0 0}
+.role b{display:block;font-weight:800;font-size:52px;line-height:1.3;text-align:right}
+.role span{font-size:32px;color:rgba(238,223,204,.7)}
+.rn{position:absolute;right:34px;top:46px;width:86px;height:86px;border-radius:50%;background:var(--i);color:var(--p);font-weight:800;font-size:44px;text-align:center;line-height:88px}
+.rq{position:absolute;left:40px;top:40px;width:96px;height:96px;border-radius:50%;border:3px solid var(--c);color:var(--cl);font-style:normal;font-weight:800;font-size:60px;text-align:center;line-height:92px}
+.frow{position:absolute;left:100px;right:100px;height:104px;border-radius:24px;background:rgba(238,223,204,.05);border:2px solid rgba(238,223,204,.12);overflow:hidden}
+.frow .fill{position:absolute;right:0;left:0;top:0;bottom:0;background:linear-gradient(270deg,rgba(238,223,204,.95),rgba(238,223,204,.75));transform-origin:right center}
+.frow .fn{position:absolute;right:28px;top:10px;font-weight:800;font-size:60px;color:var(--p);direction:ltr}
+.frow .fl{position:absolute;right:220px;top:22px;font-weight:700;font-size:40px;color:var(--p)}
+.rate{position:absolute;right:120px;height:70px;border-radius:36px;background:var(--p);border:2px solid var(--c);padding:0 24px;line-height:66px;font-size:30px;white-space:nowrap}
+.rate b{font-weight:800;font-size:40px;direction:ltr;unicode-bidi:isolate}
+.loss{position:absolute;left:120px;height:70px;border-radius:36px;border:2px dashed rgba(238,223,204,.6);padding:0 22px;line-height:66px;font-size:30px;white-space:nowrap;background:var(--d)}
+.loss b{font-weight:800;font-size:38px;color:var(--cl);direction:ltr;unicode-bidi:isolate}
+.qc{position:absolute;left:100px;right:100px;height:190px;border-radius:30px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.16);padding:70px 36px 0}
+.qt{position:absolute;right:30px;top:20px}
+.qx{font-size:40px;font-weight:500;line-height:1.45}
+.qx b{font-weight:800;color:var(--cl)}
+.big2{position:absolute;top:480px;width:380px;height:420px;border-radius:36px;background:rgba(238,223,204,.07);border:3px solid rgba(238,223,204,.3);text-align:center;padding-top:70px}
+.big2 b{display:block;font-weight:800;font-size:120px;line-height:1.3}
+.big2 span{font-size:40px;color:rgba(238,223,204,.8)}
+.gd{position:absolute;width:36px;height:36px;border-radius:9px;border:3px solid var(--c)}
+.vb{position:absolute;top:480px;width:300px;height:680px}
+.vfill{position:absolute;bottom:60px;left:30px;right:30px;background:var(--i);border-radius:18px 18px 6px 6px;transform-origin:bottom}
+.vnum{position:absolute;left:-40px;right:-40px;text-align:center;font-weight:800;font-size:50px}
+.vlab{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:34px;color:rgba(238,223,204,.75)}
+.jn{position:absolute;top:60px;width:44px;height:44px;margin-right:-22px;border-radius:50%;border:4px solid var(--i);background:#1c0424}
+.jl{position:absolute;top:120px;width:160px;margin-right:-80px;text-align:center;font-size:28px;font-weight:700}
+.adc{position:absolute;top:470px;width:400px;height:560px;border-radius:34px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.2);text-align:center;padding-top:36px}
+.adc b{display:block;font-weight:800;font-size:50px}
+.adc span{font-size:32px;color:rgba(238,223,204,.78)}
+.aud{position:absolute;left:30px;right:30px;top:190px;bottom:30px}
+.aud i{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--i)}
+.kpi{position:absolute;top:470px;width:420px;height:560px;border-radius:32px;background:rgba(238,223,204,.06);border:2px solid rgba(238,223,204,.16);text-align:center;padding-top:40px}
+.kpi b{display:block;font-weight:800;font-size:46px;line-height:1.3}
+.kpi .arrow{display:block;font-weight:800;font-size:150px;line-height:1.1;margin-top:40px}
+.kpi .word{display:inline-block;margin-top:20px;font-weight:800;font-size:56px;border-radius:20px;padding:4px 30px}
+.adframe{position:absolute;left:190px;right:190px;top:560px;height:560px;border-radius:30px;background:#EEDFCC;color:#450257;overflow:hidden}
+.adframe .hd{height:80px;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:2px solid rgba(69,2,87,.12);font-weight:700;font-size:28px}
+.adframe .hd i{width:46px;height:46px;border-radius:50%;background:#450257}
+.adframe .img{position:absolute;left:26px;right:26px;top:100px;height:250px;border-radius:18px;background:linear-gradient(135deg,rgba(69,2,87,.18),rgba(185,106,75,.3))}
+.adframe .msg{position:absolute;left:26px;right:26px;top:370px;font-weight:800;font-size:40px;line-height:1.4;text-align:right}
+.adframe .ln{height:16px;border-radius:8px;background:rgba(69,2,87,.2);margin-top:14px}
+.adc3{position:absolute;top:470px;width:420px;height:800px;border-radius:32px;background:rgba(238,223,204,.06);border:2px solid rgba(238,223,204,.18);padding:26px 26px 0}
+.adc3 .tt{font-weight:800;font-size:46px;text-align:center}
+.adc3 .bd{display:block;margin:14px auto 0;width:max-content;font-size:28px;font-weight:700;border-radius:30px;padding:2px 20px;border:2px solid var(--c);color:var(--cl)}
+.adc3 .au{position:relative;height:230px;margin-top:18px;border-radius:20px;background:rgba(18,0,22,.35)}
+.adc3 .au i{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--i)}
+.pt{font-size:31px;line-height:1.45;margin-top:18px;padding-right:34px;position:relative}
+.pt:before{content:"";position:absolute;right:0;top:16px;width:16px;height:16px;border-radius:50%;background:var(--c)}
+.pt.no:before{background:transparent;border:3px solid rgba(238,223,204,.6)}
+.pt b{font-weight:800}
+.tb{position:absolute;left:100px;right:100px;height:124px;border-radius:24px;background:rgba(238,223,204,.05);border:2px solid rgba(238,223,204,.13)}
+.tb .k{position:absolute;right:26px;top:0;height:124px;display:flex;align-items:center;font-size:32px;font-weight:700;width:290px;line-height:1.3}
+.tb .v{position:absolute;top:0;height:124px;width:250px;text-align:center;padding-top:14px}
+.tb .v b{display:block;font-weight:800;font-size:54px;line-height:1.15;direction:ltr}
+.tb .v span{font-size:22px;color:rgba(238,223,204,.65);direction:ltr;display:block}
+.colh{position:absolute;top:455px;width:250px;text-align:center;font-weight:800;font-size:38px}
+.best{position:absolute;width:250px;text-align:center}
+.best span{display:inline-block;background:var(--c);color:var(--i);border-radius:24px;padding:4px 22px;font-weight:800;font-size:28px}
+.hl{position:absolute;left:92px;right:92px;height:140px;border-radius:28px;border:4px solid var(--c);pointer-events:none}
+.job{position:absolute;left:120px;right:120px;height:120px;border-radius:26px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.18);display:flex;align-items:center;padding:0 110px 0 30px;font-weight:700;font-size:42px}
+.job .n{position:absolute;right:26px;top:24px;width:70px;height:70px;border-radius:50%;background:var(--i);color:var(--p);font-weight:800;font-size:36px;text-align:center;line-height:72px}
+.lk{position:absolute;left:120px;width:330px;height:110px;border-radius:24px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.2);text-align:center;line-height:106px;font-weight:800;font-size:38px}
+.chip3{display:inline-block;border-radius:30px;padding:8px 30px;font-weight:800;font-size:40px;background:rgba(238,223,204,.08);border:2px solid rgba(238,223,204,.3);margin:10px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+  <div id="cam">
+    <!-- A: title + avatar -->
+    <div class="sc" id="sA">
+      <div class="abs ctr t" id="a0" style="top:250px">الحلقة</div>
+      <div class="abs ctr" id="a1" style="top:310px;font-weight:800;font-size:100px;line-height:1.1" dir="ltr">03 <span class="cop">/ 13</span></div>
+      <div class="abs" id="aimg" style="left:170px;right:170px;top:460px;height:560px;border-radius:36px;overflow:hidden;border:2px solid rgba(238,223,204,.25);box-shadow:0 40px 90px rgba(0,0,0,.5)"><img id="aimgi" src="../src/avatar_sitting.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,0,22,0) 55%,rgba(18,0,22,.85) 100%)"></div></div>
+      <div class="abs ctr h1" id="a2" style="top:1050px;font-size:62px">هل إعلاناتك بتجيب عملاء</div>
+      <div class="abs ctr h1" id="a3" style="top:1140px;font-size:62px"><span class="u cop">مؤهلين للشراء؟<i id="a3u"></i></span></div>
+    </div>
+    <!-- B: cheap orders, weak rates -->
+    <div class="sc" id="sB">
+      <div class="abs ctr h2" id="b0" style="top:270px">لو إعلاناتك بتجيب أوردرات..</div>
+      <div class="kpi" id="bk1" style="right:100px"><b>تكلفة الأوردر</b><span class="arrow">↓</span><span class="word" style="background:rgba(238,223,204,.12)">قليلة</span></div>
+      <div class="kpi" id="bk2" style="left:100px;border-color:var(--c)"><b>نسبة التأكيد<br>والتسليم</b><span class="arrow cop" style="margin-top:0">↓</span><span class="word" style="background:var(--c)">ضعيفة</span></div>
+      <div class="abs ctr h2" id="b3" style="top:270px">فممكن تكون المشكلة في..</div>
+      <div class="adframe" id="bad"><div class="hd"><i></i>إعلان</div><div class="img"></div><div class="msg"><span class="u" style="color:#450257">الرسالة الإعلانية<i id="badu"></i></span> نفسها</div><div style="position:absolute;left:26px;right:26px;top:450px"><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div></div></div>
+    </div>
+    <!-- C/D: two ads -->
+    <div class="sc" id="sC">
+      <div class="abs ctr h2" id="c0" style="top:260px">خليني أوضحلك إزاي</div>
+      <div class="abs ctr h2" id="c1" style="top:260px">إعلانين.. <span class="u">لنفس المنتج<i id="c1u"></i></span></div>
+      <div class="abs ctr" id="c2" style="top:355px"><span class="tag" style="font-size:32px">بنفس الميزانية: <span dir="ltr">10,000</span> ج لكل إعلان</span></div>
+      <div class="adc3" id="ad1" style="right:100px"><div class="tt">الإعلان الأول</div><span class="bd">شريحة كبيرة</span><div class="au" id="au1"></div>
+        <div class="pt" id="p11">بيركز على <b>الخصم والسعر</b></div>
+        <div class="pt no" id="p12">مش موضّح مناسب <b>لمين؟</b></div>
+        <div class="pt no" id="p13">ولا بيحل <b>مشكلة إيه؟</b></div></div>
+      <div class="adc3" id="ad2" style="left:100px;border-color:var(--c)"><div class="tt">الإعلان التاني</div><span class="bd">شريحة محددة</span><div class="au" id="au2"></div>
+        <div class="pt" id="p21">عندها <b>مشكلة واضحة</b></div>
+        <div class="pt" id="p22">بيوضح إزاي المنتج <b>هيحلها</b></div>
+        <div class="pt" id="p23">بيوضح <b>السعر والقيمة</b></div></div>
+    </div>
+    <!-- E/F/G: results table -->
+    <div class="sc" id="sE">
+      <div class="abs ctr h2" id="e0" style="top:260px">النتيجة</div>
+      <div class="abs ctr h2" id="e1" style="top:260px">لو بتقيّم من الداشبورد بس..</div>
+      <div class="abs ctr h2" id="e2" style="top:260px">لكن لو حسبت تكلفة<br><span class="u">الأوردر المستلم فعليًا<i id="e2u"></i></span></div>
+      <div class="abs ctr h2" id="e3" style="top:260px">الأغلى في الأوردر..<br><span class="u">حققلك مبيعات أكتر<i id="e3u"></i></span></div>
+      <div class="abs" id="etag" style="top:375px;left:100px"><span class="tag">مثال افتراضي</span></div>
+      <div class="colh" id="h1" style="left:370px">الأول</div>
+      <div class="colh cop" id="h2" style="left:110px">التاني</div>
+      <div id="tbl"></div>
+      <div class="hl" id="hl1"></div><div class="hl" id="hl2"></div><div class="hl" id="hl3"></div>
+      <div class="best" id="bst1" style="left:370px"><span>أفضل؟</span></div>
+      <div class="best" id="bst2" style="left:110px"><span>أفضل فعلًا</span></div>
+    </div>
+    <!-- H: ad's job -->
+    <div class="sc" id="sH">
+      <div class="abs ctr" id="hq" style="top:560px;font-weight:800;font-size:200px;line-height:1">ليه؟</div>
+      <div class="abs ctr h2" id="h0" style="top:260px">وظيفة الإعلان <span class="u">مش بس<i id="h0u"></i></span></div>
+      <div class="job" id="j0" style="top:420px;opacity:.5"><div class="n">✓</div>يقنع العميل يطلب المنتج</div>
+      <div class="abs ctr h2 cop" id="h1x" style="top:590px">لكن كمان..</div>
+      <div class="job" id="j1" style="top:700px"><div class="n">1</div>يجذب العميل المناسب</div>
+      <div class="job" id="j2" style="top:850px"><div class="n">2</div>يوضّحله قيمة المنتج</div>
+      <div class="job" id="j3" style="top:1000px"><div class="n">3</div>يظبط توقعاته قبل ما يطلب</div>
+    </div>
+    <!-- I: link data -->
+    <div class="sc" id="sI">
+      <div class="abs ctr h2" id="i0" style="top:260px">عشان تعرف جودة الأوردرات<br>الناتجة من كل إعلان</div>
+      <div class="abs" id="isrc" style="right:120px;top:560px;width:330px;height:360px;border-radius:30px;background:var(--i);color:var(--p);text-align:center;padding-top:120px;font-weight:800;font-size:44px;line-height:1.35">بيانات<br>الإعلانات</div>
+      <svg class="abs" id="ilinks" width="1080" height="1920" style="left:0;top:0"><path id="il1" d="M630 740 C560 740 560 600 450 600" fill="none" stroke="#B96A4B" stroke-width="5"/><path id="il2" d="M630 740 C560 740 560 740 450 740" fill="none" stroke="#B96A4B" stroke-width="5"/><path id="il3" d="M630 740 C560 740 560 880 450 880" fill="none" stroke="#B96A4B" stroke-width="5"/></svg>
+      <div class="lk" id="ik1" style="top:545px">التأكيد</div>
+      <div class="lk" id="ik2" style="top:685px">التسليم</div>
+      <div class="lk" id="ik3" style="top:825px">أسباب الإلغاء</div>
+      <div class="abs ctr h2" id="i4" style="top:990px;font-size:44px">مش بتكلفة <span class="u" style="color:rgba(238,223,204,.6)">الأوردر المسجّل<i id="i4s" style="bottom:auto;top:55%;height:8px"></i></span></div>
+      <div class="abs ctr h2 cop" id="i5" style="top:1075px;font-size:46px">قيّمه بتكلفة الأوردر المستلم</div>
+      <div class="abs ctr h2" id="i6" style="top:1160px;font-size:42px">+ صافي الربح الناتج منه</div>
+    </div>
+    <!-- K: product (guide) -->
+    <div class="sc" id="sK">
+      <div class="abs ctr h2" id="k0" style="top:250px">دي واحدة من طرق تشخيص<br><span class="u">مشاكل رحلة العميل<i id="k0u"></i></span></div>
+      <div class="abs" id="kcov" style="left:110px;width:860px;top:470px;height:717px;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);border:2px solid rgba(238,223,204,.25)"><img src="../src/cover.jpg" style="width:100%;height:100%;display:block"></div>
+      <div class="abs ctr mark" id="k1" style="top:1215px">SMART <em>TOOLS</em></div>
+    </div>
+    <!-- L: open loop -->
+    <div class="sc" id="sL">
+      <div class="abs" id="lav" style="left:465px;top:240px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:4px solid var(--c)"><img src="../src/avatar_thinking.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%"></div>
+      <div class="abs ctr h2" id="l0" style="top:410px;font-size:48px">لو الإعلان جاب العميل المناسب..</div>
+      <div id="lflow" style="position:absolute;left:90px;right:90px;top:540px;height:160px"></div>
+      <div class="abs ctr h2" id="l1" style="top:760px">إزاي تعرف المشكلة في..</div>
+      <div class="abs ctr" id="l2" style="top:860px"><span class="chip3" id="lc1">سرعة الموقع</span></div>
+      <div class="abs ctr" id="l3" style="top:960px"><span class="chip3" id="lc2">طريقة عرض المنتج</span></div>
+      <div class="abs ctr" id="l4" style="top:1060px"><span class="chip3" id="lc3" style="border-color:var(--c)">ولا العرض نفسه؟</span></div>
+    </div>
+    <!-- M: next episode -->
+    <div class="sc" id="sM">
+      <div class="abs ctr t" id="m0" style="top:420px">الحلقة الجاية</div>
+      <div class="abs ctr" id="m1" style="top:510px;font-weight:800;font-size:150px;line-height:1.1" dir="ltr">04 <span class="cop">/ 13</span></div>
+      <div class="abs ctr" id="m2" style="top:740px;font-weight:800;font-size:62px;line-height:1.45">العميل دخل الموقع..<br><span class="u">وماكملش شراء ليه؟<i id="m2u"></i></span></div>
+      <div class="abs" id="mcov" style="left:410px;width:260px;top:960px;height:217px;border-radius:16px;overflow:hidden;border:2px solid rgba(238,223,204,.25);box-shadow:0 20px 50px rgba(0,0,0,.5)"><img src="../src/cover.jpg" style="width:100%;height:100%"></div>
+    </div>
+  </div>
+  <div id="vig"></div>
+  <div id="hud">
+    <div id="ep" dir="ltr">03 <em>/ 13</em></div>
+    <div id="ser">سلسلة «عميلك وقف فين؟»</div>
+    <div id="map"><div id="mline"></div><div id="mprog"></div><div id="mnodes"></div></div>
+  </div>
+  <div id="cap"><span id="capbox"></span></div>
+</div>
+<script>
+const CAPS = __CAPS__;
+const SHOWCAP = new URLSearchParams(location.search).get('cap') !== '0';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, d) => clamp((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+// element in/out with upward flow
+function show(el, t, at, o = {}) {
+  if (typeof el === 'string') el = $(el);
+  const d = o.dur ?? .45, dy = o.dy ?? 36;
+  let k = (o.pop ? back : eo)(P(t, at, d));
+  let y = (1 - k) * dy, s = o.sc ? lerp(o.sc, 1, k) : 1;
+  if (o.out != null) { const q = eo(P(t, o.out, o.od ?? .3)); k *= 1 - q; y -= q * (o.oy ?? 30); }
+  el.style.opacity = clamp(k, 0, 1);
+  el.style.transform = `translateY(${y}px) scale(${s})`;
+}
+function under(id, t, at, d = .35) { $(id).style.transform = `scaleX(${eo(P(t, at, d))})`; }
+function scene(id, t, a, b) {
+  const el = $(id);
+  const k = eo(P(t, a, .35)) * (1 - eo(P(t, b - .3, .3)));
+  el.style.opacity = k;
+  el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+  const outY = -50 * eo(P(t, b - .3, .3)), inY = 50 * (1 - eo(P(t, a, .35)));
+  el.style.transform = `translateY(${inY + outY}px)`;
+}
+// ---------- grain ----------
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const gc = $('grain').getContext('2d'); const gimg = gc.createImageData(540, 960);
+for (let i = 0; i < gimg.data.length; i += 4) { const v = Math.floor(rnd() * 255); gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v; gimg.data[i + 3] = 255; }
+gc.putImageData(gimg, 0, 0); $('grain').style.width = '1080px'; $('grain').style.height = '1920px';
+// ---------- captions ----------
+let lastCap = -1;
+function caption(t) {
+  const box = $('capbox');
+  if (!SHOWCAP) { box.style.display = 'none'; return; }
+  let i = -1; CAPS.forEach((c, j) => { if (t >= c.start - .02 && t < c.end + .15) i = j; });
+  if (i < 0) { box.style.opacity = 0; return; }
+  const c = CAPS[i];
+  if (i !== lastCap) { box.innerHTML = c.words.map((w, j) => `<span class="w${w.k ? ' k' : ''}" id="cw${j}">${w.w}</span>`).join(' '); lastCap = i; }
+  c.words.forEach((w, j) => { const e = $('cw' + j); const k = P(t, w.at - .03, .12); e.style.opacity = lerp(.38, 1, k); });
+  const k = eo(P(t, c.start - .02, .15)) * (1 - P(t, c.end + .05, .1));
+  box.style.opacity = k; box.style.transform = `translateY(${(1 - eo(P(t, c.start - .02, .15))) * 14}px)`;
+}
+// ---------- audiences ----------
+let s2 = 5; const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 36; i++) $('au1').insertAdjacentHTML('beforeend', `<i id="a1d${i}" style="left:${12 + r2() * 330}px;top:${12 + r2() * 200}px"></i>`);
+for (let i = 0; i < 36; i++) { const a = r2() * 6.283, rr = 52 * Math.sqrt(r2()); $('au2').insertAdjacentHTML('beforeend', `<i id="a2d${i}" style="left:${177 + rr * Math.cos(a)}px;top:${108 + rr * Math.sin(a)}px;background:var(--cl)"></i>`); }
+$('au2').insertAdjacentHTML('afterbegin', `<div style="position:absolute;left:115px;top:45px;width:140px;height:140px;border-radius:50%;border:3px solid var(--c)"></div>`);
+// ---------- table ----------
+const ROWS = [['أوردرات', ['200', ''], ['125', '']], ['تكلفة الأوردر', ['50 ج', '10,000 ÷ 200'], ['80 ج', '10,000 ÷ 125']], ['استلم', ['80', ''], ['100', '']], ['تكلفة الأوردر<br>المستلم', ['125 ج', '10,000 ÷ 80'], ['100 ج', '10,000 ÷ 100']]];
+const TY = [530, 680, 830, 980];
+const VT = [[45.86, 53.84], [47.64, 56.18], [50.46, 58.72], [70.44, 73.40]];
+ROWS.forEach(([k, a, b], i) => $('tbl').insertAdjacentHTML('beforeend',
+  `<div class="tb" id="tr${i}" style="top:${TY[i]}px"><div class="k">${k}</div><div class="v" id="v${i}a" style="left:270px"><b>${a[0]}</b><span>${a[1]}</span></div><div class="v" id="v${i}b" style="left:10px"><b class="cop">${b[0]}</b><span>${b[1]}</span></div></div>`));
+[['hl1', 1], ['hl2', 2], ['hl3', 3]].forEach(([id, r]) => $(id).style.top = (TY[r] - 8) + 'px');
+$('bst1').style.top = '1120px'; $('bst2').style.top = '1120px';
+// ---------- open-loop flow ----------
+const FL = [['الإعلان', 116.5, 1], ['ضغط', 118.5, 1], ['الموقع', 120.7, 1], ['شراء', 119.9, 0]];
+FL.forEach(([l, , ok], i) => $('lflow').insertAdjacentHTML('beforeend',
+  `<div id="fl${i}" style="position:absolute;right:${i * 235}px;top:0;width:200px;text-align:center"><div style="margin:0 auto;width:96px;height:96px;border-radius:50%;border:4px solid ${ok ? 'var(--i)' : 'var(--c)'};background:${ok ? 'var(--i)' : 'transparent'};color:${ok ? 'var(--p)' : 'var(--cl)'};font-weight:800;font-size:50px;line-height:90px">${ok ? '✓' : '×'}</div><div style="margin-top:10px;font-weight:700;font-size:32px">${l}</div></div>`));
+// ---------- HUD ----------
+const MAPL = ['الإعلان', 'التصفح', 'المنتج', 'الأوردر', 'التأكيد', 'الشحن', 'الاستلام'];
+const MW = 900, mx = i => 30 + (MW - 60) * i / 6;
+MAPL.forEach((l, i) => $('mnodes').insertAdjacentHTML('beforeend',
+  `<div class="mn" id="mn${i}" style="right:${mx(i)}px"></div><div class="ml" id="ml${i}" style="right:${mx(i)}px">${l}</div>`));
+function hud(t) {
+  show('hud', t, 0.1, { dy: -16, dur: .5 });
+  const lv = Array(7).fill(1);
+  const focus = (a, b, nodes) => { if (t >= a && t < b) nodes.forEach(n => lv[n] = 2); };
+  focus(0, 7.8, [0]); focus(9.12, 10.5, [0]); focus(10.56, 13.1, [4, 6]); focus(13.16, 44.0, [0]);
+  focus(45.86, 50.4, [3]); focus(53.84, 56.1, [3]); focus(50.46, 51.3, [6]); focus(58.72, 59.3, [6]);
+  focus(65.86, 80.6, [6]); focus(80.6, 92.5, [0]); focus(98.10, 98.7, [4]); focus(98.70, 100.4, [6]); focus(99.84, 100.4, [4]);
+  focus(103.82, 108.4, [6]); focus(115.66, 200, [1, 2]);
+  for (let i = 0; i < 7; i++) {
+    const n = $('mn' + i), l = $('ml' + i);
+    const pulse = t >= 126.88 && (i === 1 || i === 2) ? 1 + .25 * Math.abs(Math.sin((t - 126.88) * 4)) : lv[i] === 2 ? 1.15 : 1;
+    n.style.borderColor = lv[i] === 2 ? '#B96A4B' : '#EEDFCC';
+    n.style.background = lv[i] === 2 ? '#B96A4B' : '#EEDFCC';
+    n.style.transform = `scale(${pulse})`;
+    l.style.color = lv[i] === 2 ? '#D4906F' : '#EEDFCC';
+    l.style.fontWeight = 700;
+  }
+  $('mprog').style.width = `${MW - 60}px`;
+}
+// ---------- main ----------
+window.render = function (t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .23) * 60}px, ${Math.cos(t * .17) * 80}px)`;
+  $('grain').style.transform = `translate(${(Math.floor(t * 12) % 4) * -3}px, ${(Math.floor(t * 12) % 3) * -3}px)`;
+  const sc = [[0, 7.8], [7.8, 16.3], [16.3, 44.0], [44.0, 80.6], [80.6, 92.5], [92.5, 108.4], [108.4, 115.6], [115.6, 126.8], [126.8, 131]];
+  const cur = sc.find(s => t >= s[0] && t < s[1]) || sc[sc.length - 1];
+  let z = 1 + .03 * P(t, cur[0], cur[1] - cur[0]);
+  for (const b of [0.54, 12.24, 47.64, 63.82, 70.44, 77.76, 80.64, 127.02]) z += .018 * Math.sin(Math.PI * P(t, b, .35));
+  $('cam').style.transform = `scale(${z})`;
+  // A
+  scene('sA', t, 0, 7.8);
+  show('a0', t, 0.0); show('a1', t, 0.54, { pop: 1, sc: .7 });
+  show('aimg', t, 0.1, { dur: .7, dy: 60, sc: .94 }); $('aimgi').style.transform = `scale(${1.02 + .06 * P(t, 0, 8)})`;
+  show('a2', t, 0.98); show('a3', t, 3.02); under('a3u', t, 3.66);
+  // B
+  scene('sB', t, 7.8, 16.36);
+  show('b0', t, 7.86, { out: 13.0 });
+  show('bk1', t, 9.12, { dy: 40, out: 13.0 }); show('bk2', t, 10.56, { dy: 40, out: 13.0 });
+  show('b3', t, 13.16); show('bad', t, 14.1, { dy: 50, sc: .95 }); under('badu', t, 14.82);
+  // C/D
+  scene('sC', t, 16.3, 44.05);
+  show('c0', t, 16.34, { out: 19.4 }); show('c1', t, 19.58); under('c1u', t, 20.32); show('c2', t, 22.06, { pop: 1, sc: .8 });
+  show('ad1', t, 19.58, { dy: 50 }); show('ad2', t, 19.9, { dy: 50 });
+  for (let i = 0; i < 36; i++) { show('a1d' + i, t, 25.78 + i * .01, { dy: 0, sc: .2, dur: .25 }); show('a2d' + i, t, 34.92 + i * .01, { dy: 0, sc: .2, dur: .25 }); }
+  show('p11', t, 27.66, { dy: 14 }); show('p12', t, 30.24, { dy: 14 }); show('p13', t, 31.42, { dy: 14 });
+  show('p21', t, 36.04, { dy: 14 }); show('p22', t, 37.82, { dy: 14 }); show('p23', t, 41.36, { dy: 14 });
+  $('ad1').style.opacity *= (t > 32.7 && t < 44) ? .55 : 1; $('ad2').style.opacity *= (t > 19.9 && t < 32.7) ? .55 : 1;
+  // E/F/G
+  scene('sE', t, 44.0, 80.7);
+  show('e0', t, 44.08, { out: 59.2 }); show('e1', t, 59.36, { out: 64.35 }); show('e2', t, 64.5, { out: 74.6 }); under('e2u', t, 66.7);
+  show('e3', t, 74.76); under('e3u', t, 79.08); show('etag', t, 44.3, { out: 59.2 });
+  show('h1', t, 44.08); show('h2', t, 51.32);
+  ROWS.forEach((r, i) => {
+    show('tr' + i, t, i === 3 ? 65.86 : (i === 0 ? 44.3 : VT[i][0] - .2), { dy: 20 });
+    show(`v${i}a`, t, VT[i][0], { pop: 1, sc: .6, dy: 0 }); show(`v${i}b`, t, VT[i][1], { pop: 1, sc: .6, dy: 0 });
+  });
+  show('hl1', t, 60.78, { dy: 0, sc: 1.05, out: 64.4 }); show('bst1', t, 63.82, { pop: 1, sc: .6, dy: 0, out: 64.5 });
+  show('hl3', t, 66.3, { dy: 0, sc: 1.05, out: 77.6 }); show('bst2', t, 74.76, { pop: 1, sc: .6, dy: 0 });
+  show('hl2', t, 77.76, { dy: 0, sc: 1.05 });
+  // H
+  scene('sH', t, 80.6, 92.55);
+  show('hq', t, 80.64, { pop: 1, sc: .5, out: 81.8 });
+  show('h0', t, 82.0); under('h0u', t, 83.18); show('j0', t, 83.72, { dy: 20 }); $('j0').style.opacity *= .55;
+  show('h1x', t, 85.04); show('j1', t, 86.70, { dy: 30 }); show('j2', t, 88.34, { dy: 30 }); show('j3', t, 89.88, { dy: 30 });
+  // I
+  scene('sI', t, 92.5, 108.45);
+  show('i0', t, 92.58); show('isrc', t, 95.66, { pop: 1, sc: .85 });
+  [['il1', 'ik1', 98.10], ['il2', 'ik2', 98.70], ['il3', 'ik3', 99.84]].forEach(([p, k, at]) => {
+    const e = $(p); const L = 260; e.style.strokeDasharray = L; e.style.strokeDashoffset = L * (1 - eo(P(t, at - .3, .4)));
+    show(k, t, at, { pop: 1, sc: .8, dy: 0 });
+  });
+  show('i4', t, 100.46); under('i4s', t, 103.44, .3);
+  show('i5', t, 103.82); show('i6', t, 106.64);
+  // K
+  scene('sK', t, 108.4, 115.7);
+  show('k0', t, 108.48); under('k0u', t, 110.64);
+  show('kcov', t, 112.36, { dur: .6, dy: 80, sc: .9 }); show('k1', t, 114.52);
+  // L
+  scene('sL', t, 115.6, 126.9);
+  show('lav', t, 115.66, { pop: 1, sc: .6 }); show('l0', t, 115.8);
+  FL.forEach(([, at], i) => show('fl' + i, t, at, { pop: 1, sc: .6, dy: 0 }));
+  show('l1', t, 121.16); show('l2', t, 122.76, { pop: 1, sc: .8 }); show('l3', t, 123.98, { pop: 1, sc: .8 }); show('l4', t, 125.44, { pop: 1, sc: .8 });
+  // M
+  scene('sM', t, 126.8, 999);
+  show('m0', t, 126.88); show('m1', t, 127.02, { pop: 1, sc: .7 }); show('m2', t, 127.5); under('m2u', t, 128.2); show('mcov', t, 128.4, { dy: 30 });
+  hud(t);
+  caption(t);
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode())));
+</script>
+</body>
+</html>
