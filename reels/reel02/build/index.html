@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>REEL 02 — العميل ليه ماكملش شراء؟</title>
+<style>
+@font-face{font-family:Kufi;font-weight:500;src:url(fonts/noto-kufi-arabic-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:700;src:url(fonts/noto-kufi-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:800;src:url(fonts/noto-kufi-arabic-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Kufi;font-weight:500;src:url(fonts/noto-kufi-arabic-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Kufi;font-weight:700;src:url(fonts/noto-kufi-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Kufi;font-weight:800;src:url(fonts/noto-kufi-arabic-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{--p:#450257;--d:#120016;--i:#EEDFCC;--c:#B96A4B;--cl:#D4906F}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--d)}
+body{font-family:Kufi,sans-serif;font-weight:500;color:var(--i)}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(1200px 1100px at 50% 38%,#3a0a4a 0%,#25052f 45%,#120016 100%)}
+#glow{position:absolute;width:1400px;height:1400px;left:-160px;top:-100px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(185,106,75,.14),rgba(185,106,75,0));}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay}
+#vig{position:absolute;inset:0;background:radial-gradient(1100px 1500px at 50% 45%,rgba(0,0,0,0) 55%,rgba(8,0,10,.55) 100%)}
+#cam{position:absolute;left:0;right:0;top:56px;height:1920px;transform-origin:50% 45%}
+#hud{position:absolute;left:80px;right:80px;top:140px;height:150px}
+#ep{unicode-bidi:isolate;position:absolute;right:0;top:0;height:46px;line-height:44px;padding:0 20px;border:2px solid var(--c);border-radius:30px;font-weight:800;font-size:26px;color:var(--i);direction:ltr;letter-spacing:1px}
+#ep em{font-style:normal;color:var(--cl)}
+#ser{position:absolute;left:0;top:4px;font-size:24px;color:rgba(238,223,204,.6)}
+#map{position:absolute;left:10px;right:10px;top:74px;height:70px}
+#mline{position:absolute;left:30px;right:30px;top:11px;height:3px;background:rgba(238,223,204,.18)}
+#mprog{position:absolute;right:30px;top:11px;height:3px;background:var(--c);width:0}
+.mn{position:absolute;top:0;width:26px;height:26px;margin-right:-13px;border-radius:50%;border:3px solid rgba(238,223,204,.35);background:#1c0424}
+.ml{position:absolute;top:34px;width:140px;margin-right:-70px;text-align:center;font-size:21px;color:rgba(238,223,204,.55);white-space:nowrap}
+.mv{position:absolute;top:-34px;width:90px;margin-right:-45px;text-align:center;font-size:22px;font-weight:800;direction:ltr}
+#dots{position:absolute;left:0;top:0}
+.sc{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.ctr{left:90px;right:90px;text-align:center}
+.h1{font-weight:800;font-size:74px;line-height:1.35}
+.h2{font-weight:700;font-size:56px;line-height:1.4}
+.t{font-weight:500;font-size:44px;line-height:1.5;color:rgba(238,223,204,.86)}
+.small{font-weight:500;font-size:30px;color:rgba(238,223,204,.7)}
+.u{position:relative;display:inline-block}
+.u>i{position:absolute;right:0;bottom:-6px;height:10px;width:100%;background:var(--c);border-radius:6px;transform-origin:right center;transform:scaleX(0)}
+.cop{color:var(--cl)}
+.tag{display:inline-block;border:2px solid rgba(185,106,75,.9);color:var(--cl);border-radius:40px;padding:4px 22px;font-size:28px;font-weight:700}
+.num{font-weight:800;font-size:170px;line-height:1;letter-spacing:-2px;direction:ltr;unicode-bidi:isolate}
+/* stat cards */
+.stat{position:absolute;top:470px;width:420px;height:150px;border-radius:28px;background:rgba(238,223,204,.06);border:2px solid rgba(238,223,204,.14);text-align:center;padding-top:14px}
+.stat b{display:block;font-weight:800;font-size:70px;line-height:1.1;direction:ltr}
+.stat span{font-size:30px;color:rgba(238,223,204,.75)}
+.legend{position:absolute;top:1200px;left:80px;right:80px;display:flex;justify-content:center;align-items:center;gap:44px;font-size:32px}
+.sq{display:inline-block;width:26px;height:26px;border-radius:7px;vertical-align:middle;margin-left:12px}
+/* order cards */
+.card{position:absolute;left:100px;right:100px;height:240px;border-radius:32px;background:linear-gradient(180deg,rgba(238,223,204,.09),rgba(238,223,204,.04));border:2px solid rgba(238,223,204,.16);padding:30px 150px 0 40px}
+.card .ic{position:absolute;right:34px;top:62px;width:96px;height:96px;border-radius:50%;border:3px solid var(--c);color:var(--cl);font-weight:800;font-size:54px;text-align:center;line-height:92px}
+.card .chip{position:absolute;left:34px;top:30px}
+.card .ti{padding-left:200px;font-weight:800;font-size:50px;line-height:1.35}
+.card .sb{padding-left:120px;font-size:36px;color:rgba(238,223,204,.78);margin-top:6px}
+.card .sol{position:absolute;left:34px;bottom:28px;background:var(--c);color:var(--i);border-radius:40px;padding:4px 24px;font-size:30px;font-weight:700}
+/* journey */
+.row{position:absolute;left:100px;right:100px;height:100px;border-radius:24px;background:rgba(238,223,204,.05);border:2px solid rgba(238,223,204,.12);overflow:hidden}
+.row .fill{position:absolute;right:0;top:0;bottom:0;background:linear-gradient(270deg,rgba(185,106,75,.75),rgba(185,106,75,.35));transform-origin:right center;transform:scaleX(0)}
+.row .n{position:absolute;right:22px;top:20px;width:58px;height:58px;border-radius:50%;background:var(--i);color:var(--p);font-weight:800;font-size:32px;text-align:center;line-height:60px}
+.row .l{position:absolute;right:104px;top:18px;font-weight:700;font-size:40px}
+.arr{position:absolute;left:120px;font-size:28px;font-weight:700;color:var(--i);background:var(--p);border:2px solid var(--c);border-radius:30px;padding:0 18px;height:40px;line-height:40px;direction:rtl}
+/* omni */
+.node{position:absolute;top:560px;width:330px;height:250px;border-radius:32px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.18);text-align:center}
+.node .lab{position:absolute;bottom:22px;left:0;right:0;font-weight:700;font-size:40px}
+.browser{position:absolute;left:95px;top:36px;width:140px;height:100px;border:4px solid var(--i);border-radius:14px}
+.browser:before{content:"";position:absolute;left:0;right:0;top:22px;border-top:4px solid var(--i)}
+.browser:after{content:"";position:absolute;left:12px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--i);box-shadow:16px 0 0 var(--i),32px 0 0 var(--i)}
+.bubble{position:absolute;left:105px;top:34px;width:120px;height:90px;border:4px solid var(--i);border-radius:28px}
+.bubble:after{content:"";position:absolute;left:18px;bottom:-22px;width:0;height:0;border-left:4px solid transparent;border-top:22px solid var(--i);border-right:24px solid transparent}
+.ord{position:absolute;top:900px;width:330px;height:150px;border-radius:24px;background:var(--i);color:var(--p);text-align:center;padding-top:22px}
+.ord b{display:block;font-size:36px;font-weight:800}
+.ord span{font-size:28px;font-weight:500}
+/* captions */
+#cap{position:absolute;left:70px;right:70px;top:1395px;text-align:center}
+#capbox{display:inline-block;background:rgba(18,0,22,.78);border-radius:26px;padding:14px 34px 20px;font-size:50px;font-weight:700;line-height:1.45;max-width:940px}
+#capbox .w{display:inline-block;margin:0 7px;position:relative}
+#capbox .k:after{content:"";position:absolute;right:0;left:0;bottom:2px;height:7px;border-radius:4px;background:var(--c)}
+.mark{font-weight:800;font-size:44px;letter-spacing:3px;direction:ltr}
+.mark em{font-style:normal;color:var(--cl)}
+.panel{position:absolute;top:470px;width:420px;height:700px;border-radius:32px;background:rgba(238,223,204,.05);border:2px solid rgba(238,223,204,.15);overflow:hidden}
+.plab{position:absolute;top:26px;left:0;right:0;text-align:center;font-weight:800;font-size:42px;line-height:1.3}
+.mini{position:absolute;left:40px;right:40px;height:50px;border-radius:12px;background:var(--i);color:var(--p);font-size:22px;font-weight:700;line-height:50px;padding:0 18px}
+.mini i{position:absolute;left:14px;top:17px;width:60px;height:16px;border-radius:8px;background:rgba(69,2,87,.25)}
+.role{position:absolute;left:100px;right:100px;height:180px;border-radius:30px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.16);padding:30px 150px 0 0}
+.role b{display:block;font-weight:800;font-size:52px;line-height:1.3;text-align:right}
+.role span{font-size:32px;color:rgba(238,223,204,.7)}
+.rn{position:absolute;right:34px;top:46px;width:86px;height:86px;border-radius:50%;background:var(--i);color:var(--p);font-weight:800;font-size:44px;text-align:center;line-height:88px}
+.rq{position:absolute;left:40px;top:40px;width:96px;height:96px;border-radius:50%;border:3px solid var(--c);color:var(--cl);font-style:normal;font-weight:800;font-size:60px;text-align:center;line-height:92px}
+.frow{position:absolute;left:100px;right:100px;height:104px;border-radius:24px;background:rgba(238,223,204,.05);border:2px solid rgba(238,223,204,.12);overflow:hidden}
+.frow .fill{position:absolute;right:0;left:0;top:0;bottom:0;background:linear-gradient(270deg,rgba(238,223,204,.95),rgba(238,223,204,.75));transform-origin:right center}
+.frow .fn{position:absolute;right:28px;top:10px;font-weight:800;font-size:60px;color:var(--p);direction:ltr}
+.frow .fl{position:absolute;right:220px;top:22px;font-weight:700;font-size:40px;color:var(--p)}
+.rate{position:absolute;right:120px;height:70px;border-radius:36px;background:var(--p);border:2px solid var(--c);padding:0 24px;line-height:66px;font-size:30px;white-space:nowrap}
+.rate b{font-weight:800;font-size:40px;direction:ltr;unicode-bidi:isolate}
+.loss{position:absolute;left:120px;height:70px;border-radius:36px;border:2px dashed rgba(238,223,204,.6);padding:0 22px;line-height:66px;font-size:30px;white-space:nowrap;background:var(--d)}
+.loss b{font-weight:800;font-size:38px;color:var(--cl);direction:ltr;unicode-bidi:isolate}
+.qc{position:absolute;left:100px;right:100px;height:190px;border-radius:30px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.16);padding:70px 36px 0}
+.qt{position:absolute;right:30px;top:20px}
+.qx{font-size:40px;font-weight:500;line-height:1.45}
+.qx b{font-weight:800;color:var(--cl)}
+.big2{position:absolute;top:480px;width:380px;height:420px;border-radius:36px;background:rgba(238,223,204,.07);border:3px solid rgba(238,223,204,.3);text-align:center;padding-top:70px}
+.big2 b{display:block;font-weight:800;font-size:120px;line-height:1.3}
+.big2 span{font-size:40px;color:rgba(238,223,204,.8)}
+.gd{position:absolute;width:36px;height:36px;border-radius:9px;border:3px solid var(--c)}
+.vb{position:absolute;top:480px;width:300px;height:680px}
+.vfill{position:absolute;bottom:60px;left:30px;right:30px;background:var(--i);border-radius:18px 18px 6px 6px;transform-origin:bottom}
+.vnum{position:absolute;left:-40px;right:-40px;text-align:center;font-weight:800;font-size:50px}
+.vlab{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:34px;color:rgba(238,223,204,.75)}
+.jn{position:absolute;top:60px;width:44px;height:44px;margin-right:-22px;border-radius:50%;border:4px solid var(--i);background:#1c0424}
+.jl{position:absolute;top:120px;width:160px;margin-right:-80px;text-align:center;font-size:28px;font-weight:700}
+.adc{position:absolute;top:470px;width:400px;height:560px;border-radius:34px;background:rgba(238,223,204,.07);border:2px solid rgba(238,223,204,.2);text-align:center;padding-top:36px}
+.adc b{display:block;font-weight:800;font-size:50px}
+.adc span{font-size:32px;color:rgba(238,223,204,.78)}
+.aud{position:absolute;left:30px;right:30px;top:190px;bottom:30px}
+.aud i{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--i)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+  <div id="cam">
+    <!-- A: title + avatar -->
+    <div class="sc" id="sA">
+      <div class="abs ctr t" id="a0" style="top:250px">الحلقة</div>
+      <div class="abs ctr" id="a1" style="top:310px;font-weight:800;font-size:100px;line-height:1.1" dir="ltr">02 <span class="cop">/ 13</span></div>
+      <div class="abs" id="aimg" style="left:170px;right:170px;top:460px;height:560px;border-radius:36px;overflow:hidden;border:2px solid rgba(238,223,204,.25);box-shadow:0 40px 90px rgba(0,0,0,.5)"><img id="aimgi" src="../src/avatar_sitting.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,0,22,0) 55%,rgba(18,0,22,.85) 100%)"></div></div>
+      <div class="abs ctr h1" id="a2" style="top:1050px;font-size:64px">إزاي تعرف العميل</div>
+      <div class="abs ctr h1" id="a3" style="top:1140px;font-size:64px">ليه <span class="u cop">ماكملش شراء؟<i id="a3u"></i></span></div>
+    </div>
+    <!-- B: orders up, profit down -->
+    <div class="sc" id="sB">
+      <div class="abs ctr h2" id="b0" style="top:250px">لو إنت <span dir="ltr">Media Buyer</span><br>أو صاحب بيزنس</div>
+      <div class="panel" id="bp1" style="right:100px"><div class="plab">أوردرات كتير<br><span class="small">عالداشبورد</span></div><div id="stack"></div></div>
+      <div class="panel" id="bp2" style="left:100px"><div class="plab">صافي أرباحك<br><span class="small">آخر الشهر</span></div>
+        <div id="expl" style="position:absolute;left:40px;right:40px;top:250px;border-top:4px dashed rgba(238,223,204,.7)"></div>
+        <div class="small" id="expt" style="position:absolute;right:40px;top:205px">المتوقع</div>
+        <div id="pbar" style="position:absolute;left:130px;right:130px;bottom:40px;height:240px;background:var(--i);border-radius:16px 16px 6px 6px;transform-origin:bottom;transform:scaleY(0)"></div>
+        <div id="pgap" style="position:absolute;left:130px;right:130px;top:254px;height:166px;border:3px dashed var(--c);border-bottom:none;border-radius:12px 12px 0 0"></div>
+        <div id="pless" class="tag" style="position:absolute;left:150px;top:310px;background:var(--d)">أقل</div>
+      </div>
+    </div>
+    <!-- C: who is to blame -->
+    <div class="sc" id="sC">
+      <div class="abs ctr h2" id="c0" style="top:250px">المشكلة عند مين؟</div>
+      <div class="abs ctr h2" id="c0b" style="top:250px">قبل ما تحكم على أداء<br>أي حد فيهم..</div>
+      <div class="role" id="r1" style="top:480px"><div class="rn">1</div><b dir="ltr">Media Buyer</b><span>مرحلة الإعلان</span><i class="rq">؟</i></div>
+      <div class="role" id="r2" style="top:700px"><div class="rn">2</div><b>فريق التأكيد</b><span>مرحلة التأكيد</span><i class="rq">؟</i></div>
+      <div class="role" id="r3" style="top:920px"><div class="rn">3</div><b>شركة الشحن</b><span>مرحلة الشحن والتسليم</span><i class="rq">؟</i></div>
+      <div class="abs ctr" id="c4" style="top:1140px;font-weight:800;font-size:84px"><span class="u">احسبها معايا<i id="c4u"></i></span></div>
+    </div>
+    <!-- D: the numbers -->
+    <div class="sc" id="sD">
+      <div class="abs ctr h2" id="d0" style="top:270px">لو عندك 1000 أوردر عالداشبورد</div>
+      <div class="abs ctr h2" id="d1" style="top:270px">نسبة كل مرحلة.. من اللي قبلها</div>
+      <div class="abs ctr h2" id="d2" style="top:270px">وقفوا فين؟</div>
+      <div class="abs ctr" id="dtag" style="top:365px"><span class="tag">مثال افتراضي</span></div>
+      <div id="frows"></div>
+    </div>
+    <!-- D2: 50% -->
+    <div class="sc" id="sD2">
+      <div class="abs ctr" id="e0" style="top:420px;font-weight:800;font-size:230px;line-height:1" dir="ltr">50<span class="cop">%</span></div>
+      <div class="abs ctr t" id="e1" style="top:700px" dir="ltr">500 ÷ 1000</div>
+      <div class="abs ctr h2" id="e2" style="top:820px">بس من إجمالي الأوردرات</div>
+      <div class="abs ctr h2" id="e3" style="top:910px"><span class="u">اتحولت لمبيعات فعلية<i id="e3u"></i></span></div>
+    </div>
+    <!-- E: questions -->
+    <div class="sc" id="sE">
+      <div class="abs" id="qav" style="left:465px;top:240px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:4px solid var(--c)"><img src="../src/avatar_thinking.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%"></div>
+      <div class="abs ctr h2" id="q0" style="top:410px">بس هنا لازم تسأل نفسك</div>
+      <div class="qc" id="q1" style="top:530px;height:270px"><span class="tag qt">الإعلان</span><div class="qx">الناس اللي طلبت.. <b>مؤهلين فعلًا</b> للشراء؟</div><div class="qx" id="q1b" style="margin-top:14px">ولا الإعلان بيجيبلك <b dir="ltr">Fake Orders</b>؟</div></div>
+      <div class="qc" id="q2" style="top:830px"><span class="tag qt">التأكيد</span><div class="qx">فريق التأكيد بيتواصل <b>بسرعة</b>.. وبيتابع كويس؟</div></div>
+      <div class="qc" id="q3" style="top:1040px"><span class="tag qt">الشحن</span><div class="qx">شركة الشحن بتوصّل <b>في الوقت المتفق عليه</b>؟</div></div>
+    </div>
+    <!-- F: where vs why -->
+    <div class="sc" id="sF">
+      <div class="big2" id="f1" style="right:100px"><b>فين؟</b><span>تحديد المرحلة</span></div>
+      <div class="abs" id="fne" style="left:0;right:0;top:640px;text-align:center;font-weight:800;font-size:110px;color:var(--cl)">≠</div>
+      <div class="big2" id="f2" style="left:100px;border-color:var(--c)"><b class="cop">ليه؟</b><span>سبب الفقد</span></div>
+      <div class="abs ctr h2" id="f3" style="top:1000px">حاجة.. <span class="u">وحاجة تانية<i id="f3u"></i></span></div>
+    </div>
+    <!-- G: not every undelivered = returned -->
+    <div class="sc" id="sG">
+      <div class="abs ctr h2" id="g0" style="top:270px">مش كل أوردر ماتسلمش..</div>
+      <div class="abs ctr h1" id="g1" style="top:360px"><span class="u">يبقى مرتجع<i id="g1s" style="bottom:auto;top:55%;height:9px"></i></span></div>
+      <div id="gdots" style="position:absolute;left:290px;top:520px;width:500px;height:500px"></div>
+      <div class="abs ctr" id="g2" style="top:1050px"><span class="tag" style="font-size:36px;padding:8px 30px">ممكن لسه محتاج متابعة</span></div>
+    </div>
+    <!-- H: 1M vs 1.5M -->
+    <div class="sc" id="sH">
+      <div class="abs ctr h2" id="h0" style="top:250px">تحسين المراحل دي<br>ممكن يكون هو الفرق</div>
+      <div class="vb" id="hb1" style="right:560px"><div class="vfill" id="hf1" style="height:380px"></div><div class="vnum" id="hn1" dir="ltr">1,000,000</div><div class="vlab">براند</div></div>
+      <div class="vb" id="hb2" style="right:220px"><div class="vfill" id="hf2" style="height:570px;background:var(--c)"></div><div class="vnum cop" id="hn2" dir="ltr">1,500,000</div><div class="vlab">براند</div></div>
+      <div class="abs ctr t" id="hcur" style="top:1180px">جنيه مبيعات · <b style="color:var(--i)">بنفس ميزانية الإعلانات</b></div>
+      <div class="abs" id="htag" style="top:455px;left:100px"><span class="tag">مثال توضيحي</span></div>
+    </div>
+    <!-- I: formula -->
+    <div class="sc" id="sI">
+      <div class="abs ctr h2" id="i0" style="top:250px">وعشان تحدد مكان المشكلة</div>
+      <div class="abs" id="ibox" style="left:100px;right:100px;top:380px;height:520px;border-radius:36px;background:rgba(238,223,204,.06);border:2px solid rgba(238,223,204,.18)"></div>
+      <div class="abs ctr" id="i1" style="top:420px;font-weight:700;font-size:44px;line-height:1.4">الأوردرات اللي <span class="cop">وصلت</span><br>للمرحلة التالية</div>
+      <div class="abs" id="iline" style="left:190px;right:190px;top:580px;height:6px;border-radius:4px;background:var(--i);transform-origin:center"></div>
+      <div class="abs ctr" id="i2" style="top:610px;font-weight:700;font-size:44px;line-height:1.4">الأوردرات اللي <span class="cop">بدأت</span><br>المرحلة</div>
+      <div class="abs ctr" id="i3" style="top:775px;font-weight:800;font-size:64px" dir="ltr">× 100</div>
+      <div class="abs ctr t" id="i4" style="top:950px" dir="rtl">مثال: <span dir="ltr">600 ÷ 700 × 100 ≈ 86%</span></div>
+      <div class="abs ctr" id="i5" style="top:1060px"><span class="tag" style="font-size:34px;padding:8px 30px">نفس دفعة الأوردرات.. من أول مرحلة لآخرها</span></div>
+    </div>
+    <!-- J: where you lose them -->
+    <div class="sc" id="sJ">
+      <div class="abs ctr h2" id="j0" style="top:250px">كده هتعرف <span class="u">فين<i id="j0u"></i></span> بتفقد عملائك</div>
+      <div id="jmap" style="position:absolute;left:90px;right:90px;top:560px;height:200px"></div>
+      <div class="abs" id="jpin" style="top:430px;width:180px;margin-right:-90px;text-align:center"><span style="display:inline-block;background:var(--c);color:var(--i);border-radius:20px;padding:6px 20px;font-weight:800;font-size:32px">هنا</span><div style="width:0;height:0;margin:0 auto;border-left:16px solid transparent;border-right:16px solid transparent;border-top:22px solid var(--c)"></div></div>
+      <div class="abs" id="jwhy" style="top:780px;width:400px;margin-right:-200px;text-align:center"><span class="tag" style="font-size:32px;white-space:nowrap">وتبحث عن الأسباب</span></div>
+      <div class="abs ctr h2" id="j1" style="top:960px">قرارات مبنية على <span class="u">توقعات<i id="j1s" style="bottom:auto;top:55%;height:8px"></i></span></div>
+      <div class="abs ctr h2 cop" id="j2" style="top:1060px">← مبنية على أرقام</div>
+    </div>
+    <!-- K: guide -->
+    <div class="sc" id="sK">
+      <div class="abs ctr h2" id="k0" style="top:250px">دي واحدة من طرق<br><span class="u">تحليل رحلة العميل<i id="k0u"></i></span></div>
+      <div class="abs" id="kcov" style="left:110px;width:860px;top:470px;height:717px;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);border:2px solid rgba(238,223,204,.25)"><img src="../src/cover.jpg" style="width:100%;height:100%;display:block"></div>
+      <div class="abs ctr mark" id="k1" style="top:1215px">SMART <em>TOOLS</em></div>
+    </div>
+    <!-- L: open loop -->
+    <div class="sc" id="sL">
+      <div class="abs ctr h2" id="l0" style="top:250px">هل الإعلان اللي كان شغال..</div>
+      <div class="adc" id="l1" style="right:100px"><b>إعلان مباشر</b><span>بيستهدف شريحة واحدة</span><div class="aud" id="aud1"></div></div>
+      <div class="abs" id="lor" style="left:0;right:0;top:640px;text-align:center;font-weight:800;font-size:46px;color:var(--cl)">ولا</div>
+      <div class="adc" id="l2" style="left:100px"><b>إعلان عام</b><span>بيخاطب شريحة كبيرة</span><div class="aud" id="aud2"></div></div>
+      <div class="abs ctr h2" id="l3" style="top:1080px"><span class="u">وسبّب المشكلة دي؟<i id="l3u"></i></span></div>
+    </div>
+    <!-- M: next episode -->
+    <div class="sc" id="sM">
+      <div class="abs ctr t" id="m0" style="top:470px">الحلقة الجاية</div>
+      <div class="abs ctr" id="m1" style="top:560px;font-weight:800;font-size:150px;line-height:1.1" dir="ltr">03 <span class="cop">/ 13</span></div>
+      <div class="abs ctr" id="m2" style="top:790px;font-weight:800;font-size:68px;line-height:1.45">إعلان مباشر<br><span class="u">ولا إعلان عام؟<i id="m2u"></i></span></div>
+    </div>
+  </div>
+  <div id="vig"></div>
+  <div id="hud">
+    <div id="ep" dir="ltr">02 <em>/ 13</em></div>
+    <div id="ser">سلسلة «عميلك وقف فين؟»</div>
+    <div id="map"><div id="mline"></div><div id="mprog"></div><div id="mnodes"></div></div>
+  </div>
+  <div id="cap"><span id="capbox"></span></div>
+</div>
+<script>
+const CAPS = __CAPS__;
+const SHOWCAP = new URLSearchParams(location.search).get('cap') !== '0';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, d) => clamp((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+// element in/out with upward flow
+function show(el, t, at, o = {}) {
+  if (typeof el === 'string') el = $(el);
+  const d = o.dur ?? .45, dy = o.dy ?? 36;
+  let k = (o.pop ? back : eo)(P(t, at, d));
+  let y = (1 - k) * dy, s = o.sc ? lerp(o.sc, 1, k) : 1;
+  if (o.out != null) { const q = eo(P(t, o.out, o.od ?? .3)); k *= 1 - q; y -= q * (o.oy ?? 30); }
+  el.style.opacity = clamp(k, 0, 1);
+  el.style.transform = `translateY(${y}px) scale(${s})`;
+}
+function under(id, t, at, d = .35) { $(id).style.transform = `scaleX(${eo(P(t, at, d))})`; }
+function scene(id, t, a, b) {
+  const el = $(id);
+  const k = eo(P(t, a, .35)) * (1 - eo(P(t, b - .3, .3)));
+  el.style.opacity = k;
+  el.style.visibility = k <= 0.001 ? 'hidden' : 'visible';
+  const outY = -50 * eo(P(t, b - .3, .3)), inY = 50 * (1 - eo(P(t, a, .35)));
+  el.style.transform = `translateY(${inY + outY}px)`;
+}
+// ---------- grain ----------
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const gc = $('grain').getContext('2d'); const gimg = gc.createImageData(540, 960);
+for (let i = 0; i < gimg.data.length; i += 4) { const v = Math.floor(rnd() * 255); gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v; gimg.data[i + 3] = 255; }
+gc.putImageData(gimg, 0, 0); $('grain').style.width = '1080px'; $('grain').style.height = '1920px';
+// ---------- captions ----------
+let lastCap = -1;
+function caption(t) {
+  const box = $('capbox');
+  if (!SHOWCAP) { box.style.display = 'none'; return; }
+  let i = -1; CAPS.forEach((c, j) => { if (t >= c.start - .02 && t < c.end + .15) i = j; });
+  if (i < 0) { box.style.opacity = 0; return; }
+  const c = CAPS[i];
+  if (i !== lastCap) { box.innerHTML = c.words.map((w, j) => `<span class="w${w.k ? ' k' : ''}" id="cw${j}">${w.w}</span>`).join(' '); lastCap = i; }
+  c.words.forEach((w, j) => { const e = $('cw' + j); const k = P(t, w.at - .03, .12); e.style.opacity = lerp(.38, 1, k); });
+  const k = eo(P(t, c.start - .02, .15)) * (1 - P(t, c.end + .05, .1));
+  box.style.opacity = k; box.style.transform = `translateY(${(1 - eo(P(t, c.start - .02, .15))) * 14}px)`;
+}
+// ---------- B: order stack ----------
+for (let i = 0; i < 8; i++) $('stack').insertAdjacentHTML('beforeend', `<div class="mini" id="mk${i}" style="bottom:${40 + i * 62}px">أوردر جديد<i></i></div>`);
+// ---------- D: funnel rows ----------
+const FR = [[1000, 'أوردر متسجّل', 21.44], [700, 'اتأكد', 23.42], [600, 'اتشحن', 24.80], [500, 'استلم', 26.14]];
+const FY = [470, 680, 890, 1100];
+FR.forEach(([v, l], i) => $('frows').insertAdjacentHTML('beforeend',
+  `<div class="frow" id="fr${i}" style="top:${FY[i]}px"><div class="fill" id="ff${i}"></div><div class="fn" id="fn${i}">0</div><div class="fl">${l}</div></div>`));
+const RATES = [['70%', 'تأكيد', '700 ÷ 1000', 28.14], ['≈86%', 'شحن من المؤكد', '600 ÷ 700', 31.22], ['≈83%', 'تسليم من المشحون', '500 ÷ 600', 34.86]];
+const LOSS = [['300', 'وقفوا قبل التأكيد', 36.90], ['100', 'قبل الشحن', 38.56], ['100', 'لسه ماستلموش', 39.76]];
+RATES.forEach(([p, l, f], i) => $('frows').insertAdjacentHTML('beforeend',
+  `<div class="rate" id="ra${i}" style="top:${FY[i] + 118}px">↓ <b>${p}</b> <span class="small" dir="ltr">(${f})</span></div>`));
+LOSS.forEach(([n, l], i) => $('frows').insertAdjacentHTML('beforeend',
+  `<div class="loss" id="lo${i}" style="top:${FY[i] + 118}px"><b>−${n}</b> ${l}</div>`));
+// ---------- G: 100 open orders ----------
+for (let i = 0; i < 100; i++) $('gdots').insertAdjacentHTML('beforeend', `<div class="gd" id="gd${i}" style="left:${(i % 10) * 50 + 7}px;top:${Math.floor(i / 10) * 50 + 7}px"></div>`);
+// ---------- J: big journey map ----------
+const JL = ['الإعلان', 'التصفح', 'المنتج', 'الأوردر', 'التأكيد', 'الشحن', 'الاستلام'];
+const jx = i => 40 + 820 * i / 6;
+$('jmap').insertAdjacentHTML('beforeend', `<div style="position:absolute;left:40px;right:40px;top:80px;height:4px;background:rgba(238,223,204,.3)"></div>`);
+JL.forEach((l, i) => $('jmap').insertAdjacentHTML('beforeend', `<div class="jn" id="jn${i}" style="right:${jx(i)}px"></div><div class="jl" style="right:${jx(i)}px">${l}</div>`));
+$('jpin').style.right = (90 + jx(4)) + 'px'; $('jwhy').style.right = (90 + jx(4)) + 'px';
+// ---------- L: audiences ----------
+let s2 = 11; const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 40; i++) { const a = r2() * 6.283, rr = 60 * Math.sqrt(r2()); $('aud1').insertAdjacentHTML('beforeend', `<i id="au1${i}" style="left:${170 + rr * Math.cos(a)}px;top:${160 + rr * Math.sin(a)}px"></i>`); }
+for (let i = 0; i < 40; i++) $('aud2').insertAdjacentHTML('beforeend', `<i id="au2${i}" style="left:${10 + r2() * 310}px;top:${10 + r2() * 300}px;opacity:.75"></i>`);
+$('aud1').insertAdjacentHTML('afterbegin', `<div style="position:absolute;left:88px;top:78px;width:180px;height:180px;border-radius:50%;border:3px solid var(--c)"></div>`);
+// ---------- HUD ----------
+const MAPL = ['الإعلان', 'التصفح', 'المنتج', 'الأوردر', 'التأكيد', 'الشحن', 'الاستلام'];
+const MW = 900, mx = i => 30 + (MW - 60) * i / 6;
+MAPL.forEach((l, i) => $('mnodes').insertAdjacentHTML('beforeend',
+  `<div class="mn" id="mn${i}" style="right:${mx(i)}px"></div><div class="ml" id="ml${i}" style="right:${mx(i)}px">${l}</div>`));
+[[3, '1000'], [4, '700'], [5, '600'], [6, '500']].forEach(([i, v]) => $('mnodes').insertAdjacentHTML('beforeend', `<div class="mv" id="mv${i}" style="right:${mx(i)}px">${v}</div>`));
+function hud(t) {
+  show('hud', t, 0.1, { dy: -16, dur: .5 });
+  const lv = Array(7).fill(t >= 20.6 ? 1 : 0);
+  const focus = (a, b, nodes) => { if (t >= a && t < b) nodes.forEach(n => lv[n] = 2); };
+  focus(14.2, 20.6, [0]); focus(15.32, 20.6, [4]); focus(16.18, 20.6, [5, 6]);
+  focus(27.6, 29.0, [4]); focus(29.7, 32.5, [5]); focus(33.2, 36.2, [6]);
+  focus(36.9, 38.5, [4]); focus(38.56, 39.7, [5]); focus(39.76, 41.1, [6]);
+  focus(47.78, 54.4, [0, 3]); focus(54.5, 59.6, [4]); focus(59.66, 63.2, [5, 6]);
+  focus(94.9, 100.5, [4]); focus(109.86, 200, [0]);
+  for (let i = 0; i < 7; i++) {
+    const n = $('mn' + i), l = $('ml' + i);
+    const pulse = t >= 118.9 && i === 0 ? 1 + .25 * Math.abs(Math.sin((t - 118.9) * 4)) : lv[i] === 2 ? 1.15 : 1;
+    n.style.borderColor = lv[i] === 2 ? '#B96A4B' : lv[i] === 1 ? '#EEDFCC' : 'rgba(238,223,204,.35)';
+    n.style.background = lv[i] === 2 ? '#B96A4B' : lv[i] === 1 ? '#EEDFCC' : '#1c0424';
+    n.style.transform = `scale(${pulse})`;
+    l.style.color = lv[i] ? (lv[i] === 2 ? '#D4906F' : '#EEDFCC') : 'rgba(238,223,204,.55)';
+    l.style.fontWeight = lv[i] ? 700 : 500;
+  }
+  FR.forEach(([, , at], k) => show('mv' + (k + 3), t, at, { dy: 8, out: 45.3 }));
+  $('mprog').style.width = `${(MW - 60) * (t < 20.6 ? 0 : eo(P(t, 21.4, 5)))}px`;
+}
+// ---------- main ----------
+window.render = function (t) {
+  $('glow').style.transform = `translate(${Math.sin(t * .23) * 60}px, ${Math.cos(t * .17) * 80}px)`;
+  $('grain').style.transform = `translate(${(Math.floor(t * 12) % 4) * -3}px, ${(Math.floor(t * 12) % 3) * -3}px)`;
+  const sc = [[0, 5.9], [5.9, 12.9], [12.9, 20.6], [20.6, 41.1], [41.1, 45.4], [45.4, 63.2], [63.2, 68], [68, 73.2], [73.2, 82], [82, 94.2], [94.2, 100.5], [100.5, 109.8], [109.8, 118.9], [118.9, 123]];
+  const cur = sc.find(s => t >= s[0] && t < s[1]) || sc[sc.length - 1];
+  let z = 1 + .03 * P(t, cur[0], cur[1] - cur[0]);
+  for (const b of [0.82, 11.76, 19.78, 41.88, 70.8, 79.72, 95.28, 119.42]) z += .018 * Math.sin(Math.PI * P(t, b, .35));
+  $('cam').style.transform = `scale(${z})`;
+  // A
+  scene('sA', t, 0, 5.9);
+  show('a0', t, 0.0); show('a1', t, 0.82, { pop: 1, sc: .7 });
+  show('aimg', t, 0.1, { dur: .7, dy: 60, sc: .94 }); $('aimgi').style.transform = `scale(${1.02 + .06 * P(t, 0, 6)})`;
+  show('a2', t, 1.62); show('a3', t, 2.76); under('a3u', t, 3.26);
+  // B
+  scene('sB', t, 5.9, 12.95);
+  show('b0', t, 6.0);
+  show('bp1', t, 8.0, { dy: 50 }); show('bp2', t, 10.0, { dy: 50 });
+  for (let i = 0; i < 8; i++) show('mk' + i, t, 8.7 + i * .09, { dy: -40, dur: .3 });
+  show('expl', t, 10.6, { dy: 0 }); show('expt', t, 10.6, { dy: 0 });
+  $('pbar').style.transform = `scaleY(${eo(P(t, 10.8, .9))})`;
+  show('pgap', t, 11.76, { dy: 0 }); show('pless', t, 11.8, { pop: 1, sc: .6, dy: 0 });
+  // C
+  scene('sC', t, 12.9, 20.62);
+  show('c0', t, 12.92, { out: 16.7 }); show('c0b', t, 16.86, { out: 19.6 });
+  [['r1', 14.2], ['r2', 15.32], ['r3', 16.18]].forEach(([id, at]) => {
+    show(id, t, at, { dy: 40 }); $(id).style.opacity *= lerp(1, .35, eo(P(t, 17.76, .4)));
+  });
+  show('c4', t, 19.78, { pop: 1, sc: .8 }); under('c4u', t, 20.06);
+  // D
+  scene('sD', t, 20.6, 41.2);
+  show('d0', t, 20.64, { out: 26.5 }); show('dtag', t, 21.5, { out: 26.5 });
+  show('d1', t, 26.7, { out: 36.1 }); show('d2', t, 36.28);
+  FR.forEach(([v, , at], i) => {
+    show('fr' + i, t, at - .1, { dy: 30 });
+    const k = eo(P(t, at, .6));
+    $('ff' + i).style.transform = `scaleX(${k * v / 1000})`;
+    $('fn' + i).textContent = Math.round(v * k);
+  });
+  RATES.forEach((r, i) => show('ra' + i, t, r[3], { pop: 1, sc: .7, dy: 0 }));
+  LOSS.forEach((r, i) => show('lo' + i, t, r[2], { pop: 1, sc: .7, dy: 0 }));
+  // D2
+  scene('sD2', t, 41.1, 45.45);
+  show('e0', t, 41.88, { pop: 1, sc: .6 }); show('e1', t, 42.3); show('e2', t, 42.72); show('e3', t, 43.98); under('e3u', t, 44.9);
+  // E
+  scene('sE', t, 45.4, 63.25);
+  show('qav', t, 45.46, { pop: 1, sc: .6 }); show('q0', t, 45.6);
+  show('q1', t, 47.78, { dy: 40 }); show('q1b', t, 50.9, { dy: 14 });
+  show('q2', t, 54.5, { dy: 40 }); show('q3', t, 59.66, { dy: 40 });
+  // F
+  scene('sF', t, 63.2, 68.05);
+  show('f1', t, 63.46, { pop: 1, sc: .85 }); show('fne', t, 65.34, { pop: 1, sc: .4, dy: 0 }); show('f2', t, 66.5, { pop: 1, sc: .85 });
+  show('f3', t, 67.24); under('f3u', t, 67.66);
+  // G
+  scene('sG', t, 68.0, 73.25);
+  show('g0', t, 68.06); show('g1', t, 70.58); under('g1s', t, 71.2, .3);
+  for (let i = 0; i < 100; i++) {
+    const e = $('gd' + i); show(e, t, 68.3 + (i % 10) * .02 + Math.floor(i / 10) * .04, { dy: 0, sc: .3, dur: .3 });
+    const pk = Math.sin(Math.PI * P(t, 72.22 + (i % 10) * .03, .5));
+    e.style.background = `rgba(185,106,75,${.6 * pk})`;
+  }
+  show('g2', t, 72.22, { pop: 1, sc: .7 });
+  // H
+  scene('sH', t, 73.2, 82.05);
+  show('h0', t, 73.22); show('htag', t, 76.3);
+  show('hb1', t, 76.2, { dy: 30 }); show('hb2', t, 78.46, { dy: 30 });
+  const k1 = eo(P(t, 77.2, .8)), k2 = eo(P(t, 79.2, .9));
+  $('hf1').style.transform = `scaleY(${k1})`; $('hf2').style.transform = `scaleY(${k2})`;
+  $('hn1').style.top = `${620 - 380 * k1 - 80}px`; $('hn2').style.top = `${620 - 570 * k2 - 80}px`;
+  $('hn1').textContent = Math.round(1000000 * k1).toLocaleString('en-US'); $('hn2').textContent = Math.round(1500000 * k2).toLocaleString('en-US');
+  show('hcur', t, 80.3);
+  // I
+  scene('sI', t, 82.0, 94.25);
+  show('i0', t, 82.0); show('ibox', t, 84.2, { dy: 30 });
+  show('i1', t, 85.06); $('iline').style.transform = `scaleX(${eo(P(t, 87.0, .4))})`; show('i2', t, 87.54);
+  show('i3', t, 89.74, { pop: 1, sc: .6 }); show('i4', t, 90.62); show('i5', t, 92.62, { pop: 1, sc: .8 });
+  // J
+  scene('sJ', t, 94.2, 100.6);
+  show('j0', t, 94.2); under('j0u', t, 95.28); show('jmap', t, 94.4);
+  for (let i = 0; i < 7; i++) { const e = $('jn' + i); const on = t >= 95.28 && i === 4; e.style.background = on ? '#B96A4B' : '#1c0424'; e.style.borderColor = on ? '#B96A4B' : '#EEDFCC'; }
+  show('jpin', t, 95.28, { pop: 1, sc: .5, dy: -60 }); show('jwhy', t, 96.9, { dy: 20 });
+  show('j1', t, 98.1); under('j1s', t, 99.96, .3); show('j2', t, 100.1, { dur: .3 });
+  // K
+  scene('sK', t, 100.5, 109.85);
+  show('k0', t, 100.58); under('k0u', t, 102.58);
+  show('kcov', t, 104.26, { dur: .6, dy: 80, sc: .9 }); show('k1', t, 106.18);
+  // L
+  scene('sL', t, 109.8, 118.95);
+  show('l0', t, 109.86);
+  show('l1', t, 112.14, { dy: 40 }); show('lor', t, 114.82, { pop: 1, sc: .5, dy: 0 }); show('l2', t, 114.94, { dy: 40 });
+  for (let i = 0; i < 40; i++) { show('au1' + i, t, 113.0 + i * .012, { dy: 0, sc: .2, dur: .25 }); show('au2' + i, t, 116.14 + i * .012, { dy: 0, sc: .2, dur: .25 }); }
+  show('l3', t, 116.88); under('l3u', t, 117.66);
+  // M
+  scene('sM', t, 118.9, 999);
+  show('m0', t, 118.96); show('m1', t, 119.42, { pop: 1, sc: .7 }); show('m2', t, 119.7); under('m2u', t, 120.3);
+  hud(t);
+  caption(t);
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode())));
+</script>
+</body>
+</html>

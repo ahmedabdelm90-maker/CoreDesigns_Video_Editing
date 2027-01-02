@@ -1,0 +1,127 @@
+<div id="stage">
+  <div id="glow"></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+  <div id="cam">
+    <!-- A: title + avatar -->
+    <div class="sc" id="sA">
+      <div class="abs ctr t" id="a0" style="top:250px">الحلقة</div>
+      <div class="abs ctr" id="a1" style="top:310px;font-weight:800;font-size:100px;line-height:1.1" dir="ltr">02 <span class="cop">/ 13</span></div>
+      <div class="abs" id="aimg" style="left:170px;right:170px;top:460px;height:560px;border-radius:36px;overflow:hidden;border:2px solid rgba(238,223,204,.25);box-shadow:0 40px 90px rgba(0,0,0,.5)"><img id="aimgi" src="../src/avatar_sitting.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,0,22,0) 55%,rgba(18,0,22,.85) 100%)"></div></div>
+      <div class="abs ctr h1" id="a2" style="top:1050px;font-size:64px">إزاي تعرف العميل</div>
+      <div class="abs ctr h1" id="a3" style="top:1140px;font-size:64px">ليه <span class="u cop">ماكملش شراء؟<i id="a3u"></i></span></div>
+    </div>
+    <!-- B: orders up, profit down -->
+    <div class="sc" id="sB">
+      <div class="abs ctr h2" id="b0" style="top:250px">لو إنت <span dir="ltr">Media Buyer</span><br>أو صاحب بيزنس</div>
+      <div class="panel" id="bp1" style="right:100px"><div class="plab">أوردرات كتير<br><span class="small">عالداشبورد</span></div><div id="stack"></div></div>
+      <div class="panel" id="bp2" style="left:100px"><div class="plab">صافي أرباحك<br><span class="small">آخر الشهر</span></div>
+        <div id="expl" style="position:absolute;left:40px;right:40px;top:250px;border-top:4px dashed rgba(238,223,204,.7)"></div>
+        <div class="small" id="expt" style="position:absolute;right:40px;top:205px">المتوقع</div>
+        <div id="pbar" style="position:absolute;left:130px;right:130px;bottom:40px;height:380px;background:var(--i);border-radius:16px 16px 6px 6px;transform-origin:bottom;transform:scaleY(0)"></div>
+        <div id="pgap" style="position:absolute;left:130px;right:130px;top:254px;height:204px;border:3px dashed var(--c);border-bottom:none;border-radius:12px 12px 0 0"></div>
+        <div id="pless" class="tag" style="position:absolute;left:100px;top:330px;background:var(--d)">أقل</div>
+      </div>
+    </div>
+    <!-- C: who is to blame -->
+    <div class="sc" id="sC">
+      <div class="abs ctr h2" id="c0" style="top:250px">المشكلة عند مين؟</div>
+      <div class="abs ctr h2" id="c0b" style="top:250px">قبل ما تحكم على أداء<br>أي حد فيهم..</div>
+      <div class="role" id="r1" style="top:480px"><div class="rn">1</div><b dir="ltr">Media Buyer</b><span>مرحلة الإعلان</span><i class="rq">؟</i></div>
+      <div class="role" id="r2" style="top:700px"><div class="rn">2</div><b>فريق التأكيد</b><span>مرحلة التأكيد</span><i class="rq">؟</i></div>
+      <div class="role" id="r3" style="top:920px"><div class="rn">3</div><b>شركة الشحن</b><span>مرحلة الشحن والتسليم</span><i class="rq">؟</i></div>
+      <div class="abs ctr" id="c4" style="top:1140px;font-weight:800;font-size:84px"><span class="u">احسبها معايا<i id="c4u"></i></span></div>
+    </div>
+    <!-- D: the numbers -->
+    <div class="sc" id="sD">
+      <div class="abs ctr h2" id="d0" style="top:270px">لو عندك 1000 أوردر عالداشبورد</div>
+      <div class="abs ctr h2" id="d1" style="top:270px">نسبة كل مرحلة.. من اللي قبلها</div>
+      <div class="abs ctr h2" id="d2" style="top:270px">وقفوا فين؟</div>
+      <div class="abs ctr" id="dtag" style="top:365px"><span class="tag">مثال افتراضي</span></div>
+      <div id="frows"></div>
+    </div>
+    <!-- D2: 50% -->
+    <div class="sc" id="sD2">
+      <div class="abs ctr" id="e0" style="top:420px;font-weight:800;font-size:230px;line-height:1" dir="ltr">50<span class="cop">%</span></div>
+      <div class="abs ctr t" id="e1" style="top:700px" dir="ltr">500 ÷ 1000</div>
+      <div class="abs ctr h2" id="e2" style="top:820px">بس من إجمالي الأوردرات</div>
+      <div class="abs ctr h2" id="e3" style="top:910px"><span class="u">اتحولت لمبيعات فعلية<i id="e3u"></i></span></div>
+    </div>
+    <!-- E: questions -->
+    <div class="sc" id="sE">
+      <div class="abs" id="qav" style="left:465px;top:240px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:4px solid var(--c)"><img src="../src/avatar_thinking.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%"></div>
+      <div class="abs ctr h2" id="q0" style="top:410px">بس هنا لازم تسأل نفسك</div>
+      <div class="qc" id="q1" style="top:530px;height:270px"><span class="tag qt">الإعلان</span><div class="qx">الناس اللي طلبت.. <b>مؤهلين فعلًا</b> للشراء؟</div><div class="qx" id="q1b" style="margin-top:14px">ولا الإعلان بيجيبلك <b dir="ltr">Fake Orders</b>؟</div></div>
+      <div class="qc" id="q2" style="top:830px"><span class="tag qt">التأكيد</span><div class="qx">فريق التأكيد بيتواصل <b>بسرعة</b>.. وبيتابع كويس؟</div></div>
+      <div class="qc" id="q3" style="top:1040px"><span class="tag qt">الشحن</span><div class="qx">شركة الشحن بتوصّل <b>في الوقت المتفق عليه</b>؟</div></div>
+    </div>
+    <!-- F: where vs why -->
+    <div class="sc" id="sF">
+      <div class="big2" id="f1" style="right:100px"><b>فين؟</b><span>تحديد المرحلة</span></div>
+      <div class="abs" id="fne" style="left:0;right:0;top:640px;text-align:center;font-weight:800;font-size:110px;color:var(--cl)">≠</div>
+      <div class="big2" id="f2" style="left:100px;border-color:var(--c)"><b class="cop">ليه؟</b><span>سبب الفقد</span></div>
+      <div class="abs ctr h2" id="f3" style="top:1000px">حاجة.. <span class="u">وحاجة تانية<i id="f3u"></i></span></div>
+    </div>
+    <!-- G: not every undelivered = returned -->
+    <div class="sc" id="sG">
+      <div class="abs ctr h2" id="g0" style="top:270px">مش كل أوردر ماتسلمش..</div>
+      <div class="abs ctr h1" id="g1" style="top:360px"><span class="u">يبقى مرتجع<i id="g1s" style="bottom:auto;top:55%;height:9px"></i></span></div>
+      <div id="gdots" style="position:absolute;left:290px;top:520px;width:500px;height:500px"></div>
+      <div class="abs ctr" id="g2" style="top:1050px"><span class="tag" style="font-size:36px;padding:8px 30px">ممكن لسه محتاج متابعة</span></div>
+    </div>
+    <!-- H: 1M vs 1.5M -->
+    <div class="sc" id="sH">
+      <div class="abs ctr h2" id="h0" style="top:250px">تحسين المراحل دي<br>ممكن يكون هو الفرق</div>
+      <div class="vb" id="hb1" style="right:560px"><div class="vfill" id="hf1" style="height:380px"></div><div class="vnum" id="hn1" dir="ltr">1,000,000</div><div class="vlab">براند</div></div>
+      <div class="vb" id="hb2" style="right:220px"><div class="vfill" id="hf2" style="height:570px;background:var(--c)"></div><div class="vnum cop" id="hn2" dir="ltr">1,500,000</div><div class="vlab">براند</div></div>
+      <div class="abs ctr t" id="hcur" style="top:1180px">جنيه مبيعات · <b style="color:var(--i)">بنفس ميزانية الإعلانات</b></div>
+      <div class="abs" id="htag" style="top:455px;left:100px"><span class="tag">مثال توضيحي</span></div>
+    </div>
+    <!-- I: formula -->
+    <div class="sc" id="sI">
+      <div class="abs ctr h2" id="i0" style="top:250px">وعشان تحدد مكان المشكلة</div>
+      <div class="abs" id="ibox" style="left:100px;right:100px;top:380px;height:520px;border-radius:36px;background:rgba(238,223,204,.06);border:2px solid rgba(238,223,204,.18)"></div>
+      <div class="abs ctr" id="i1" style="top:420px;font-weight:700;font-size:44px;line-height:1.4">الأوردرات اللي <span class="cop">وصلت</span><br>للمرحلة التالية</div>
+      <div class="abs" id="iline" style="left:190px;right:190px;top:580px;height:6px;border-radius:4px;background:var(--i);transform-origin:center"></div>
+      <div class="abs ctr" id="i2" style="top:610px;font-weight:700;font-size:44px;line-height:1.4">الأوردرات اللي <span class="cop">بدأت</span><br>المرحلة</div>
+      <div class="abs ctr" id="i3" style="top:775px;font-weight:800;font-size:64px" dir="ltr">× 100</div>
+      <div class="abs ctr t" id="i4" style="top:950px" dir="rtl">مثال: <span dir="ltr">600 ÷ 700 × 100 ≈ 86%</span></div>
+      <div class="abs ctr" id="i5" style="top:1060px"><span class="tag" style="font-size:34px;padding:8px 30px">نفس دفعة الأوردرات.. من أول مرحلة لآخرها</span></div>
+    </div>
+    <!-- J: where you lose them -->
+    <div class="sc" id="sJ">
+      <div class="abs ctr h2" id="j0" style="top:250px">كده هتعرف <span class="u">فين<i id="j0u"></i></span> بتفقد عملائك</div>
+      <div id="jmap" style="position:absolute;left:90px;right:90px;top:560px;height:200px"></div>
+      <div class="abs" id="jpin" style="top:430px;width:180px;margin-right:-90px;text-align:center"><span style="display:inline-block;background:var(--c);color:var(--i);border-radius:20px;padding:6px 20px;font-weight:800;font-size:32px">هنا</span><div style="width:0;height:0;margin:0 auto;border-left:16px solid transparent;border-right:16px solid transparent;border-top:22px solid var(--c)"></div></div>
+      <div class="abs" id="jwhy" style="top:780px;width:260px;margin-right:-130px;text-align:center"><span class="tag" style="font-size:32px">وتدوّر على السبب</span></div>
+      <div class="abs ctr h2" id="j1" style="top:960px">قرارات مبنية على <span class="u">توقعات<i id="j1s" style="bottom:auto;top:55%;height:8px"></i></span></div>
+      <div class="abs ctr h2 cop" id="j2" style="top:1060px">← مبنية على أرقام</div>
+    </div>
+    <!-- K: guide -->
+    <div class="sc" id="sK">
+      <div class="abs ctr h2" id="k0" style="top:250px">دي واحدة من طرق<br><span class="u">تحليل رحلة العميل<i id="k0u"></i></span></div>
+      <div class="abs" id="kcov" style="left:110px;width:860px;top:470px;height:717px;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);border:2px solid rgba(238,223,204,.25)"><img src="../src/cover.jpg" style="width:100%;height:100%;display:block"></div>
+      <div class="abs ctr mark" id="k1" style="top:1215px">SMART <em>TOOLS</em></div>
+    </div>
+    <!-- L: open loop -->
+    <div class="sc" id="sL">
+      <div class="abs ctr h2" id="l0" style="top:250px">هل الإعلان اللي كان شغال..</div>
+      <div class="adc" id="l1" style="right:100px"><b>إعلان مباشر</b><span>بيستهدف شريحة واحدة</span><div class="aud" id="aud1"></div></div>
+      <div class="abs" id="lor" style="left:0;right:0;top:640px;text-align:center;font-weight:800;font-size:46px;color:var(--cl)">ولا</div>
+      <div class="adc" id="l2" style="left:100px"><b>إعلان عام</b><span>بيخاطب شريحة كبيرة</span><div class="aud" id="aud2"></div></div>
+      <div class="abs ctr h2" id="l3" style="top:1080px"><span class="u">وسبّب المشكلة دي؟<i id="l3u"></i></span></div>
+    </div>
+    <!-- M: next episode -->
+    <div class="sc" id="sM">
+      <div class="abs ctr t" id="m0" style="top:470px">الحلقة الجاية</div>
+      <div class="abs ctr" id="m1" style="top:560px;font-weight:800;font-size:150px;line-height:1.1" dir="ltr">03 <span class="cop">/ 13</span></div>
+      <div class="abs ctr" id="m2" style="top:790px;font-weight:800;font-size:68px;line-height:1.45">إعلان مباشر<br><span class="u">ولا إعلان عام؟<i id="m2u"></i></span></div>
+    </div>
+  </div>
+  <div id="vig"></div>
+  <div id="hud">
+    <div id="ep" dir="ltr">02 <em>/ 13</em></div>
+    <div id="ser">سلسلة «عميلك وقف فين؟»</div>
+    <div id="map"><div id="mline"></div><div id="mprog"></div><div id="mnodes"></div></div>
+  </div>
+  <div id="cap"><span id="capbox"></span></div>
+</div>
